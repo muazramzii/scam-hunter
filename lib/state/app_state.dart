@@ -81,6 +81,11 @@ class AppState extends ChangeNotifier {
   static const _kMissionDate = 'missionDate';
   static const _kMissionProgress = 'missionProgress';
   static const _kMissionClaimed = 'missionClaimed';
+  static const _kCompanion = 'companion';
+  static const _kVoice = 'voice';
+  static const _kVolume = 'volume';
+  static const _kStoryIntros = 'storyIntros';
+  static const _kStorySeen = 'storySeen';
 
   Lang? _lang;
   String _name = '';
@@ -100,6 +105,11 @@ class AppState extends ChangeNotifier {
   String _missionDate = '';
   int _missionProgress = 0;
   bool _missionClaimed = false;
+  bool _companion = true;
+  bool _voice = true;
+  double _volume = 1.0;
+  bool _storyIntros = true;
+  Set<String> _storySeen = {};
 
   static Future<AppState> load({DateTime Function()? clock}) async {
     final prefs = await SharedPreferences.getInstance();
@@ -141,6 +151,11 @@ class AppState extends ChangeNotifier {
     _missionDate = p.getString(_kMissionDate) ?? '';
     _missionProgress = p.getInt(_kMissionProgress) ?? 0;
     _missionClaimed = p.getBool(_kMissionClaimed) ?? false;
+    _companion = p.getBool(_kCompanion) ?? true;
+    _voice = p.getBool(_kVoice) ?? true;
+    _volume = (p.getDouble(_kVolume) ?? 1.0).clamp(0.0, 1.0);
+    _storyIntros = p.getBool(_kStoryIntros) ?? true;
+    _storySeen = (p.getStringList(_kStorySeen) ?? const []).toSet();
   }
 
   Future<void> _save() async {
@@ -164,6 +179,11 @@ class AppState extends ChangeNotifier {
       p.setString(_kMissionDate, _missionDate),
       p.setInt(_kMissionProgress, _missionProgress),
       p.setBool(_kMissionClaimed, _missionClaimed),
+      p.setBool(_kCompanion, _companion),
+      p.setBool(_kVoice, _voice),
+      p.setDouble(_kVolume, _volume),
+      p.setBool(_kStoryIntros, _storyIntros),
+      p.setStringList(_kStorySeen, _storySeen.toList()),
     ]);
   }
 
@@ -246,6 +266,41 @@ class AppState extends ChangeNotifier {
   void setMusic(bool v) {
     _music = v;
     _changed();
+  }
+
+  /// TILIK's spoken lines (short whistles, always captioned). Independent of
+  /// sound effects and music.
+  bool get voice => _voice;
+  void setVoice(bool v) {
+    _voice = v;
+    _changed();
+  }
+
+  /// Master volume for effects, voice and music, 0 to 1.
+  double get volume => _volume;
+  void setVolume(double v) {
+    _volume = v.clamp(0.0, 1.0);
+    _changed();
+  }
+
+  /// TILIK's "says" bubble during investigations.
+  bool get companion => _companion;
+  void setCompanion(bool v) {
+    _companion = v;
+    _changed();
+  }
+
+  /// Comic story before each case. Players can also skip any single story.
+  bool get storyIntros => _storyIntros;
+  void setStoryIntros(bool v) {
+    _storyIntros = v;
+    _changed();
+  }
+
+  /// Whether this case's story has already been shown (or skipped).
+  bool hasSeenStory(ScamCase c) => _storySeen.contains(c.id);
+  void markStorySeen(ScamCase c) {
+    if (_storySeen.add(c.id)) _changed();
   }
 
   /// Completed cases that still have room to improve, weakest first.
@@ -401,6 +456,7 @@ class AppState extends ChangeNotifier {
     _missionDate = '';
     _missionProgress = 0;
     _missionClaimed = false;
+    _storySeen = {};
     _changed();
   }
 }

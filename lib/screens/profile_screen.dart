@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 
+import '../audio/sound.dart';
 import '../data/cases.dart';
 import '../logic/progression.dart';
+import '../mascot/mascot_reactions.dart';
 import '../state/app_scope.dart';
 import '../ui/components.dart';
 import '../ui/tokens.dart';
@@ -250,9 +252,22 @@ class ProfileScreen extends StatelessWidget {
                 showChevron: true,
                 onTap: () => Navigator.of(context).push(appRoute(context, const LanguagePage())),
               ),
-              switchRow(s.sound, app.sound, app.setSound),
-              switchRow(s.music, app.music, app.setMusic, subtitle: s.musicSub),
               switchRow(s.vibration, app.vibration, app.setVibration),
+              switchRow(s.companion, app.companion, app.setCompanion, subtitle: s.companionSub),
+              switchRow(s.storyIntros, app.storyIntros, app.setStoryIntros, subtitle: s.storyIntrosSub),
+            ],
+          ),
+
+          // Effects, TILIK's voice and music are separate; none depends on
+          // the reduced-motion setting.
+          GroupedSection(
+            header: s.audioSection,
+            children: [
+              switchRow(s.sound, app.sound, app.setSound),
+              switchRow(s.voice, app.voice, app.setVoice, subtitle: s.voiceSub),
+              switchRow(s.music, app.music, app.setMusic, subtitle: s.musicSub),
+              _VolumeRow(),
+              _PreviewRow(),
             ],
           ),
 
@@ -295,6 +310,75 @@ class LanguagePage extends StatelessWidget {
           Padding(
             padding: const EdgeInsets.fromLTRB(Sp.gutter + 4, Sp.m, Sp.gutter + 4, 0),
             child: Text(context.s.languageHint, style: T.footnote),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// Master volume for effects, TILIK's voice and music.
+class _VolumeRow extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    final app = context.app;
+    final s = context.s;
+    final percent = (app.volume * 100).round();
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(Sp.l, 10, Sp.l, 6),
+      child: Row(
+        children: [
+          Expanded(child: Text(s.volume, style: T.body.copyWith(height: 1.3))),
+          SizedBox(
+            width: 170,
+            child: Semantics(
+              label: s.volume,
+              value: s.volumePercent(percent),
+              child: Slider(
+                value: app.volume,
+                divisions: 10,
+                onChanged: app.setVolume,
+                onChangeEnd: (_) => Sound.instance.play(Sfx.tap),
+              ),
+            ),
+          ),
+          SizedBox(
+            width: 44,
+            child: Text(s.volumePercent(percent),
+                textAlign: TextAlign.end, style: T.footnote.copyWith(color: C.ink, fontFeatures: T.tabular)),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// Buttons that play one sample of each kind of sound, so a player can judge
+/// the volume. A sample only plays when its own switch is on.
+class _PreviewRow extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    final app = context.app;
+    final s = context.s;
+    Widget button(String label, IconData icon, bool enabled, VoidCallback onPressed) => Expanded(
+          child: SecondaryButton(label: label, icon: icon, onPressed: enabled ? onPressed : null),
+        );
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(Sp.l, Sp.s, Sp.l, Sp.l),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(s.previewLabel, style: T.footnote),
+          const SizedBox(height: Sp.s),
+          Row(
+            children: [
+              button(s.previewEffect, Icons.touch_app_outlined, app.sound, () => Sound.instance.play(Sfx.found)),
+              const SizedBox(width: Sp.s),
+              button(s.previewVoice, Icons.record_voice_over_outlined, app.voice,
+                  () => Sound.instance.speak(TilikVoice.letsInvestigate, app.lang)),
+              const SizedBox(width: Sp.s),
+              button(s.previewMusic, Icons.music_note_outlined, app.music, () => Sound.instance.sting()),
+            ],
           ),
         ],
       ),

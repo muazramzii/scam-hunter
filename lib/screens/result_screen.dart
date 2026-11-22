@@ -1,13 +1,18 @@
 import 'package:flutter/material.dart';
 
+import '../audio/sound.dart';
 import '../l10n/gen/app_localizations.dart';
 import '../logic/progression.dart';
 import '../logic/scoring.dart';
+import '../mascot/mascot_reactions.dart';
+import '../mascot/tilik_expression.dart';
+import '../mascot/tilik_view.dart';
 import '../models/case_model.dart';
 import '../state/app_scope.dart';
 import '../state/app_state.dart';
 import '../ui/components.dart';
 import '../ui/motion.dart';
+import '../ui/speech_bubble.dart';
 import '../ui/tokens.dart';
 import 'briefing_screen.dart';
 import 'investigation_screen.dart';
@@ -66,9 +71,35 @@ class ResultScreen extends StatelessWidget {
 
     Widget at(int ms, Widget child) => Reveal(delay: Duration(milliseconds: ms), child: child);
 
+    // TILIK reacts to the biggest thing that just happened.
+    final MascotReaction tilik;
+    if (chapter != null) {
+      tilik = mascotReactions[GameEvent.chapterCompleted]!.first;
+    } else if (reward.leveledUp) {
+      tilik = mascotReactions[GameEvent.levelUp]!.first;
+    } else if (reward.newAchievements.isNotEmpty) {
+      tilik = mascotReactions[GameEvent.achievementUnlocked]!.first;
+    } else if (!result.verdictCorrect) {
+      tilik = mascotReactions[GameEvent.verdictIncorrect]!.first;
+    } else if (!scamCase.isScam) {
+      // A genuine message correctly recognised: the check-mark pose.
+      tilik = MascotReaction(TilikExpression.legitimate, mascotReactions[GameEvent.verdictCorrect]!.first.line);
+    } else {
+      tilik = mascotReactions[switch (action.quality) {
+        ActionQuality.best => GameEvent.actionBest,
+        ActionQuality.okay => GameEvent.actionOkay,
+        ActionQuality.bad => GameEvent.actionBad,
+      }]!
+          .first;
+    }
+
     final body = ListView(
       padding: const EdgeInsets.only(bottom: Sp.xl),
       children: [
+        // Music for this screen: a one-off sting instead of the loop.
+        const _ResultAudio(),
+        if (result.verdictCorrect)
+          _OnceAfter(delay: const Duration(milliseconds: 500), run: () => Fx.confetti(context)),
         // Outcome and score
         Padding(
           padding: const EdgeInsets.fromLTRB(Sp.gutter, Sp.s, Sp.gutter, 0),
@@ -130,7 +161,7 @@ class ResultScreen extends StatelessWidget {
                     size: 24,
                     slam: true,
                     slamDelay: const Duration(milliseconds: _At.stamp),
-                    onLanded: () => Fx.confirm(context),
+                    onLanded: () => Fx.stamp(context, scam: scamCase.isScam),
                   ),
                 ],
               ),
@@ -175,7 +206,18 @@ class ResultScreen extends StatelessWidget {
               if (milestones.isNotEmpty)
                 _OnceAfter(
                   delay: const Duration(milliseconds: _At.milestones),
-                  run: () => Fx.reward(context),
+                  // One sound for the biggest milestone, never a pile of them.
+                  run: () {
+                    if (chapter != null) {
+                      Fx.chapterUnlock(context);
+                    } else if (reward.leveledUp) {
+                      Fx.levelUp(context);
+                    } else if (reward.newAchievements.isNotEmpty) {
+                      Fx.achievement(context);
+                    } else {
+                      Fx.reward(context);
+                    }
+                  },
                 ),
               for (final (i, line) in milestones.indexed) ...[
                 const SizedBox(height: Sp.s),
@@ -198,6 +240,27 @@ class ResultScreen extends StatelessWidget {
             ],
           ),
         ),
+        const SizedBox(height: Sp.l),
+        // TILIK: a short reaction beside the result, never in the way of it.
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: Sp.gutter),
+          child: at(
+            _At.breakdown,
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.end,
+              children: [
+                TilikView(expression: tilik.expression, height: 88, animateIn: true),
+                const SizedBox(width: Sp.s),
+                Expanded(child: SpeechBubble(speaker: s.tilikName, text: tilik.line.of(lang))),
+              ],
+            ),
+          ),
+        ),
+        if (tilik.voice != null)
+          _OnceAfter(
+            delay: const Duration(milliseconds: _At.stamp + 800),
+            run: () => Fx.voice(context, tilik.voice!),
+          ),
         const SizedBox(height: Sp.xl),
         at(
           _At.breakdown,
@@ -420,6 +483,34 @@ class _ActionItem extends StatelessWidget {
 
 /// Runs [run] once, [delay] after first appearing. Driven by the page's own
 /// ticker (no timer), so it pauses with the page and never fires after it closes.
+/// Switches the music to the result screen's scene and plays the sting once.
+/// It owns its scene, so it is released correctly whichever screen is built or
+/// disposed first when the route changes.
+class _ResultAudio extends StatefulWidget {
+  const _ResultAudio();
+
+  @override
+  State<_ResultAudio> createState() => _ResultAudioState();
+}
+
+class _ResultAudioState extends State<_ResultAudio> {
+  @override
+  void initState() {
+    super.initState();
+    Sound.instance.enterScene(this, MusicScene.quiet);
+    Sound.instance.sting();
+  }
+
+  @override
+  void dispose() {
+    Sound.instance.leaveScene(this);
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => const SizedBox.shrink();
+}
+
 class _OnceAfter extends StatefulWidget {
   const _OnceAfter({required this.delay, required this.run});
   final Duration delay;

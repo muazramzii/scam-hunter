@@ -168,5 +168,29 @@
   "aboutBody": "Scam Hunter teaches you to spot online scams through simulated cases. All names, numbers, links and companies in this game are fictional.",
   "privacyTitle": "Privacy",
   "privacyNote": "All data stays on your device. This app doesn't collect or send any personal information.",
-  "licences": "Open-source licences"
+  "licences": "Open-source licences",
+
+  "storySkip": "Skip",
+  "storyNext": "Next",
+  "storyDone": "Done",
+  "storyReplay": "Watch the story again",
+  "storyPanel": "Panel {n} of {total}",
+  "tilikName": "TILIK",
+  "tilikSays": "TILIK says",
+  "tilikShow": "Show TILIK",
+  "tilikHide": "Hide TILIK",
+  "companion": "TILIK companion",
+  "companionSub": "TILIK adds short comments while you investigate.",
+  "storyIntros": "Comic stories",
+  "storyIntrosSub": "Show a short story before each case.",
+
+  "audioSection": "Sound",
+  "voice": "TILIK's voice",
+  "voiceSub": "Short TILIK whistles. Every line has a caption.",
+  "volume": "Volume",
+  "volumePercent": "{p}%",
+  "previewLabel": "Hear a sample",
+  "previewEffect": "Effect",
+  "previewVoice": "Voice",
+  "previewMusic": "Music"
 }

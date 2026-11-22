@@ -8,6 +8,8 @@ import '../ui/components.dart';
 import '../ui/labels.dart';
 import '../ui/motion.dart';
 import '../ui/tokens.dart';
+import '../story/case_stories.dart';
+import '../story/story_screen.dart';
 import 'investigation_screen.dart';
 
 class BriefingScreen extends StatelessWidget {
@@ -39,7 +41,11 @@ class BriefingScreen extends StatelessWidget {
             label: s.startInvestigation,
             onPressed: () {
               Fx.tap(context);
-              Navigator.of(context).pushReplacement(appRoute(context, InvestigationScreen(scamCase: scamCase)));
+              // A first visit gets the short comic story; it can be skipped,
+              // and is switched off for good in Settings.
+              final showStory = app.storyIntros && !app.hasSeenStory(scamCase) && storyFor(scamCase.id).isNotEmpty;
+              final next = showStory ? StoryIntroScreen(scamCase: scamCase) : InvestigationScreen(scamCase: scamCase);
+              Navigator.of(context).pushReplacement(appRoute(context, next));
             },
           ),
         ],
@@ -84,6 +90,21 @@ class BriefingScreen extends StatelessWidget {
               ),
             ),
           ),
+          if (storyFor(scamCase.id).isNotEmpty)
+            Padding(
+              padding: const EdgeInsets.fromLTRB(Sp.gutter - 8, Sp.s, Sp.gutter, 0),
+              child: Align(
+                alignment: Alignment.centerLeft,
+                child: TextButton.icon(
+                  onPressed: () {
+                    Fx.tap(context);
+                    Navigator.of(context).push(appRoute(context, StoryIntroScreen(scamCase: scamCase, replay: true)));
+                  },
+                  icon: const Icon(Icons.auto_stories_outlined, size: 20, color: C.ink),
+                  label: Text(s.storyReplay, style: T.subhead.copyWith(color: C.ink, fontWeight: FontWeight.w700)),
+                ),
+              ),
+            ),
           SectionHeading(s.howToPlay),
           for (final (i, step) in steps.indexed)
             Padding(

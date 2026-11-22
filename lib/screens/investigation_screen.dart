@@ -1,9 +1,13 @@
 import 'package:flutter/material.dart';
 
+import '../audio/sound.dart';
 import '../l10n/gen/app_localizations.dart';
 import '../logic/investigation.dart';
 import '../logic/progression.dart';
 import '../logic/scoring.dart';
+import '../mascot/mascot_controller.dart';
+import '../mascot/mascot_reactions.dart';
+import '../mascot/tilik_companion.dart';
 import '../models/case_model.dart';
 import '../state/app_scope.dart';
 import '../ui/components.dart';
@@ -31,12 +35,39 @@ class _InvestigationScreenState extends State<InvestigationScreen> {
   bool? _verdictScam;
   int? _actionIndex;
 
+  /// TILIK's reactions are driven by what the player does, and nothing else.
+  final MascotController _mascot = MascotController(start: GameEvent.caseStarted);
+
+  /// null = decide from the screen height: small phones start collapsed so the
+  /// evidence keeps its room.
+  bool? _companionCollapsed;
+
   ScamCase get _case => widget.scamCase;
 
   @override
+  void initState() {
+    super.initState();
+    Sound.instance.enterScene(this, MusicScene.investigation);
+    // The first piece of evidence arrives as the case opens.
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) Fx.message(context);
+    });
+  }
+
+  @override
   void dispose() {
+    Sound.instance.leaveScene(this);
     _ctrl.dispose();
+    _mascot.dispose();
     super.dispose();
+  }
+
+  bool get _collapsed => _companionCollapsed ?? MediaQuery.sizeOf(context).height < 700;
+
+  void _react(GameEvent e) {
+    final reaction = _mascot.onEvent(e);
+    final voice = reaction.voice;
+    if (voice != null) Fx.voice(context, voice);
   }
 
   // ---- Examine -------------------------------------------------------------
@@ -44,9 +75,18 @@ class _InvestigationScreenState extends State<InvestigationScreen> {
   void _onSegTap(Seg seg) {
     switch (_ctrl.tap(seg)) {
       case TapOutcome.foundClue:
-        Fx.found(context);
+        final clue = (_ctrl.event as FoundEvent).clue;
+        clue.kind == ClueKind.goodSign ? Fx.goodSign(context) : Fx.found(context);
+        if (_ctrl.allFound) {
+          _react(GameEvent.allEvidenceFound);
+        } else if (clue.kind == ClueKind.goodSign) {
+          _react(GameEvent.goodSignFound);
+        } else {
+          _react(_ctrl.foundCount == 1 ? GameEvent.firstClueFound : GameEvent.clueFound);
+        }
       case TapOutcome.miss:
         Fx.miss(context);
+        _react(GameEvent.decoySelected);
       case TapOutcome.alreadyFound:
       case TapOutcome.alreadyChecked:
         Fx.tap(context);
@@ -79,6 +119,7 @@ class _InvestigationScreenState extends State<InvestigationScreen> {
     setState(() => _artifactIndex = _case.artifactIndexFor(clue.id));
     Fx.hint(context);
     _ctrl.useHint(clue);
+    _react(GameEvent.hintUsed);
   }
 
   void _snack(String text) {
@@ -248,6 +289,10 @@ class _InvestigationScreenState extends State<InvestigationScreen> {
               value: _artifactIndex,
               onChanged: (i) {
                 Fx.tap(context);
+                if (!_seenArtifacts.contains(i)) {
+                  Fx.message(context);
+                  _react(GameEvent.evidenceOpened);
+                }
                 setState(() => _artifactIndex = i);
               },
             ),
@@ -264,6 +309,14 @@ class _InvestigationScreenState extends State<InvestigationScreen> {
           controller: _ctrl,
           onShowEvidence: _showEvidenceList,
           onDecide: () => _setDeciding(true),
+          companion: TilikCompanion(
+            controller: _mascot,
+            collapsed: _collapsed,
+            onToggle: () {
+              Fx.tap(context);
+              setState(() => _companionCollapsed = !_collapsed);
+            },
+          ),
         ),
       ],
     );
@@ -363,11 +416,14 @@ class _InvestigationScreenState extends State<InvestigationScreen> {
 
 /// Bottom of the examine phase: the latest finding, then the actions.
 class _FindingPanel extends StatelessWidget {
-  const _FindingPanel({required this.controller, required this.onShowEvidence, required this.onDecide});
+  const _FindingPanel({required this.controller, required this.onShowEvidence, required this.onDecide, required this.companion});
 
   final InvestigationController controller;
   final VoidCallback onShowEvidence;
   final VoidCallback onDecide;
+
+  /// TILIK's "says" row; sits above the finding so it never covers evidence.
+  final Widget companion;
 
   @override
   Widget build(BuildContext context) {
@@ -389,6 +445,7 @@ class _FindingPanel extends StatelessWidget {
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
+                companion,
                 AnimatedSize(
                   duration: reduce ? Duration.zero : Motion.medium,
                   curve: Motion.decelerate,

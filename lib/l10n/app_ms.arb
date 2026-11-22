@@ -197,5 +197,31 @@
   "aboutBody": "Scam Hunter mengajar cara mengenal pasti penipuan dalam talian melalui kes simulasi. Semua nama, nombor, pautan dan syarikat dalam permainan ini adalah rekaan.",
   "privacyTitle": "Privasi",
   "privacyNote": "Semua data disimpan dalam peranti anda sahaja. Aplikasi ini tidak mengumpul atau menghantar maklumat peribadi.",
-  "licences": "Lesen sumber terbuka"
+  "licences": "Lesen sumber terbuka",
+
+  "storySkip": "Langkau",
+  "storyNext": "Seterusnya",
+  "storyDone": "Selesai",
+  "storyReplay": "Tonton cerita semula",
+  "storyPanel": "Panel {n} daripada {total}",
+  "@storyPanel": {"placeholders": {"n": {"type": "int"}, "total": {"type": "int"}}},
+  "tilikName": "TILIK",
+  "tilikSays": "TILIK berkata",
+  "tilikShow": "Tunjukkan TILIK",
+  "tilikHide": "Sembunyikan TILIK",
+  "companion": "Rakan TILIK",
+  "companionSub": "TILIK memberi komen ringkas semasa anda menyiasat.",
+  "storyIntros": "Cerita komik",
+  "storyIntrosSub": "Tunjukkan cerita pendek sebelum setiap kes.",
+
+  "audioSection": "Bunyi",
+  "voice": "Suara TILIK",
+  "voiceSub": "Siulan pendek TILIK. Setiap baris ada kapsyen.",
+  "volume": "Kelantangan",
+  "volumePercent": "{p}%",
+  "@volumePercent": {"placeholders": {"p": {"type": "int"}}},
+  "previewLabel": "Dengar contoh",
+  "previewEffect": "Kesan",
+  "previewVoice": "Suara",
+  "previewMusic": "Muzik"
 }

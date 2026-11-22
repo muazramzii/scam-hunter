@@ -17,18 +17,21 @@ class ScamHunterApp extends StatefulWidget {
   State<ScamHunterApp> createState() => _ScamHunterAppState();
 }
 
-/// Keeps the ambient music in step with the player's setting and the app's
-/// lifecycle: it only plays while the app is on screen.
+/// Keeps audio in step with the player's settings and the app's lifecycle:
+/// music only plays while the app is on screen.
 class _ScamHunterAppState extends State<ScamHunterApp> with WidgetsBindingObserver {
   @override
   void initState() {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
-    widget.state.addListener(_syncMusic);
-    _syncMusic();
+    widget.state.addListener(_syncAudio);
+    _syncAudio();
   }
 
-  void _syncMusic() => Sound.instance.setMusic(widget.state.music);
+  void _syncAudio() {
+    final s = widget.state;
+    Sound.instance.configure(sfx: s.sound, voice: s.voice, music: s.music, volume: s.volume);
+  }
 
   @override
   void didChangeAppLifecycleState(AppLifecycleState s) {
@@ -38,7 +41,7 @@ class _ScamHunterAppState extends State<ScamHunterApp> with WidgetsBindingObserv
   @override
   void dispose() {
     WidgetsBinding.instance.removeObserver(this);
-    widget.state.removeListener(_syncMusic);
+    widget.state.removeListener(_syncAudio);
     super.dispose();
   }
 

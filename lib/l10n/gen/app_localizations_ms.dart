@@ -539,4 +539,74 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get licences => 'Lesen sumber terbuka';
+
+  @override
+  String get storySkip => 'Langkau';
+
+  @override
+  String get storyNext => 'Seterusnya';
+
+  @override
+  String get storyDone => 'Selesai';
+
+  @override
+  String get storyReplay => 'Tonton cerita semula';
+
+  @override
+  String storyPanel(int n, int total) {
+    return 'Panel $n daripada $total';
+  }
+
+  @override
+  String get tilikName => 'TILIK';
+
+  @override
+  String get tilikSays => 'TILIK berkata';
+
+  @override
+  String get tilikShow => 'Tunjukkan TILIK';
+
+  @override
+  String get tilikHide => 'Sembunyikan TILIK';
+
+  @override
+  String get companion => 'Rakan TILIK';
+
+  @override
+  String get companionSub => 'TILIK memberi komen ringkas semasa anda menyiasat.';
+
+  @override
+  String get storyIntros => 'Cerita komik';
+
+  @override
+  String get storyIntrosSub => 'Tunjukkan cerita pendek sebelum setiap kes.';
+
+  @override
+  String get audioSection => 'Bunyi';
+
+  @override
+  String get voice => 'Suara TILIK';
+
+  @override
+  String get voiceSub => 'Siulan pendek TILIK. Setiap baris ada kapsyen.';
+
+  @override
+  String get volume => 'Kelantangan';
+
+  @override
+  String volumePercent(int p) {
+    return '$p%';
+  }
+
+  @override
+  String get previewLabel => 'Dengar contoh';
+
+  @override
+  String get previewEffect => 'Kesan';
+
+  @override
+  String get previewVoice => 'Suara';
+
+  @override
+  String get previewMusic => 'Muzik';
 }

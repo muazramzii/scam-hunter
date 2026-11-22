@@ -1042,6 +1042,138 @@ abstract class AppLocalizations {
   /// In ms, this message translates to:
   /// **'Lesen sumber terbuka'**
   String get licences;
+
+  /// No description provided for @storySkip.
+  ///
+  /// In ms, this message translates to:
+  /// **'Langkau'**
+  String get storySkip;
+
+  /// No description provided for @storyNext.
+  ///
+  /// In ms, this message translates to:
+  /// **'Seterusnya'**
+  String get storyNext;
+
+  /// No description provided for @storyDone.
+  ///
+  /// In ms, this message translates to:
+  /// **'Selesai'**
+  String get storyDone;
+
+  /// No description provided for @storyReplay.
+  ///
+  /// In ms, this message translates to:
+  /// **'Tonton cerita semula'**
+  String get storyReplay;
+
+  /// No description provided for @storyPanel.
+  ///
+  /// In ms, this message translates to:
+  /// **'Panel {n} daripada {total}'**
+  String storyPanel(int n, int total);
+
+  /// No description provided for @tilikName.
+  ///
+  /// In ms, this message translates to:
+  /// **'TILIK'**
+  String get tilikName;
+
+  /// No description provided for @tilikSays.
+  ///
+  /// In ms, this message translates to:
+  /// **'TILIK berkata'**
+  String get tilikSays;
+
+  /// No description provided for @tilikShow.
+  ///
+  /// In ms, this message translates to:
+  /// **'Tunjukkan TILIK'**
+  String get tilikShow;
+
+  /// No description provided for @tilikHide.
+  ///
+  /// In ms, this message translates to:
+  /// **'Sembunyikan TILIK'**
+  String get tilikHide;
+
+  /// No description provided for @companion.
+  ///
+  /// In ms, this message translates to:
+  /// **'Rakan TILIK'**
+  String get companion;
+
+  /// No description provided for @companionSub.
+  ///
+  /// In ms, this message translates to:
+  /// **'TILIK memberi komen ringkas semasa anda menyiasat.'**
+  String get companionSub;
+
+  /// No description provided for @storyIntros.
+  ///
+  /// In ms, this message translates to:
+  /// **'Cerita komik'**
+  String get storyIntros;
+
+  /// No description provided for @storyIntrosSub.
+  ///
+  /// In ms, this message translates to:
+  /// **'Tunjukkan cerita pendek sebelum setiap kes.'**
+  String get storyIntrosSub;
+
+  /// No description provided for @audioSection.
+  ///
+  /// In ms, this message translates to:
+  /// **'Bunyi'**
+  String get audioSection;
+
+  /// No description provided for @voice.
+  ///
+  /// In ms, this message translates to:
+  /// **'Suara TILIK'**
+  String get voice;
+
+  /// No description provided for @voiceSub.
+  ///
+  /// In ms, this message translates to:
+  /// **'Siulan pendek TILIK. Setiap baris ada kapsyen.'**
+  String get voiceSub;
+
+  /// No description provided for @volume.
+  ///
+  /// In ms, this message translates to:
+  /// **'Kelantangan'**
+  String get volume;
+
+  /// No description provided for @volumePercent.
+  ///
+  /// In ms, this message translates to:
+  /// **'{p}%'**
+  String volumePercent(int p);
+
+  /// No description provided for @previewLabel.
+  ///
+  /// In ms, this message translates to:
+  /// **'Dengar contoh'**
+  String get previewLabel;
+
+  /// No description provided for @previewEffect.
+  ///
+  /// In ms, this message translates to:
+  /// **'Kesan'**
+  String get previewEffect;
+
+  /// No description provided for @previewVoice.
+  ///
+  /// In ms, this message translates to:
+  /// **'Suara'**
+  String get previewVoice;
+
+  /// No description provided for @previewMusic.
+  ///
+  /// In ms, this message translates to:
+  /// **'Muzik'**
+  String get previewMusic;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

@@ -229,8 +229,226 @@ def ambient():
     return normalize(out, 0.55)
 
 
+# ---------------------------------------------------------------------------
+# V2 effects. Same character as above: short, soft, nothing harsh.
+# ---------------------------------------------------------------------------
+
+def noise_burst(buf, rate, start, dur, amp, smooth=0.2, decay=0.02, seed=1):
+    """Low-passed noise with a fast decay: the 'paper' in a stamp or a page."""
+    rnd = random.Random(seed)
+    i0 = int(start * rate)
+    y = 0.0
+    for n in range(int(dur * rate)):
+        if i0 + n >= len(buf):
+            break
+        y += smooth * (rnd.uniform(-1, 1) - y)
+        t = n / rate
+        buf[i0 + n] += amp * y * math.exp(-t / decay)
+
+
+def message_arrive():
+    """A message or evidence arrives: a small soft pop."""
+    b = buffer(0.4, SFX_RATE)
+    add_tone(b, SFX_RATE, 0, 740, 1.0, 0.04, freq_end=1040)
+    add_bell(b, SFX_RATE, 0.05, note("E6"), 0.5, 0.09)
+    return fade_tail(normalize(b, 0.26), SFX_RATE)
+
+
+def good_sign():
+    """A trust sign found: warmer and slower than a red flag's discovery chime."""
+    b = buffer(1.1, SFX_RATE)
+    add_bell(b, SFX_RATE, 0.00, note("G5"), 1.0, 0.26)
+    add_bell(b, SFX_RATE, 0.09, note("D6"), 0.8, 0.34)
+    return fade_tail(normalize(b, 0.40), SFX_RATE)
+
+
+def stamp_scam():
+    """The SCAM! stamp: a controlled, low thud with a little paper."""
+    b = buffer(0.4, SFX_RATE)
+    add_tone(b, SFX_RATE, 0, 150, 1.0, 0.05, freq_end=70, attack=0.001)
+    noise_burst(b, SFX_RATE, 0, 0.12, 0.7, smooth=0.25, decay=0.02, seed=3)
+    return fade_tail(normalize(b, 0.50), SFX_RATE)
+
+
+def stamp_legit():
+    """The LEGIT! stamp: the same gesture, lighter and a little warmer."""
+    b = buffer(0.45, SFX_RATE)
+    add_tone(b, SFX_RATE, 0, 210, 1.0, 0.05, freq_end=130, attack=0.001)
+    noise_burst(b, SFX_RATE, 0, 0.10, 0.45, smooth=0.3, decay=0.018, seed=5)
+    add_bell(b, SFX_RATE, 0.03, note("C6"), 0.18, 0.10)
+    return fade_tail(normalize(b, 0.40), SFX_RATE)
+
+
+def level_up():
+    """Level up: a short rising flourish that opens into a shimmer."""
+    b = buffer(1.9, SFX_RATE)
+    for i, n in enumerate(["C5", "E5", "G5", "C6", "E6"]):
+        add_bell(b, SFX_RATE, i * 0.09, note(n), 0.7 + i * 0.06, 0.26 + i * 0.07)
+    add_bell(b, SFX_RATE, 0.42, note("G6"), 0.4, 0.50)
+    return fade_tail(normalize(b, 0.55), SFX_RATE)
+
+
+def achievement():
+    """Achievement unlocked: three bright bells ringing together."""
+    b = buffer(1.5, SFX_RATE)
+    add_bell(b, SFX_RATE, 0.00, note("A5"), 0.8, 0.50)
+    add_bell(b, SFX_RATE, 0.06, note("E6"), 0.9, 0.55)
+    add_bell(b, SFX_RATE, 0.12, note("A6"), 0.8, 0.60)
+    add_bell(b, SFX_RATE, 0.18, note("C#7"), 0.3, 0.40)
+    return fade_tail(normalize(b, 0.50), SFX_RATE)
+
+
+def chapter_unlock():
+    """A chapter opens: a paper swish, then two soft bells."""
+    b = buffer(1.0, SFX_RATE)
+    n = int(0.3 * SFX_RATE)
+    rnd = random.Random(11)
+    y = 0.0
+    for i in range(n):
+        k = i / n
+        y += (0.08 + 0.3 * k) * (rnd.uniform(-1, 1) - y)
+        b[i] += y * math.sin(math.pi * k) * 0.9
+    add_bell(b, SFX_RATE, 0.28, note("C6"), 0.7, 0.20)
+    add_bell(b, SFX_RATE, 0.36, note("G6"), 0.8, 0.30)
+    return fade_tail(normalize(b, 0.42), SFX_RATE)
+
+
+def confetti():
+    """Very quiet: a handful of tiny high ticks scattered over half a second."""
+    b = buffer(0.7, SFX_RATE)
+    rnd = random.Random(21)
+    for _ in range(7):
+        add_bell(b, SFX_RATE, rnd.uniform(0, 0.45), note(rnd.choice(["C7", "D7", "E7", "G7", "A7"])), 0.5, 0.04)
+    return fade_tail(normalize(b, 0.18), SFX_RATE)
+
+
+# ---------------------------------------------------------------------------
+# TILIK's voice: short, friendly whistles (tapirs whistle). Six phrases, one for
+# each caption in the game. Real spoken lines can be dropped into
+# assets/voice/ms and assets/voice/en later; the app prefers them when present.
+# ---------------------------------------------------------------------------
+
+def whistle(buf, rate, start, f0, f1, dur, amp=1.0, vib=6.0, depth=0.012):
+    i0 = int(start * rate)
+    phase = 0.0
+    for n in range(int(dur * rate)):
+        if i0 + n >= len(buf):
+            break
+        t = n / rate
+        k = t / dur
+        f = (f0 + (f1 - f0) * (1 - (1 - k) ** 2)) * (1 + depth * math.sin(2 * math.pi * vib * t))
+        phase += 2 * math.pi * f / rate
+        env = min(1.0, t / 0.018) * min(1.0, (dur - t) / 0.05)
+        buf[i0 + n] += amp * env * (math.sin(phase) + 0.18 * math.sin(2 * phase) + 0.05 * math.sin(3 * phase))
+
+
+def voice(phrase):
+    b = buffer(1.0, MUSIC_RATE)
+    for start, a, z, dur in phrase:
+        whistle(b, MUSIC_RATE, start, note(a), note(z), dur)
+    end = max(s + d for s, _, _, d in phrase)
+    b = b[: int((end + 0.08) * MUSIC_RATE)]
+    return fade_tail(normalize(b, 0.42), MUSIC_RATE)
+
+
+VOICES = {
+    "letsInvestigate": [(0.00, "C5", "G5", 0.16), (0.20, "E5", "C6", 0.22)],
+    "checkLink": [(0.00, "G4", "D5", 0.24), (0.32, "D5", "D5", 0.10)],
+    "goodFind": [(0.00, "E5", "E5", 0.11), (0.13, "G5", "G5", 0.11), (0.26, "C6", "D6", 0.24)],
+    "neverShareOtp": [(0.00, "A4", "A4", 0.14), (0.20, "A4", "A4", 0.14), (0.42, "E4", "D4", 0.30)],
+    "verifyFirst": [(0.00, "D5", "A4", 0.26), (0.32, "A4", "A4", 0.30)],
+    "caseClosed": [(0.00, "C5", "C5", 0.10), (0.12, "E5", "E5", 0.10), (0.24, "G5", "G5", 0.10), (0.36, "C6", "C6", 0.34)],
+}
+
+
+# ---------------------------------------------------------------------------
+# Investigation music: a 32-second D-minor loop, slower and sparser than the
+# home loop. Mysterious, never tense, quiet enough to read evidence over.
+# ---------------------------------------------------------------------------
+
+def investigation():
+    rate = MUSIC_RATE
+    bar = 4.0
+    progression = [
+        ["D2", "A2", "D3", "F3", "A3"],    # Dm
+        ["A#1", "F2", "A#2", "D3", "F3"],  # Bb
+        ["G2", "D3", "G3", "A#3", "D4"],   # Gm
+        ["A2", "E3", "A3", "C#4", "E4"],   # A
+    ] * 2
+    total = bar * len(progression)
+    buf = buffer(total + 3.0, rate)
+    rnd = random.Random(13)
+    for c, chord in enumerate(progression):
+        i0 = int(c * bar * rate)
+        length = bar + 1.6
+        for v, name in enumerate(chord[1:]):
+            f = note(name)
+            for detune in (-0.1, 0.1):
+                ph = rnd.random() * 2 * math.pi
+                for n in range(int(length * rate)):
+                    t = n / rate
+                    att = min(1.0, t / 1.6)
+                    rel = 1.0 if t < bar else max(0.0, 1 - (t - bar) / 1.6)
+                    buf[i0 + n] += 0.04 * att * rel * math.sin(2 * math.pi * (f + detune) * t + ph)
+        f = note(chord[0])
+        for n in range(int(length * rate)):
+            t = n / rate
+            att = min(1.0, t / 0.8)
+            rel = 1.0 if t < bar else max(0.0, 1 - (t - bar) / 1.6)
+            buf[i0 + n] += 0.085 * att * rel * math.sin(2 * math.pi * f * t)
+    # A few soft pings, one every two beats, like clues surfacing.
+    for c, chord in enumerate(progression):
+        tones = [chord[3], chord[4], chord[2]]
+        for k, idx in enumerate([0, None, 1, None, 2, None, 1, None]):
+            if idx is None:
+                continue
+            f = note(tones[idx]) * 2
+            t0 = c * bar + k * 0.5
+            for echo, gain in ((0.0, 0.05), (0.5, 0.02), (1.0, 0.008)):
+                i0 = int((t0 + echo) * rate)
+                for n in range(int(1.0 * rate)):
+                    if i0 + n >= len(buf):
+                        break
+                    t = n / rate
+                    env = (t / 0.006 if t < 0.006 else 1.0) * math.exp(-t / 0.3)
+                    buf[i0 + n] += gain * env * math.sin(2 * math.pi * f * t)
+    n_total = int(total * rate)
+    for i in range(len(buf) - n_total):
+        buf[i] += buf[n_total + i]
+    buf = buf[:n_total]
+    out, y = [], 0.0
+    for x in buf:
+        y += 0.3 * (x - y)
+        out.append(y)
+    return normalize(out, 0.5)
+
+
+def result_sting():
+    """Played once when a result appears, if music is on. About three seconds."""
+    rate = MUSIC_RATE
+    b = buffer(3.2, rate)
+    for i, n in enumerate(["C5", "E5", "G5", "C6", "E6", "G6"]):
+        add_bell(b, rate, i * 0.11, note(n), 0.7, 0.45 + i * 0.05)
+    for name, amp in (("C4", 0.05), ("E4", 0.04), ("G4", 0.04), ("C5", 0.03)):
+        f = note(name)
+        for n in range(int(2.8 * rate)):
+            t = n / rate
+            env = min(1.0, t / 0.5) * max(0.0, 1 - max(0.0, t - 1.6) / 1.2)
+            b[n] += amp * env * math.sin(2 * math.pi * f * t)
+    return fade_tail(normalize(b, 0.50), rate, 0.05)
+
+
 if __name__ == "__main__":
     os.makedirs(OUT, exist_ok=True)
-    for fn in (tap, found, miss, hint, confirm, success, gentle, coin):
+    voice_out = os.path.join(OUT, "..", "voice", "chirp")
+    os.makedirs(voice_out, exist_ok=True)
+    for fn in (tap, found, miss, hint, confirm, success, gentle, coin,
+               message_arrive, good_sign, stamp_scam, stamp_legit, level_up,
+               achievement, chapter_unlock, confetti):
         write(fn.__name__ + ".wav", fn(), SFX_RATE)
     write("ambient_loop.wav", ambient(), MUSIC_RATE)
+    write("music_investigation.wav", investigation(), MUSIC_RATE)
+    write("music_result.wav", result_sting(), MUSIC_RATE)
+    OUT = voice_out
+    for name, phrase in VOICES.items():
+        write(name + ".wav", voice(phrase), MUSIC_RATE)

@@ -41,7 +41,20 @@ void main() {
     expect(find.text('Case 01'), findsOneWidget);
     await tester.tap(find.text('Start investigation'));
     await tester.pumpAndSettle();
+
+    // A first visit shows the comic story: three panels, then the case.
+    expect(find.text('Chapter 1 · Hunter Basics'), findsOneWidget);
+    expect(find.textContaining('Aina is waiting for shoes'), findsOneWidget);
+    await tester.tap(find.text('Next'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Next'));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('check the sender and the link'), findsOneWidget);
+    await tester.tap(find.text('Start investigation'));
+    await tester.pumpAndSettle();
     expect(find.text('0 of 6 found'), findsOneWidget);
+    // TILIK is there from the start, below the evidence.
+    expect(find.text('TILIK says'), findsOneWidget);
 
     // Tap the fake link: it becomes evidence 1 and its real destination is shown
     await tester.tapOnText(find.textRange.ofSubstring('kilatpos-my.parcel-verify.xyz/update'));
@@ -81,6 +94,42 @@ void main() {
     await tester.tap(find.text('Next case'));
     await tester.pumpAndSettle();
     expect(find.text('Case 02'), findsOneWidget);
+  });
+
+  testWidgets('the story can be skipped, and is not shown again once seen', (tester) async {
+    SharedPreferences.setMockInitialValues({'lang': 'en', 'onboarded': true});
+    await _pumpApp(tester);
+
+    await tester.tap(find.text('Start investigation'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Start investigation'));
+    await tester.pumpAndSettle();
+    expect(find.text('Skip'), findsOneWidget);
+    await tester.tap(find.text('Skip'));
+    await tester.pumpAndSettle();
+    expect(find.text('0 of 6 found'), findsOneWidget);
+
+    // Leave and come back: the story has been seen, so the case opens directly.
+    await tester.tap(find.byTooltip('Leave'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Leave'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Start investigation'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Start investigation'));
+    await tester.pumpAndSettle();
+    expect(find.text('0 of 6 found'), findsOneWidget);
+    expect(find.text('Skip'), findsNothing);
+  });
+
+  testWidgets('turning comic stories off in Settings skips the story', (tester) async {
+    SharedPreferences.setMockInitialValues({'lang': 'en', 'onboarded': true, 'storyIntros': false});
+    await _pumpApp(tester);
+    await tester.tap(find.text('Start investigation'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Start investigation'));
+    await tester.pumpAndSettle();
+    expect(find.text('0 of 6 found'), findsOneWidget);
   });
 
   testWidgets('switching language from Profile keeps progress', (tester) async {

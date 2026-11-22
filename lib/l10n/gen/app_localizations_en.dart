@@ -539,4 +539,74 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get licences => 'Open-source licences';
+
+  @override
+  String get storySkip => 'Skip';
+
+  @override
+  String get storyNext => 'Next';
+
+  @override
+  String get storyDone => 'Done';
+
+  @override
+  String get storyReplay => 'Watch the story again';
+
+  @override
+  String storyPanel(int n, int total) {
+    return 'Panel $n of $total';
+  }
+
+  @override
+  String get tilikName => 'TILIK';
+
+  @override
+  String get tilikSays => 'TILIK says';
+
+  @override
+  String get tilikShow => 'Show TILIK';
+
+  @override
+  String get tilikHide => 'Hide TILIK';
+
+  @override
+  String get companion => 'TILIK companion';
+
+  @override
+  String get companionSub => 'TILIK adds short comments while you investigate.';
+
+  @override
+  String get storyIntros => 'Comic stories';
+
+  @override
+  String get storyIntrosSub => 'Show a short story before each case.';
+
+  @override
+  String get audioSection => 'Sound';
+
+  @override
+  String get voice => 'TILIK\'s voice';
+
+  @override
+  String get voiceSub => 'Short TILIK whistles. Every line has a caption.';
+
+  @override
+  String get volume => 'Volume';
+
+  @override
+  String volumePercent(int p) {
+    return '$p%';
+  }
+
+  @override
+  String get previewLabel => 'Hear a sample';
+
+  @override
+  String get previewEffect => 'Effect';
+
+  @override
+  String get previewVoice => 'Voice';
+
+  @override
+  String get previewMusic => 'Music';
 }
