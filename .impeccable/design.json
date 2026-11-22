@@ -1,0 +1,161 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-15T00:00:00Z",
+  "title": "Design System: Scam Hunter",
+  "extensions": {
+    "colorMeta": {
+      "case-navy": { "role": "primary", "displayName": "Case Navy", "canonical": "#1E3557", "tonalRamp": ["#0E1A2C", "#15263F", "#1E3557", "#34507A", "#56719B", "#8399BA", "#B9C6D9", "#EDF0F5"] },
+      "navy-tint": { "role": "primary", "displayName": "Navy Tint (8%)", "canonical": "rgba(30,53,87,0.08)" },
+      "navy-selected": { "role": "primary", "displayName": "Navy Selected", "canonical": "#EDF0F5" },
+      "evidence-red": { "role": "tertiary", "displayName": "Evidence Red", "canonical": "#B4433A", "tonalRamp": ["#4A1814", "#73241E", "#9A342C", "#B4433A", "#CB6B62", "#DE968F", "#EEC3BF", "#F9E9E7"] },
+      "red-mark": { "role": "tertiary", "displayName": "Red Mark (18%)", "canonical": "rgba(180,67,58,0.18)" },
+      "evidence-green": { "role": "tertiary", "displayName": "Evidence Green", "canonical": "#2C6E4E", "tonalRamp": ["#0F2A1D", "#173F2C", "#215639", "#2C6E4E", "#4C8D6C", "#7DB096", "#B6D5C4", "#E6F1EB"] },
+      "green-mark": { "role": "tertiary", "displayName": "Green Mark (18%)", "canonical": "rgba(44,110,78,0.18)" },
+      "caution-amber": { "role": "tertiary", "displayName": "Caution Amber", "canonical": "#94600F", "tonalRamp": ["#3A2505", "#5A3A08", "#7A4F0C", "#94600F", "#B5822F", "#D1A963", "#E8D1A6", "#F8EEDC"] },
+      "amber-mark": { "role": "tertiary", "displayName": "Amber Mark (18%)", "canonical": "rgba(148,96,15,0.18)" },
+      "paper-ground": { "role": "neutral", "displayName": "Paper Ground", "canonical": "#F6F4EF", "tonalRamp": ["#2A2925", "#4A4842", "#6E6B63", "#97938A", "#BEBAB0", "#E3DFD6", "#ECE9E2", "#F6F4EF"] },
+      "card-white": { "role": "neutral", "displayName": "Card White", "canonical": "#FFFFFF" },
+      "sunken-paper": { "role": "neutral", "displayName": "Sunken Paper", "canonical": "#ECE9E2" },
+      "hairline": { "role": "neutral", "displayName": "Hairline", "canonical": "#E3DFD6" },
+      "ink": { "role": "neutral", "displayName": "Ink", "canonical": "#15171C", "tonalRamp": ["#15171C", "#2B2E35", "#43464E", "#5E626B", "#8D9098", "#B4B6BC", "#D8D9DC", "#F0F1F2"] },
+      "graphite": { "role": "neutral", "displayName": "Graphite", "canonical": "#5E626B" },
+      "pencil": { "role": "neutral", "displayName": "Pencil (icons only)", "canonical": "#8D9098" },
+      "sms-incoming": { "role": "neutral", "displayName": "SMS Incoming", "canonical": "#E9E6DF" },
+      "chat-thread": { "role": "neutral", "displayName": "Chat Thread", "canonical": "#F1EDE5" }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Numeral", "purpose": "Result score at 72px; Home cover case number at 56px. Tabular." },
+      "headline": { "displayName": "Large Title", "purpose": "Page title on every full screen." },
+      "title-1": { "displayName": "Title 1", "purpose": "Featured case title and decision heading." },
+      "title-2": { "displayName": "Title 2", "purpose": "Sentence-case section headings and dialog titles." },
+      "title-3": { "displayName": "Headline", "purpose": "Row titles, finding labels, app bar titles." },
+      "stat": { "displayName": "Stat", "purpose": "Compact stats split by hairlines. Tabular." },
+      "body": { "displayName": "Body", "purpose": "Evidence text, row titles, field text." },
+      "callout": { "displayName": "Callout", "purpose": "Summaries, explanations, dialog bodies; graphite." },
+      "subhead": { "displayName": "Subhead", "purpose": "Control labels, snackbar text." },
+      "footnote": { "displayName": "Footnote", "purpose": "Meta lines, row subtitles, section footers; graphite." },
+      "label": { "displayName": "Caption", "purpose": "Nav labels and data-field labels; sentence case, untracked." },
+      "button": { "displayName": "Button", "purpose": "All button labels." }
+    },
+    "shadows": [
+      { "name": "thumb-lift", "value": "0 1px 4px rgba(0,0,0,0.08)", "purpose": "Segmented-control thumb only. Everything else is flat and tonal." }
+    ],
+    "motion": [
+      { "name": "fast", "value": "180ms", "purpose": "Press scale, radio and toggle state changes." },
+      { "name": "medium", "value": "280ms", "purpose": "Page transitions, segmented thumb, reveals, pin pop-in." },
+      { "name": "slow", "value": "420ms", "purpose": "Evidence highlight swell, segmented progress fill." },
+      { "name": "decelerate", "value": "cubic-bezier(0.05, 0.7, 0.1, 1)", "purpose": "Default curve for entrances, fills and the thumb (emphasized decelerate)." },
+      { "name": "standard", "value": "cubic-bezier(0.215, 0.61, 0.355, 1)", "purpose": "easeOutCubic: press scale, count-up, outgoing page." },
+      { "name": "page-push", "value": "enter: fade + slide from 8% right; exit: slide 4% left, dim to 92%; 280ms", "purpose": "Shared-axis push between pages." },
+      { "name": "reveal-stagger", "value": "60ms per item, capped at 360ms; rise 16px", "purpose": "One-shot list entrance." },
+      { "name": "reduced-motion", "value": "MediaQuery.disableAnimations (Android setting OR in-app Reduce motion)", "purpose": "Every helper jumps to its final state; delays live inside controller timelines, never timers." }
+    ],
+    "breakpoints": []
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The one primary action on a screen: navy, full width, 54px tall.",
+      "html": "<button class=\"ds-btn-primary\">Start investigation</button>",
+      "css": ".ds-btn-primary { display: block; width: 100%; height: 54px; background: #1E3557; color: #FFFFFF; border: none; border-radius: 14px; font-family: Inter, sans-serif; font-size: 16.5px; font-weight: 600; letter-spacing: -0.2px; cursor: pointer; transition: transform 180ms cubic-bezier(0.215,0.61,0.355,1), box-shadow 180ms; } .ds-btn-primary:hover { box-shadow: inset 0 0 0 999px rgba(255,255,255,0.08); } .ds-btn-primary:active { transform: scale(0.975); } .ds-btn-primary:focus-visible { outline: 2px solid #1E3557; outline-offset: 3px; } .ds-btn-primary:disabled { background: #ECE9E2; color: #8D9098; }"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Quieter companion action: navy text on an 8% navy tint.",
+      "html": "<button class=\"ds-btn-secondary\">Browse cases</button>",
+      "css": ".ds-btn-secondary { display: block; width: 100%; height: 54px; padding: 0 16px; background: rgba(30,53,87,0.08); color: #1E3557; border: none; border-radius: 14px; font-family: Inter, sans-serif; font-size: 16.5px; font-weight: 600; letter-spacing: -0.2px; cursor: pointer; transition: transform 180ms cubic-bezier(0.215,0.61,0.355,1), background 180ms; } .ds-btn-secondary:hover { background: rgba(30,53,87,0.12); } .ds-btn-secondary:active { transform: scale(0.975); } .ds-btn-secondary:focus-visible { outline: 2px solid #1E3557; outline-offset: 3px; }"
+    },
+    {
+      "name": "Text Field",
+      "kind": "input",
+      "refersTo": "text-field",
+      "description": "White, strokeless at rest, navy outline on focus.",
+      "html": "<input class=\"ds-input\" placeholder=\"Your nickname\" />",
+      "css": ".ds-input { width: 100%; padding: 16px; background: #FFFFFF; color: #15171C; border: 1.5px solid transparent; border-radius: 12px; font-family: Inter, sans-serif; font-size: 17px; letter-spacing: -0.25px; caret-color: #1E3557; outline: none; transition: border-color 180ms; } .ds-input::placeholder { color: #5E626B; } .ds-input:focus-visible { border-color: #1E3557; } .ds-input::selection { background: rgba(30,53,87,0.18); }"
+    },
+    {
+      "name": "Bottom Navigation",
+      "kind": "nav",
+      "refersTo": "nav-bar",
+      "description": "Paper-ground bar, 64px, navy selected destination with a tint pill.",
+      "html": "<nav class=\"ds-nav\"><a class=\"ds-nav-item is-on\" href=\"#\"><span class=\"ds-nav-pill\"><svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"currentColor\"><path d=\"M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z\"/></svg></span>Home</a><a class=\"ds-nav-item\" href=\"#\"><span class=\"ds-nav-pill\"><svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\"><path d=\"M3 6.5A1.5 1.5 0 0 1 4.5 5H10l2 2h7.5A1.5 1.5 0 0 1 21 8.5v9a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 17.5z\"/></svg></span>Cases</a><a class=\"ds-nav-item\" href=\"#\"><span class=\"ds-nav-pill\"><svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\"><circle cx=\"12\" cy=\"8\" r=\"4\"/><path d=\"M4 20c1.5-4 4.5-6 8-6s6.5 2 8 6\"/></svg></span>Profile</a></nav>",
+      "css": ".ds-nav { display: flex; height: 64px; background: #F6F4EF; } .ds-nav-item { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; color: #5E626B; text-decoration: none; font-family: Inter, sans-serif; font-size: 12px; font-weight: 500; } .ds-nav-pill { display: flex; align-items: center; justify-content: center; width: 56px; height: 30px; border-radius: 15px; transition: background 280ms cubic-bezier(0.05,0.7,0.1,1); } .ds-nav-item.is-on { color: #1E3557; font-weight: 600; } .ds-nav-item.is-on .ds-nav-pill { background: rgba(30,53,87,0.08); } .ds-nav-item:hover .ds-nav-pill { background: rgba(21,23,28,0.04); } .ds-nav-item:focus-visible { outline: 2px solid #1E3557; outline-offset: -4px; border-radius: 12px; }"
+    },
+    {
+      "name": "Grouped Section",
+      "kind": "card",
+      "refersTo": "grouped-section",
+      "description": "Inset white list with hairline separators for settings-like content.",
+      "html": "<div class=\"ds-group\"><button class=\"ds-row\"><span>Language</span><span class=\"ds-row-val\">Bahasa Melayu</span></button><button class=\"ds-row\"><span>Reduce motion</span><span class=\"ds-row-val\">Off</span></button><button class=\"ds-row ds-row-chev\"><span>About</span><svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#8D9098\" stroke-width=\"2\" stroke-linecap=\"round\"><path d=\"M9 6l6 6-6 6\"/></svg></button></div>",
+      "css": ".ds-group { background: #FFFFFF; border-radius: 12px; overflow: hidden; } .ds-row { display: flex; width: 100%; align-items: center; justify-content: space-between; min-height: 52px; padding: 12px 16px; background: transparent; border: none; border-top: 0.8px solid #E3DFD6; font-family: Inter, sans-serif; font-size: 17px; letter-spacing: -0.25px; color: #15171C; text-align: left; cursor: pointer; } .ds-row:first-child { border-top: none; } .ds-row:hover { background: rgba(21,23,28,0.04); } .ds-row:focus-visible { outline: 2px solid #1E3557; outline-offset: -2px; } .ds-row-val { color: #5E626B; font-variant-numeric: tabular-nums; }"
+    },
+    {
+      "name": "Segmented Control",
+      "kind": "custom",
+      "refersTo": "segmented-control",
+      "description": "Sunken trough with a sliding white thumb; the only shadow in the system.",
+      "html": "<div class=\"ds-seg\"><button class=\"ds-seg-opt is-on\">Message</button><button class=\"ds-seg-opt\">Messenger</button></div>",
+      "css": ".ds-seg { display: flex; height: 40px; padding: 3px; background: #ECE9E2; border-radius: 10px; } .ds-seg-opt { flex: 1; border: none; background: transparent; border-radius: 8px; font-family: Inter, sans-serif; font-size: 14px; font-weight: 500; color: #5E626B; cursor: pointer; transition: background 280ms cubic-bezier(0.05,0.7,0.1,1), box-shadow 280ms; } .ds-seg-opt.is-on { background: #FFFFFF; color: #15171C; font-weight: 600; box-shadow: 0 1px 4px rgba(0,0,0,0.08); } .ds-seg-opt:hover:not(.is-on) { color: #15171C; } .ds-seg-opt:focus-visible { outline: 2px solid #1E3557; outline-offset: 1px; }"
+    },
+    {
+      "name": "Featured Case Cover",
+      "kind": "card",
+      "refersTo": "featured-case-cover",
+      "description": "Home's one featured object: large case numeral, title, summary, meta, Start.",
+      "html": "<div class=\"ds-cover\"><div class=\"ds-cover-no\"><span class=\"ds-cover-num\">06</span><span class=\"ds-cover-of\">/ 06</span></div><h3 class=\"ds-cover-title\">The RM1,250 Alert</h3><p class=\"ds-cover-sum\">A bank text about a large purchase. Scam or real?</p><div class=\"ds-cover-meta\"><span>Bank Alert</span><span class=\"ds-diff\"><i></i><i></i><i></i>Hard</span></div><button class=\"ds-cover-btn\">Start investigation</button></div>",
+      "css": ".ds-cover { background: #FFFFFF; border-radius: 18px; padding: 16px 24px 24px; font-family: Inter, sans-serif; color: #15171C; } .ds-cover-no { display: flex; align-items: baseline; gap: 8px; } .ds-cover-num { font-family: 'Inter Display', Inter, sans-serif; font-size: 56px; font-weight: 700; letter-spacing: -2px; line-height: 1; font-variant-numeric: tabular-nums; } .ds-cover-of { font-size: 20px; font-weight: 500; color: #5E626B; font-variant-numeric: tabular-nums; } .ds-cover-title { margin: 12px 0 8px; font-family: 'Inter Display', Inter, sans-serif; font-size: 27px; font-weight: 600; letter-spacing: -0.6px; line-height: 1.16; } .ds-cover-sum { margin: 0 0 16px; font-size: 15.5px; line-height: 1.42; color: #5E626B; } .ds-cover-meta { display: flex; gap: 16px; font-size: 13px; color: #5E626B; margin-bottom: 24px; } .ds-diff { display: inline-flex; align-items: flex-end; gap: 2px; } .ds-diff i { display: inline-block; width: 3px; background: #15171C; border-radius: 1px; } .ds-diff i:nth-child(1) { height: 6px; } .ds-diff i:nth-child(2) { height: 9px; } .ds-diff i:nth-child(3) { height: 12px; margin-right: 4px; } .ds-cover-btn { width: 100%; height: 54px; background: #1E3557; color: #fff; border: none; border-radius: 14px; font: 600 16.5px Inter, sans-serif; cursor: pointer; transition: transform 180ms; } .ds-cover-btn:active { transform: scale(0.975); } .ds-cover-btn:focus-visible { outline: 2px solid #1E3557; outline-offset: 3px; }"
+    },
+    {
+      "name": "Evidence Marks",
+      "kind": "custom",
+      "refersTo": "evidence-pin-red",
+      "description": "Signature: highlighted phrase plus numbered pin (red flag, trust sign), hint underline, and the dashed '?' missed pin.",
+      "html": "<p class=\"ds-ev\">Your parcel is held. <mark class=\"ds-mark-red\">Pay RM2.50 within 24 hours</mark><span class=\"ds-pin ds-pin-red\">1</span> at <mark class=\"ds-mark-hint\">poslaju-my.delivery-help.co</mark> or call <mark class=\"ds-mark-green\">the number on our official site</mark><span class=\"ds-pin ds-pin-green\">2</span>. Missed: <span class=\"ds-pin ds-pin-missed\">?</span></p>",
+      "css": ".ds-ev { font-family: Inter, sans-serif; font-size: 17px; line-height: 1.6; letter-spacing: -0.25px; color: #15171C; } .ds-mark-red { background: rgba(180,67,58,0.18); color: inherit; transition: background 420ms cubic-bezier(0.05,0.7,0.1,1); } .ds-mark-red:hover { background: rgba(180,67,58,0.36); } .ds-mark-green { background: rgba(44,110,78,0.18); color: inherit; transition: background 420ms; } .ds-mark-green:hover { background: rgba(44,110,78,0.36); } .ds-mark-hint { background: rgba(148,96,15,0.18); color: inherit; text-decoration: underline dashed #94600F; } .ds-pin { display: inline-flex; align-items: center; justify-content: center; width: 18px; height: 18px; margin: 0 4px 0 3px; border-radius: 50%; color: #fff; font-size: 10px; font-weight: 700; font-variant-numeric: tabular-nums; vertical-align: middle; } .ds-pin-red { background: #B4433A; } .ds-pin-green { background: #2C6E4E; } .ds-pin-missed { background: transparent; color: #B4433A; border: 1.5px dashed #B4433A; box-sizing: border-box; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Marked-Up Case File",
+    "overview": "Scam Hunter looks like a case file on a desk in daylight, not a game dashboard. The ground is warm paper, the type is near-black ink, and the one deep navy accent is the pen the player acts with. Evidence (a simulated SMS, chat, email, web page or bank app) is the only place the screen gets busy. Everything around it stays quiet so the player's own marks stand out: a soft highlight on the phrase they found and a small numbered pin beside it. Those numbers follow the clue from the evidence to the decision and onto the result screen.\n\nThe structure borrows Apple's Human Interface Guidelines and runs on Android with Android navigation and Back behaviour. It uses large titles, inset grouped lists with hairline separators, a sliding segmented control, full-width bottom actions and generous whitespace. Density is low. Each screen has one featured object at most, and the rest is editorial rows on the paper ground. Nothing glows. There are no gradients, and depth comes from tone, not shadow.\n\nMotion confirms things and never decorates. A page pushes in along a short shared axis, content rises once as it appears, and a found clue swells once and settles. A correctly solved case earns the one celebration: a ~1.3s fall of small paper flecks in navy, success green and neutral tan, starting below the verdict line and behind the text (red and amber are never used, by the Meaning-Only Signal Rule). Nothing loops. When reduced motion is on (from Android's setting or the in-app \"Reduce motion\" switch), every helper jumps to its final state.",
+    "keyCharacteristics": [
+      "Light ground only: warm paper (#F6F4EF), white grouped surfaces, ink text. There is no dark theme in this system.",
+      "One accent: navy for action and selection. Red, green and amber appear only where they mean something.",
+      "Numbered evidence pins are the signature, and they carry from investigation to decision to result.",
+      "Large titles in Inter Display. Reading and controls in Inter.",
+      "Tonal depth. A single shadow exists only on the segmented-control thumb.",
+      "One-shot motion, 180–420 ms, emphasized-decelerate curve. Reduced motion keeps final states."
+    ],
+    "rules": [
+      { "name": "The One Pen Rule", "body": "Navy is the only colour that means \"you can act here\" or \"you chose this\". No second accent and no coloured avatars or badges. Avatars differ by glyph only, on sunken paper.", "section": "colors" },
+      { "name": "The Meaning-Only Signal Rule", "body": "Red, green and amber never decorate. Red and green mark evidence and judged outcomes (found, missed, best, bad, solved, destructive). Amber marks hints and caution. If removing the colour would lose no information, the colour should not be there.", "section": "colors" },
+      { "name": "The Pencil Rule", "body": "Pencil (#8D9098, about 3:1 on paper) is for icons and decoration only and never carries readable text. Secondary text uses graphite.", "section": "colors" },
+      { "name": "The No-Eyebrow Rule", "body": "Headings stand alone. No small caps, uppercase or tracked label sits above a title or section heading. Section headings are sentence-case Title 2. Context goes in a footnote below, or in the title itself.", "section": "typography" },
+      { "name": "The Tabular Numbers Rule", "body": "Every number that changes or is compared (score, XP, coins, stats, pins, best score) uses tabular figures.", "section": "typography" },
+      { "name": "The One Featured Object Rule", "body": "A screen gets at most one card-like featured surface. Do not wrap every section in a card. Rows on paper are the default.", "section": "layout" },
+      { "name": "The Paper-Not-Plastic Rule", "body": "Separate layers by tone and hairlines, never by drop shadows, glows or gradients.", "section": "elevation" }
+    ],
+    "dos": [
+      "Do keep every screen on paper ground (#F6F4EF) with white grouped surfaces. Light ground only.",
+      "Do use navy for the one primary action and for selection, and nothing else.",
+      "Do use red and green only for evidence marks and judged outcomes, and amber only for hints and caution.",
+      "Do carry a clue's number unchanged from the evidence pin to the decision and the result.",
+      "Do give Home exactly one featured card (the next case). Use editorial rows on paper elsewhere and inset grouped lists for settings-like content.",
+      "Do keep motion one-shot: 180ms for presses and toggles, 280ms for pages and controls, 420ms for highlights and segmented fills, all on the decelerate curve (cubic-bezier(0.05, 0.7, 0.1, 1)).",
+      "Do route every animation through reduced motion so it lands on its final state instantly, and put delays inside the controller timeline, not in timers.",
+      "Do use tabular figures for every changing number."
+    ],
+    "donts": [
+      "Don't put an eyebrow, kicker or uppercase caption label above a heading or above the finding tray.",
+      "Don't use pencil (#8D9098) for readable text.",
+      "Don't loop any animation, pulse indefinitely, or add idle motion.",
+      "Don't add gradients, glows, neon, or drop shadows beyond the segmented-control thumb.",
+      "Don't colour avatars, badges or stats. Avatars differ by glyph on sunken paper.",
+      "Don't build stat-tile grids or badge walls. Stats are three compact figures split by hairlines.",
+      "Don't introduce a dark theme without a new system decision. This system is defined on a light ground."
+    ]
+  }
+}

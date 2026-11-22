@@ -1,0 +1,52 @@
+name: scam_hunter
+description: "Scam Hunter - permainan pendidikan keselamatan digital"
+publish_to: 'none'
+
+# build-name is Android versionName, build-number is versionCode.
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.7.2
+
+dependencies:
+  audioplayers: ^6.6.0
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+  intl: any
+  shared_preferences: ^2.5.3
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^5.0.0
+
+flutter:
+  uses-material-design: true
+  # UI strings live in lib/l10n/*.arb (see l10n.yaml).
+  generate: true
+
+  assets:
+    - assets/fonts/Inter-OFL.txt
+    - assets/fonts/Archivo-OFL.txt
+    # Synthesized by tool/generate_sounds.py; owned by the project, no licence needed.
+    - assets/sounds/
+
+  # Inter 4.1 (SIL OFL 1.1, assets/fonts/Inter-OFL.txt): reading text and controls.
+  # Archivo variable, wdth + wght axes (SIL OFL 1.1, assets/fonts/Archivo-OFL.txt):
+  # headings, numbers and stamps. Weight and width are set with fontVariations.
+  fonts:
+    - family: Inter
+      fonts:
+        - asset: assets/fonts/Inter-Regular.ttf
+          weight: 400
+        - asset: assets/fonts/Inter-Medium.ttf
+          weight: 500
+        - asset: assets/fonts/Inter-SemiBold.ttf
+          weight: 600
+        - asset: assets/fonts/Inter-Bold.ttf
+          weight: 700
+    - family: Archivo
+      fonts:
+        - asset: assets/fonts/Archivo-Variable.ttf

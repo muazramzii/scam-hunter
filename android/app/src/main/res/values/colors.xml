@@ -1,0 +1,6 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Matches C.ground and C.accent in lib/ui/tokens.dart -->
+    <color name="splash_background">#FFFFFF</color>
+    <color name="ic_launcher_background">#FFD43B</color>
+</resources>

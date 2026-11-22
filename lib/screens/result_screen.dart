@@ -1,0 +1,453 @@
+import 'package:flutter/material.dart';
+
+import '../l10n/gen/app_localizations.dart';
+import '../logic/progression.dart';
+import '../logic/scoring.dart';
+import '../models/case_model.dart';
+import '../state/app_scope.dart';
+import '../state/app_state.dart';
+import '../ui/components.dart';
+import '../ui/motion.dart';
+import '../ui/tokens.dart';
+import 'briefing_screen.dart';
+import 'investigation_screen.dart';
+
+/// Timeline of the result's entrance, in milliseconds from opening.
+abstract final class _At {
+  static const outcome = 0;
+  static const score = 90;
+  static const stamp = 320; // after the page has arrived, before the score lands
+  static const rewards = 180;
+  static const breakdown = 270;
+  static const rewardCount = 450; // XP and coins start rolling
+  static const milestones = 1000; // level up, achievements, mission: after the score lands
+}
+
+class ResultScreen extends StatelessWidget {
+  const ResultScreen({
+    super.key,
+    required this.scamCase,
+    required this.result,
+    required this.reward,
+    required this.foundOrder,
+  });
+
+  final ScamCase scamCase;
+  final CaseResult result;
+  final RewardSummary reward;
+
+  /// Clue ids in the order the player found them; their evidence numbers.
+  final List<String> foundOrder;
+
+  String _outcome(AppLocalizations s) {
+    if (scamCase.isScam) return result.verdictCorrect ? s.outcomeCorrectScam : s.outcomeWrongScam;
+    return result.verdictCorrect ? s.outcomeCorrectLegit : s.outcomeWrongLegit;
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final app = context.app;
+    final s = context.s;
+    final lang = app.lang;
+    final action = scamCase.actions[result.actionIndex];
+    final best = scamCase.actions.firstWhere((a) => a.quality == ActionQuality.best);
+    final missed = [for (final c in scamCase.clues) if (!foundOrder.contains(c.id)) c];
+    final next = app.caseAfter(scamCase);
+    final canGoNext = next != null && app.isUnlocked(next);
+    final b = result.breakdown;
+    final chapter = reward.chapterCompleted;
+    final milestones = [
+      if (chapter != null) (Icons.auto_stories_outlined, s.chapterComplete(chapter.number, chapter.title.of(lang))),
+      if (reward.leveledUp)
+        (Icons.trending_up_rounded, s.levelUp(reward.levelAfter, levelTitle(reward.levelAfter).of(lang))),
+      for (final a in reward.newAchievements) (a.icon, s.achievementUnlocked(a.title.of(lang))),
+      if (reward.missionCompleted) (Icons.today_outlined, s.missionDone),
+    ];
+
+    Widget at(int ms, Widget child) => Reveal(delay: Duration(milliseconds: ms), child: child);
+
+    final body = ListView(
+      padding: const EdgeInsets.only(bottom: Sp.xl),
+      children: [
+        // Outcome and score
+        Padding(
+          padding: const EdgeInsets.fromLTRB(Sp.gutter, Sp.s, Sp.gutter, 0),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              at(
+                _At.outcome,
+                result.verdictCorrect
+                    ? Row(
+                        children: [
+                          const AnimatedCheck(size: 22, delay: Duration(milliseconds: 150)),
+                          const SizedBox(width: Sp.s),
+                          Expanded(child: Semantics(header: true, child: Text(_outcome(s), style: T.title2))),
+                        ],
+                      )
+                    // Not the verdict they chose: a small shake, never a penalty sound or red screen.
+                    : Shake(
+                        trigger: 1,
+                        distance: 4,
+                        child: Row(
+                          children: [
+                            const Icon(Icons.info_rounded, color: C.warning, size: 22),
+                            const SizedBox(width: Sp.s),
+                            Expanded(child: Semantics(header: true, child: Text(_outcome(s), style: T.title2))),
+                          ],
+                        ),
+                      ),
+              ),
+              const SizedBox(height: Sp.xl),
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.center,
+                children: [
+                  Expanded(
+                    child: at(
+                      _At.score,
+                      Row(
+                        crossAxisAlignment: CrossAxisAlignment.baseline,
+                        textBaseline: TextBaseline.alphabetic,
+                        children: [
+                          CountUp(
+                            value: result.score,
+                            from: 0,
+                            style: T.numeral,
+                            duration: const Duration(milliseconds: 900),
+                            delay: const Duration(milliseconds: 120),
+                          ),
+                          const SizedBox(width: Sp.s),
+                          Flexible(child: Text(s.scoreOutOf, style: T.callout)),
+                        ],
+                      ),
+                    ),
+                  ),
+                  // The case's truth, stamped once: the game's signature moment.
+                  Stamp(
+                    scamCase.isScam ? s.stampScam : s.stampLegit,
+                    color: scamCase.isScam ? C.dangerFill : C.successFill,
+                    angle: -0.18,
+                    size: 24,
+                    slam: true,
+                    slamDelay: const Duration(milliseconds: _At.stamp),
+                    onLanded: () => Fx.confirm(context),
+                  ),
+                ],
+              ),
+              const SizedBox(height: Sp.l),
+              at(
+                _At.rewards,
+                Wrap(
+                  spacing: Sp.l,
+                  runSpacing: Sp.xs,
+                  children: [
+                    CountUp(
+                      value: reward.xpGained,
+                      from: 0,
+                      format: s.xpEarned,
+                      delay: const Duration(milliseconds: _At.rewardCount),
+                      style: T.title2.copyWith(fontSize: 18),
+                    ),
+                    if (reward.coinsGained > 0)
+                      Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          const CoinMark(size: 14),
+                          const SizedBox(width: 5),
+                          CountUp(
+                            value: reward.coinsGained,
+                            from: 0,
+                            format: s.coinsEarned,
+                            delay: const Duration(milliseconds: _At.rewardCount + 120),
+                            style: T.title2.copyWith(fontSize: 18),
+                          ),
+                        ],
+                      ),
+                  ],
+                ),
+              ),
+              if (!reward.firstClear && reward.xpGained == 0) ...[
+                const SizedBox(height: Sp.xs),
+                Text(s.noNewXp, style: T.footnote),
+              ],
+              // Level up, achievements and the daily mission arrive after the score
+              // settles, with one reward chime as they appear.
+              if (milestones.isNotEmpty)
+                _OnceAfter(
+                  delay: const Duration(milliseconds: _At.milestones),
+                  run: () => Fx.reward(context),
+                ),
+              for (final (i, line) in milestones.indexed) ...[
+                const SizedBox(height: Sp.s),
+                Reveal(
+                  delay: Duration(milliseconds: _At.milestones + i * 140),
+                  offset: const Offset(0, 8),
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      PopIn(
+                        delay: Duration(milliseconds: _At.milestones + i * 140),
+                        child: Icon(line.$1, size: 18, color: C.ink),
+                      ),
+                      const SizedBox(width: Sp.s),
+                      Expanded(child: Text(line.$2, style: T.footnote.copyWith(color: C.ink))),
+                    ],
+                  ),
+                ),
+              ],
+            ],
+          ),
+        ),
+        const SizedBox(height: Sp.xl),
+        at(
+          _At.breakdown,
+          GroupedSection(
+            children: [
+              _ScoreRow(s.breakdownEvidence, '${b.evidence}/${Scoring.evidenceMax}'),
+              _ScoreRow(s.breakdownVerdict, '${b.verdict}/${Scoring.verdictPoints}'),
+              _ScoreRow(s.breakdownAction, '${b.action}/${Scoring.bestActionPoints}'),
+              if (b.penalty > 0) _ScoreRow(s.breakdownDeductions, '−${b.penalty}', color: C.danger),
+            ],
+          ),
+        ),
+
+        // Why
+        SectionHeading(s.why),
+        _Para(scamCase.verdictExplanation.of(lang)),
+
+        // Evidence, numbered as it was marked; missed clues keep the pin shape, empty.
+        if (foundOrder.isNotEmpty) ...[
+          SectionHeading(
+            s.whatYouFound,
+            trailing: Text('${foundOrder.length}/${scamCase.clues.length}',
+                style: T.footnote.copyWith(fontFeatures: T.tabular)),
+          ),
+          for (final (i, id) in foundOrder.indexed)
+            _ClueItem(clue: scamCase.clue(id), lead: EvidencePin(number: i + 1, kind: scamCase.clue(id).kind, size: 22)),
+        ],
+        if (missed.isNotEmpty) ...[
+          SectionHeading(s.whatYouMissed),
+          for (final c in missed)
+            _ClueItem(clue: c, lead: EvidencePin(number: 0, kind: c.kind, size: 22, missed: true)),
+        ],
+
+        // Action
+        SectionHeading(s.yourAction),
+        _ActionItem(option: action),
+        if (action.quality != ActionQuality.best) ...[
+          SectionHeading(s.bestAction, padding: const EdgeInsets.fromLTRB(Sp.gutter, Sp.xl, Sp.gutter, Sp.m)),
+          _ActionItem(option: best),
+        ],
+
+        // Lesson: one habit to keep, then the rest quietly.
+        SectionHeading(s.safetyLesson),
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: Sp.gutter),
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              const Padding(
+                padding: EdgeInsets.only(top: 1),
+                child: Icon(Icons.shield_outlined, size: 22, color: C.ink),
+              ),
+              const SizedBox(width: Sp.m),
+              Expanded(child: Text(scamCase.tips.first.of(lang), style: T.headline)),
+            ],
+          ),
+        ),
+        if (scamCase.tips.length > 1) ...[
+          Padding(
+            padding: const EdgeInsets.fromLTRB(Sp.gutter, Sp.xl, Sp.gutter, Sp.s),
+            child: Text(s.alsoRemember, style: T.subhead.copyWith(color: C.inkSecondary)),
+          ),
+          for (final tip in scamCase.tips.skip(1))
+            Padding(
+              padding: const EdgeInsets.fromLTRB(Sp.gutter, 0, Sp.gutter, Sp.s),
+              child: Text(tip.of(lang), style: T.callout.copyWith(fontSize: 15)),
+            ),
+        ],
+        Padding(
+          padding: const EdgeInsets.fromLTRB(Sp.gutter, Sp.xl, Sp.gutter, 0),
+          child: Text(s.disclaimer, style: T.footnote),
+        ),
+      ],
+    );
+
+    return Scaffold(
+      appBar: AppBar(
+        automaticallyImplyLeading: false,
+        leading: IconButton(
+          tooltip: s.backHome,
+          icon: const Icon(Icons.close_rounded),
+          onPressed: () => Navigator.of(context).pop(),
+        ),
+        title: Text(scamCase.title.of(lang), overflow: TextOverflow.ellipsis),
+      ),
+      body: Stack(
+        children: [
+          // A short, quiet burst for a correctly solved case. It starts below the
+          // verdict line and only falls, behind the score, so the outcome stays
+          // readable. Never blocks touches.
+          if (result.verdictCorrect)
+            const Positioned(left: 0, right: 0, top: 64, height: 420, child: ConfettiBurst()),
+          body,
+        ],
+      ),
+      bottomNavigationBar: BottomActions(
+        showDivider: true,
+        children: [
+          AttentionPulse(
+            child: PrimaryButton(
+              label: canGoNext ? s.nextCase : s.continueLabel,
+              icon: canGoNext ? Icons.arrow_forward_rounded : null,
+              onPressed: () {
+                Fx.tap(context);
+                if (canGoNext) {
+                  Navigator.of(context).pushReplacement(appRoute(context, BriefingScreen(scamCase: next)));
+                } else {
+                  Navigator.of(context).pop();
+                }
+              },
+            ),
+          ),
+          const SizedBox(height: Sp.xs),
+          TextButton(
+            onPressed: () =>
+                Navigator.of(context).pushReplacement(appRoute(context, InvestigationScreen(scamCase: scamCase))),
+            child: Text(s.tryAgain),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _Para extends StatelessWidget {
+  const _Para(this.text);
+  final String text;
+
+  @override
+  Widget build(BuildContext context) =>
+      Padding(padding: const EdgeInsets.symmetric(horizontal: Sp.gutter), child: Text(text, style: T.body));
+}
+
+class _ScoreRow extends StatelessWidget {
+  const _ScoreRow(this.label, this.value, {this.color});
+  final String label;
+  final String value;
+  final Color? color;
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: Sp.l, vertical: 13),
+      child: Row(
+        children: [
+          Expanded(child: Text(label, style: T.body.copyWith(fontSize: 16))),
+          Text(value, style: T.body.copyWith(fontSize: 16, fontWeight: FontWeight.w600, color: color, fontFeatures: T.tabular)),
+        ],
+      ),
+    );
+  }
+}
+
+class _ClueItem extends StatelessWidget {
+  const _ClueItem({required this.clue, required this.lead});
+  final Clue clue;
+  final Widget lead;
+
+  @override
+  Widget build(BuildContext context) {
+    final lang = context.app.lang;
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(Sp.gutter, 0, Sp.gutter, Sp.l),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Padding(padding: const EdgeInsets.only(top: 1), child: lead),
+          const SizedBox(width: Sp.m),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(clue.label.of(lang), style: T.headline.copyWith(fontSize: 16)),
+                const SizedBox(height: 3),
+                Text(clue.explanation.of(lang), style: T.callout.copyWith(fontSize: 15)),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _ActionItem extends StatelessWidget {
+  const _ActionItem({required this.option});
+  final ActionOption option;
+
+  @override
+  Widget build(BuildContext context) {
+    final lang = context.app.lang;
+    final (color, icon) = switch (option.quality) {
+      ActionQuality.best => (C.success, Icons.check_circle_rounded),
+      ActionQuality.okay => (C.warning, Icons.remove_circle_rounded),
+      ActionQuality.bad => (C.danger, Icons.cancel_rounded),
+    };
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: Sp.gutter),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Icon(icon, color: color, size: 22),
+          const SizedBox(width: Sp.m),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                // The mark carries the verdict; the action itself reads as plain text.
+                Text(option.text.of(lang), style: T.body.copyWith(fontSize: 16)),
+                const SizedBox(height: 4),
+                Text(option.feedback.of(lang), style: T.callout.copyWith(fontSize: 15)),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// Runs [run] once, [delay] after first appearing. Driven by the page's own
+/// ticker (no timer), so it pauses with the page and never fires after it closes.
+class _OnceAfter extends StatefulWidget {
+  const _OnceAfter({required this.delay, required this.run});
+  final Duration delay;
+  final VoidCallback run;
+
+  @override
+  State<_OnceAfter> createState() => _OnceAfterState();
+}
+
+class _OnceAfterState extends State<_OnceAfter> with SingleTickerProviderStateMixin {
+  late final AnimationController _c;
+
+  @override
+  void initState() {
+    super.initState();
+    _c = AnimationController(vsync: this, duration: widget.delay)
+      ..addStatusListener((s) {
+        if (s == AnimationStatus.completed && mounted) widget.run();
+      })
+      ..forward();
+  }
+
+  @override
+  void dispose() {
+    _c.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => const SizedBox.shrink();
+}
