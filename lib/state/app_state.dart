@@ -10,22 +10,117 @@ import '../logic/progression.dart';
 import '../logic/scoring.dart';
 import '../models/case_model.dart';
 
+int _asInt(Object? v, [int fallback = 0]) => v is num ? v.toInt() : fallback;
+
+/// The details of the most recent attempt at a case, for the Evidence Journal.
+/// Only language-independent ids and numbers are stored, never translated text,
+/// so switching language can never break a saved journal.
+class LastAttempt {
+  const LastAttempt({
+    required this.foundClueIds,
+    required this.falseFlags,
+    required this.hintsUsed,
+    required this.verdictCorrect,
+    required this.actionIndex,
+    required this.score,
+  });
+
+  final List<String> foundClueIds;
+  final int falseFlags;
+  final int hintsUsed;
+  final bool verdictCorrect;
+  final int actionIndex;
+  final int score;
+
+  Map<String, dynamic> toJson() => {
+        'f': foundClueIds,
+        'x': falseFlags,
+        'h': hintsUsed,
+        'v': verdictCorrect,
+        'a': actionIndex,
+        's': score,
+      };
+
+  /// Returns null when the data is damaged, so the journal simply shows less.
+  static LastAttempt? fromJson(Object? j) {
+    if (j is! Map) return null;
+    final found = j['f'];
+    if (found is! List) return null;
+    return LastAttempt(
+      foundClueIds: [for (final id in found) if (id is String) id],
+      falseFlags: _asInt(j['x']),
+      hintsUsed: _asInt(j['h']),
+      verdictCorrect: j['v'] == true,
+      actionIndex: _asInt(j['a']),
+      score: _asInt(j['s']),
+    );
+  }
+}
+
 class CaseProgress {
-  const CaseProgress({this.bestScore = 0, this.stars = 0, this.completed = false, this.attempts = 0});
+  const CaseProgress({
+    this.bestScore = 0,
+    this.stars = 0,
+    this.completed = false,
+    this.attempts = 0,
+    this.correctVerdicts = 0,
+    this.last,
+  });
 
   final int bestScore;
   final int stars;
   final bool completed;
   final int attempts;
 
-  Map<String, dynamic> toJson() => {'b': bestScore, 's': stars, 'c': completed, 'a': attempts};
+  /// Attempts where the scam-or-legitimate verdict was right (for mastery).
+  final int correctVerdicts;
+
+  /// null for cases played before V2 and for damaged data.
+  final LastAttempt? last;
+
+  Map<String, dynamic> toJson() => {
+        'b': bestScore,
+        's': stars,
+        'c': completed,
+        'a': attempts,
+        'cv': correctVerdicts,
+        if (last != null) 'l': last!.toJson(),
+      };
 
   factory CaseProgress.fromJson(Map<String, dynamic> j) => CaseProgress(
-        bestScore: j['b'] as int? ?? 0,
-        stars: j['s'] as int? ?? 0,
-        completed: j['c'] as bool? ?? false,
-        attempts: j['a'] as int? ?? 0,
+        bestScore: _asInt(j['b']).clamp(0, 100),
+        stars: _asInt(j['s']).clamp(0, 3),
+        completed: j['c'] == true,
+        attempts: _asInt(j['a']).clamp(0, 1000000),
+        correctVerdicts: _asInt(j['cv']).clamp(0, 1000000),
+        last: LastAttempt.fromJson(j['l']),
       );
+}
+
+/// Local stats for Quick Scan. No XP or coins: it never touches progression.
+class QuickScanStats {
+  const QuickScanStats({this.rounds = 0, this.cleanRounds = 0, this.streak = 0, this.bestStreak = 0, this.sessions = 0});
+
+  final int rounds;
+
+  /// Rounds with the right verdict and the safest action.
+  final int cleanRounds;
+  final int streak;
+  final int bestStreak;
+  final int sessions;
+
+  Map<String, dynamic> toJson() => {'r': rounds, 'c': cleanRounds, 's': streak, 'b': bestStreak, 'n': sessions};
+
+  factory QuickScanStats.fromJson(Object? j) {
+    if (j is! Map) return const QuickScanStats();
+    return QuickScanStats(
+      rounds: _asInt(j['r']).clamp(0, 1000000),
+      cleanRounds: _asInt(j['c']).clamp(0, 1000000),
+      streak: _asInt(j['s']).clamp(0, 1000000),
+      bestStreak: _asInt(j['b']).clamp(0, 1000000),
+      sessions: _asInt(j['n']).clamp(0, 1000000),
+    );
+  }
 }
 
 /// What a submitted attempt earned, shown on the result screen.
@@ -82,6 +177,8 @@ class AppState extends ChangeNotifier {
   static const _kMissionProgress = 'missionProgress';
   static const _kMissionClaimed = 'missionClaimed';
   static const _kCompanion = 'companion';
+  static const _kSchema = 'schema';
+  static const _kQuickScan = 'quickScan';
   static const _kVoice = 'voice';
   static const _kVolume = 'volume';
   static const _kStoryIntros = 'storyIntros';
@@ -110,6 +207,13 @@ class AppState extends ChangeNotifier {
   double _volume = 1.0;
   bool _storyIntros = true;
   Set<String> _storySeen = {};
+  QuickScanStats _quickScan = const QuickScanStats();
+
+  /// Version of the saved data. 1 = V1 (no version key), 2 = V2.
+  static const schemaVersion = 2;
+
+  /// The version found on disk when the app started (null for a fresh install).
+  int? loadedSchema;
 
   static Future<AppState> load({DateTime Function()? clock}) async {
     final prefs = await SharedPreferences.getInstance();
@@ -118,73 +222,124 @@ class AppState extends ChangeNotifier {
     return s;
   }
 
-  void _read() {
-    final p = _prefs;
-    final langCode = p.getString(_kLang);
-    _lang = langCode == null ? null : Lang.fromCode(langCode);
-    _name = p.getString(_kName) ?? '';
-    _onboarded = p.getBool(_kOnboarded) ?? false;
-    _xp = p.getInt(_kXp) ?? 0;
-    _coins = p.getInt(_kCoins) ?? Rewards.startingCoins;
-    _avatarId = p.getString(_kAvatar) ?? avatars.first.id;
-    _ownedAvatars = (p.getStringList(_kOwnedAvatars) ?? const []).toSet();
-    _progress = {};
-    final raw = p.getString(_kProgress);
-    if (raw != null) {
-      try {
-        final map = jsonDecode(raw) as Map<String, dynamic>;
-        map.forEach((k, v) => _progress[k] = CaseProgress.fromJson(v as Map<String, dynamic>));
-      } on FormatException {
-        _progress = {};
-      }
+  /// Reads one saved value. Anything missing, of the wrong type or otherwise
+  /// damaged becomes [fallback]; a bad value must never stop the app starting.
+  T _get<T>(T Function(SharedPreferences p) read, T fallback) {
+    try {
+      return read(_prefs);
+    } catch (e) {
+      debugPrint('Ignoring unreadable saved value: $e');
+      return fallback;
     }
-    _achievements = (p.getStringList(_kAchievements) ?? const [])
+  }
+
+  void _read() {
+    loadedSchema = _get<int?>((p) => p.getInt(_kSchema), null);
+    // V1 saves have no version key and the same shape minus the V2 additions,
+    // which all default safely, so there is nothing to rewrite: they load as is.
+    // A save from a newer version is read best-effort and never downgraded.
+    final langCode = _get<String?>((p) => p.getString(_kLang), null);
+    _lang = langCode == null ? null : Lang.fromCode(langCode);
+    _name = _get<String?>((p) => p.getString(_kName), null) ?? '';
+    _onboarded = _get<bool?>((p) => p.getBool(_kOnboarded), null) ?? false;
+    _xp = (_get<int?>((p) => p.getInt(_kXp), null) ?? 0).clamp(0, 100000000);
+    _coins = (_get<int?>((p) => p.getInt(_kCoins), null) ?? Rewards.startingCoins).clamp(0, 100000000);
+    _avatarId = _get<String?>((p) => p.getString(_kAvatar), null) ?? avatars.first.id;
+    _ownedAvatars = (_get<List<String>?>((p) => p.getStringList(_kOwnedAvatars), null) ?? const []).toSet();
+    _progress = _readProgress();
+    _achievements = (_get<List<String>?>((p) => p.getStringList(_kAchievements), null) ?? const [])
         .map((n) => Achievement.values.where((a) => a.name == n))
         .expand((e) => e)
         .toSet();
-    _totalRedFlags = p.getInt(_kRedFlags) ?? 0;
-    _sound = p.getBool(_kSound) ?? true;
-    _vibration = p.getBool(_kVibration) ?? true;
-    _reduceMotion = p.getBool(_kReduceMotion) ?? false;
-    _largeText = p.getBool(_kLargeText) ?? false;
-    _music = p.getBool(_kMusic) ?? false;
-    _missionDate = p.getString(_kMissionDate) ?? '';
-    _missionProgress = p.getInt(_kMissionProgress) ?? 0;
-    _missionClaimed = p.getBool(_kMissionClaimed) ?? false;
-    _companion = p.getBool(_kCompanion) ?? true;
-    _voice = p.getBool(_kVoice) ?? true;
-    _volume = (p.getDouble(_kVolume) ?? 1.0).clamp(0.0, 1.0);
-    _storyIntros = p.getBool(_kStoryIntros) ?? true;
-    _storySeen = (p.getStringList(_kStorySeen) ?? const []).toSet();
+    _totalRedFlags = (_get<int?>((p) => p.getInt(_kRedFlags), null) ?? 0).clamp(0, 100000000);
+    _sound = _get<bool?>((p) => p.getBool(_kSound), null) ?? true;
+    _vibration = _get<bool?>((p) => p.getBool(_kVibration), null) ?? true;
+    _reduceMotion = _get<bool?>((p) => p.getBool(_kReduceMotion), null) ?? false;
+    _largeText = _get<bool?>((p) => p.getBool(_kLargeText), null) ?? false;
+    _music = _get<bool?>((p) => p.getBool(_kMusic), null) ?? false;
+    _missionDate = _get<String?>((p) => p.getString(_kMissionDate), null) ?? '';
+    _missionProgress = _get<int?>((p) => p.getInt(_kMissionProgress), null) ?? 0;
+    _missionClaimed = _get<bool?>((p) => p.getBool(_kMissionClaimed), null) ?? false;
+    _companion = _get<bool?>((p) => p.getBool(_kCompanion), null) ?? true;
+    _voice = _get<bool?>((p) => p.getBool(_kVoice), null) ?? true;
+    final vol = _get<double?>((p) => p.getDouble(_kVolume), null) ?? 1.0;
+    _volume = vol.isNaN || vol < 0 || vol > 1 ? 1.0 : vol;
+    _storyIntros = _get<bool?>((p) => p.getBool(_kStoryIntros), null) ?? true;
+    _storySeen = (_get<List<String>?>((p) => p.getStringList(_kStorySeen), null) ?? const []).toSet();
+    _quickScan = _readQuickScan();
   }
 
+  /// Case progress is one JSON value. If it is damaged as a whole, the player
+  /// starts that part fresh; if only one case is damaged, the others survive.
+  Map<String, CaseProgress> _readProgress() {
+    final raw = _get<String?>((p) => p.getString(_kProgress), null);
+    if (raw == null) return {};
+    try {
+      final map = jsonDecode(raw);
+      if (map is! Map) return {};
+      final result = <String, CaseProgress>{};
+      map.forEach((k, v) {
+        if (k is String && v is Map && allCases.any((c) => c.id == k)) {
+          try {
+            result[k] = CaseProgress.fromJson(Map<String, dynamic>.from(v));
+          } catch (e) {
+            debugPrint('Skipping damaged progress for $k: $e');
+          }
+        }
+      });
+      return result;
+    } on FormatException {
+      return {};
+    }
+  }
+
+  QuickScanStats _readQuickScan() {
+    final raw = _get<String?>((p) => p.getString(_kQuickScan), null);
+    if (raw == null) return const QuickScanStats();
+    try {
+      return QuickScanStats.fromJson(jsonDecode(raw));
+    } on FormatException {
+      return const QuickScanStats();
+    }
+  }
+
+  /// Writes everything. Case progress and the journal share one value, and
+  /// the schema version is written last, so a half-finished save can never
+  /// claim to be a newer format than it is.
   Future<void> _save() async {
     final p = _prefs;
-    await Future.wait([
-      if (_lang != null) p.setString(_kLang, _lang!.code),
-      p.setString(_kName, _name),
-      p.setBool(_kOnboarded, _onboarded),
-      p.setInt(_kXp, _xp),
-      p.setInt(_kCoins, _coins),
-      p.setString(_kAvatar, _avatarId),
-      p.setStringList(_kOwnedAvatars, _ownedAvatars.toList()),
-      p.setString(_kProgress, jsonEncode(_progress.map((k, v) => MapEntry(k, v.toJson())))),
-      p.setStringList(_kAchievements, _achievements.map((a) => a.name).toList()),
-      p.setInt(_kRedFlags, _totalRedFlags),
-      p.setBool(_kSound, _sound),
-      p.setBool(_kVibration, _vibration),
-      p.setBool(_kReduceMotion, _reduceMotion),
-      p.setBool(_kLargeText, _largeText),
-      p.setBool(_kMusic, _music),
-      p.setString(_kMissionDate, _missionDate),
-      p.setInt(_kMissionProgress, _missionProgress),
-      p.setBool(_kMissionClaimed, _missionClaimed),
-      p.setBool(_kCompanion, _companion),
-      p.setBool(_kVoice, _voice),
-      p.setDouble(_kVolume, _volume),
-      p.setBool(_kStoryIntros, _storyIntros),
-      p.setStringList(_kStorySeen, _storySeen.toList()),
-    ]);
+    try {
+      await Future.wait([
+        if (_lang != null) p.setString(_kLang, _lang!.code),
+        p.setString(_kName, _name),
+        p.setBool(_kOnboarded, _onboarded),
+        p.setInt(_kXp, _xp),
+        p.setInt(_kCoins, _coins),
+        p.setString(_kAvatar, _avatarId),
+        p.setStringList(_kOwnedAvatars, _ownedAvatars.toList()),
+        p.setString(_kProgress, jsonEncode(_progress.map((k, v) => MapEntry(k, v.toJson())))),
+        p.setStringList(_kAchievements, _achievements.map((a) => a.name).toList()),
+        p.setInt(_kRedFlags, _totalRedFlags),
+        p.setBool(_kSound, _sound),
+        p.setBool(_kVibration, _vibration),
+        p.setBool(_kReduceMotion, _reduceMotion),
+        p.setBool(_kLargeText, _largeText),
+        p.setBool(_kMusic, _music),
+        p.setString(_kMissionDate, _missionDate),
+        p.setInt(_kMissionProgress, _missionProgress),
+        p.setBool(_kMissionClaimed, _missionClaimed),
+        p.setBool(_kCompanion, _companion),
+        p.setBool(_kVoice, _voice),
+        p.setDouble(_kVolume, _volume),
+        p.setBool(_kStoryIntros, _storyIntros),
+        p.setStringList(_kStorySeen, _storySeen.toList()),
+        p.setString(_kQuickScan, jsonEncode(_quickScan.toJson())),
+      ]);
+      final newest = (loadedSchema ?? 0) > schemaVersion ? loadedSchema! : schemaVersion;
+      await p.setInt(_kSchema, newest);
+    } catch (e) {
+      debugPrint('Could not save progress: $e');
+    }
   }
 
   void _changed() {
@@ -365,6 +520,15 @@ class AppState extends ChangeNotifier {
       stars: max(prev.stars, r.stars),
       completed: true,
       attempts: prev.attempts + 1,
+      correctVerdicts: prev.correctVerdicts + (r.verdictCorrect ? 1 : 0),
+      last: LastAttempt(
+        foundClueIds: r.foundClueIds.toList(),
+        falseFlags: r.falseFlags,
+        hintsUsed: r.hintsUsed,
+        verdictCorrect: r.verdictCorrect,
+        actionIndex: r.actionIndex,
+        score: r.score,
+      ),
     );
 
     final redFound = r.foundClueIds.where((id) => c.clue(id).kind == ClueKind.redFlag).length;
@@ -442,6 +606,36 @@ class AppState extends ChangeNotifier {
     _changed();
   }
 
+  // ---- Quick Scan ----------------------------------------------------------
+
+  QuickScanStats get quickScan => _quickScan;
+
+  /// One Quick Scan round. A round is "clean" with the right verdict and the
+  /// safest action; speed plays no part, so guessing can't be rewarded.
+  void recordQuickScanRound({required bool verdictCorrect, required bool actionBest}) {
+    final clean = verdictCorrect && actionBest;
+    final streak = clean ? _quickScan.streak + 1 : 0;
+    _quickScan = QuickScanStats(
+      rounds: _quickScan.rounds + 1,
+      cleanRounds: _quickScan.cleanRounds + (clean ? 1 : 0),
+      streak: streak,
+      bestStreak: max(_quickScan.bestStreak, streak),
+      sessions: _quickScan.sessions,
+    );
+    _changed();
+  }
+
+  void completeQuickScanSession() {
+    _quickScan = QuickScanStats(
+      rounds: _quickScan.rounds,
+      cleanRounds: _quickScan.cleanRounds,
+      streak: _quickScan.streak,
+      bestStreak: _quickScan.bestStreak,
+      sessions: _quickScan.sessions + 1,
+    );
+    _changed();
+  }
+
   // ---- Reset -------------------------------------------------------------------
 
   /// Clears game progress. Language, nickname and settings are kept.
@@ -457,6 +651,7 @@ class AppState extends ChangeNotifier {
     _missionProgress = 0;
     _missionClaimed = false;
     _storySeen = {};
+    _quickScan = const QuickScanStats();
     _changed();
   }
 }

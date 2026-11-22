@@ -609,4 +609,172 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get previewMusic => 'Music';
+
+  @override
+  String get navLearn => 'Learn';
+
+  @override
+  String get learnTitle => 'Learn';
+
+  @override
+  String get learnIntro => 'Quick practice, your evidence record and safety guides, all without internet.';
+
+  @override
+  String get quickScanTitle => 'Quick Scan';
+
+  @override
+  String get quickScanSub => '3 short messages from cases you have solved. Accuracy matters more than speed.';
+
+  @override
+  String get quickScanLocked => 'Solve one case first to unlock Quick Scan.';
+
+  @override
+  String get quickScanStart => 'Start scan';
+
+  @override
+  String quickScanRound(int n, int total) {
+    return 'Round $n of $total';
+  }
+
+  @override
+  String get quickScanCheck => 'Check answer';
+
+  @override
+  String get quickScanNext => 'Next round';
+
+  @override
+  String get quickScanFinish => 'See summary';
+
+  @override
+  String get quickScanSummary => 'Scan summary';
+
+  @override
+  String quickScanResult(int n, int total) {
+    return '$n of $total rounds fully correct';
+  }
+
+  @override
+  String quickScanStreak(int n) {
+    return 'Best streak: $n';
+  }
+
+  @override
+  String quickScanSessions(int n) {
+    return 'Scans completed: $n';
+  }
+
+  @override
+  String get quickScanAgain => 'Scan again';
+
+  @override
+  String get quickScanNoXp => 'Quick Scan gives no XP or coins. It is just for practice.';
+
+  @override
+  String get verdictRight => 'Right verdict';
+
+  @override
+  String get verdictWrong => 'Not quite the right verdict';
+
+  @override
+  String get actionRight => 'The safest action';
+
+  @override
+  String get actionWrong => 'There was a safer action';
+
+  @override
+  String get journalTitle => 'Evidence Journal';
+
+  @override
+  String journalCount(int n) {
+    return '$n cases recorded';
+  }
+
+  @override
+  String get journalEmpty => 'Solve a case and its details will appear here.';
+
+  @override
+  String get journalNoDetails => 'This case was played before the journal existed. Play it again to record its details.';
+
+  @override
+  String get journalBest => 'Best score';
+
+  @override
+  String get journalLast => 'Last attempt';
+
+  @override
+  String journalAttempts(int n) {
+    return 'Attempts: $n';
+  }
+
+  @override
+  String get journalVerdict => 'Your verdict';
+
+  @override
+  String journalDecoys(int n) {
+    return 'Normal parts tapped: $n';
+  }
+
+  @override
+  String journalHints(int n) {
+    return 'Hints used: $n';
+  }
+
+  @override
+  String get journalHigher => 'Your best score is higher than your last attempt.';
+
+  @override
+  String get journalSame => 'Your last attempt is your best score.';
+
+  @override
+  String get journalEvidence => 'Evidence';
+
+  @override
+  String get masteryTitle => 'Knowledge Mastery';
+
+  @override
+  String get masterySub => 'Your scores by type of scam.';
+
+  @override
+  String get masteryFootnote => 'This is a summary of your own scores, not a scientific measure. The number is the average of your best scores for the cases in that group, and cases not played yet count as 0.';
+
+  @override
+  String masteryDetail(int avg, int solved, int total) {
+    return 'Average best score $avg/100 · $solved of $total cases';
+  }
+
+  @override
+  String masteryAccuracy(int p) {
+    return 'Verdict accuracy $p%';
+  }
+
+  @override
+  String get anatomyTitle => 'Scam Anatomy';
+
+  @override
+  String get anatomySub => '8 ways scammers work on your feelings.';
+
+  @override
+  String get anatomyExample => 'Example';
+
+  @override
+  String anatomySeen(String cases) {
+    return 'In cases: $cases';
+  }
+
+  @override
+  String get anatomyCase => 'Tactics in this case';
+
+  @override
+  String get kitTitle => 'Survival Kit';
+
+  @override
+  String get kitSub => 'Offline guides: before and after a scam.';
+
+  @override
+  String kitReviewed(String date) {
+    return 'Last reviewed $date. Official numbers and procedures can change, so confirm on your bank\'s or the authorities\' official channels.';
+  }
+
+  @override
+  String get kitSteps => 'Steps';
 }

@@ -609,4 +609,172 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get previewMusic => 'Muzik';
+
+  @override
+  String get navLearn => 'Belajar';
+
+  @override
+  String get learnTitle => 'Belajar';
+
+  @override
+  String get learnIntro => 'Latihan pantas, rekod bukti anda dan panduan keselamatan, semuanya tanpa internet.';
+
+  @override
+  String get quickScanTitle => 'Imbasan Pantas';
+
+  @override
+  String get quickScanSub => '3 mesej pendek daripada kes yang anda sudah selesaikan. Ketepatan lebih penting daripada kelajuan.';
+
+  @override
+  String get quickScanLocked => 'Selesaikan satu kes dahulu untuk membuka Imbasan Pantas.';
+
+  @override
+  String get quickScanStart => 'Mula imbasan';
+
+  @override
+  String quickScanRound(int n, int total) {
+    return 'Pusingan $n daripada $total';
+  }
+
+  @override
+  String get quickScanCheck => 'Semak jawapan';
+
+  @override
+  String get quickScanNext => 'Pusingan seterusnya';
+
+  @override
+  String get quickScanFinish => 'Lihat ringkasan';
+
+  @override
+  String get quickScanSummary => 'Ringkasan imbasan';
+
+  @override
+  String quickScanResult(int n, int total) {
+    return '$n daripada $total pusingan tepat sepenuhnya';
+  }
+
+  @override
+  String quickScanStreak(int n) {
+    return 'Rentetan terbaik: $n';
+  }
+
+  @override
+  String quickScanSessions(int n) {
+    return 'Imbasan selesai: $n';
+  }
+
+  @override
+  String get quickScanAgain => 'Imbas lagi';
+
+  @override
+  String get quickScanNoXp => 'Imbasan Pantas tidak memberi XP atau syiling. Ia hanya untuk berlatih.';
+
+  @override
+  String get verdictRight => 'Keputusan tepat';
+
+  @override
+  String get verdictWrong => 'Keputusan belum tepat';
+
+  @override
+  String get actionRight => 'Tindakan paling selamat';
+
+  @override
+  String get actionWrong => 'Ada tindakan yang lebih selamat';
+
+  @override
+  String get journalTitle => 'Jurnal Bukti';
+
+  @override
+  String journalCount(int n) {
+    return '$n kes direkodkan';
+  }
+
+  @override
+  String get journalEmpty => 'Selesaikan satu kes dan butirannya akan muncul di sini.';
+
+  @override
+  String get journalNoDetails => 'Kes ini dimainkan sebelum jurnal wujud. Main semula untuk merekod butirannya.';
+
+  @override
+  String get journalBest => 'Skor terbaik';
+
+  @override
+  String get journalLast => 'Percubaan terakhir';
+
+  @override
+  String journalAttempts(int n) {
+    return 'Percubaan: $n';
+  }
+
+  @override
+  String get journalVerdict => 'Keputusan anda';
+
+  @override
+  String journalDecoys(int n) {
+    return 'Bahagian biasa yang diketik: $n';
+  }
+
+  @override
+  String journalHints(int n) {
+    return 'Petunjuk digunakan: $n';
+  }
+
+  @override
+  String get journalHigher => 'Skor terbaik anda lebih tinggi daripada percubaan terakhir.';
+
+  @override
+  String get journalSame => 'Percubaan terakhir ialah skor terbaik anda.';
+
+  @override
+  String get journalEvidence => 'Bukti';
+
+  @override
+  String get masteryTitle => 'Penguasaan Ilmu';
+
+  @override
+  String get masterySub => 'Skor anda mengikut jenis scam.';
+
+  @override
+  String get masteryFootnote => 'Ini ringkasan skor anda sendiri, bukan ukuran saintifik. Nombor itu ialah purata skor terbaik anda bagi kes dalam kumpulan itu, dan kes yang belum dimainkan dikira 0.';
+
+  @override
+  String masteryDetail(int avg, int solved, int total) {
+    return 'Purata skor terbaik $avg/100 · $solved daripada $total kes';
+  }
+
+  @override
+  String masteryAccuracy(int p) {
+    return 'Ketepatan keputusan $p%';
+  }
+
+  @override
+  String get anatomyTitle => 'Anatomi Scam';
+
+  @override
+  String get anatomySub => '8 cara penipu mempengaruhi perasaan anda.';
+
+  @override
+  String get anatomyExample => 'Contoh';
+
+  @override
+  String anatomySeen(String cases) {
+    return 'Dalam kes: $cases';
+  }
+
+  @override
+  String get anatomyCase => 'Taktik dalam kes ini';
+
+  @override
+  String get kitTitle => 'Kit Bertahan';
+
+  @override
+  String get kitSub => 'Panduan luar talian: sebelum dan selepas scam.';
+
+  @override
+  String kitReviewed(String date) {
+    return 'Disemak terakhir $date. Nombor dan prosedur rasmi boleh berubah, jadi sahkan di saluran rasmi bank atau pihak berkuasa.';
+  }
+
+  @override
+  String get kitSteps => 'Langkah-langkah';
 }

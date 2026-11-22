@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../l10n/lang.dart';
+import '../learn/tactics.dart';
 
 enum Category {
   parcel(L('Penipuan Penghantaran Parcel', 'Parcel Delivery Scam'), Icons.local_shipping_outlined),
@@ -196,6 +197,7 @@ class ScamCase {
     required this.verdictExplanation,
     required this.actions,
     required this.tips,
+    this.tactics = const [],
   });
 
   final String id;
@@ -212,6 +214,9 @@ class ScamCase {
   final L verdictExplanation;
   final List<ActionOption> actions;
   final List<L> tips;
+
+  /// Manipulation tactics this case shows (empty for genuine messages).
+  final List<Tactic> tactics;
 
   Clue clue(String id) => clues.firstWhere((c) => c.id == id);
 

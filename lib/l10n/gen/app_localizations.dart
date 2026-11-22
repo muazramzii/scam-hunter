@@ -1174,6 +1174,294 @@ abstract class AppLocalizations {
   /// In ms, this message translates to:
   /// **'Muzik'**
   String get previewMusic;
+
+  /// No description provided for @navLearn.
+  ///
+  /// In ms, this message translates to:
+  /// **'Belajar'**
+  String get navLearn;
+
+  /// No description provided for @learnTitle.
+  ///
+  /// In ms, this message translates to:
+  /// **'Belajar'**
+  String get learnTitle;
+
+  /// No description provided for @learnIntro.
+  ///
+  /// In ms, this message translates to:
+  /// **'Latihan pantas, rekod bukti anda dan panduan keselamatan, semuanya tanpa internet.'**
+  String get learnIntro;
+
+  /// No description provided for @quickScanTitle.
+  ///
+  /// In ms, this message translates to:
+  /// **'Imbasan Pantas'**
+  String get quickScanTitle;
+
+  /// No description provided for @quickScanSub.
+  ///
+  /// In ms, this message translates to:
+  /// **'3 mesej pendek daripada kes yang anda sudah selesaikan. Ketepatan lebih penting daripada kelajuan.'**
+  String get quickScanSub;
+
+  /// No description provided for @quickScanLocked.
+  ///
+  /// In ms, this message translates to:
+  /// **'Selesaikan satu kes dahulu untuk membuka Imbasan Pantas.'**
+  String get quickScanLocked;
+
+  /// No description provided for @quickScanStart.
+  ///
+  /// In ms, this message translates to:
+  /// **'Mula imbasan'**
+  String get quickScanStart;
+
+  /// No description provided for @quickScanRound.
+  ///
+  /// In ms, this message translates to:
+  /// **'Pusingan {n} daripada {total}'**
+  String quickScanRound(int n, int total);
+
+  /// No description provided for @quickScanCheck.
+  ///
+  /// In ms, this message translates to:
+  /// **'Semak jawapan'**
+  String get quickScanCheck;
+
+  /// No description provided for @quickScanNext.
+  ///
+  /// In ms, this message translates to:
+  /// **'Pusingan seterusnya'**
+  String get quickScanNext;
+
+  /// No description provided for @quickScanFinish.
+  ///
+  /// In ms, this message translates to:
+  /// **'Lihat ringkasan'**
+  String get quickScanFinish;
+
+  /// No description provided for @quickScanSummary.
+  ///
+  /// In ms, this message translates to:
+  /// **'Ringkasan imbasan'**
+  String get quickScanSummary;
+
+  /// No description provided for @quickScanResult.
+  ///
+  /// In ms, this message translates to:
+  /// **'{n} daripada {total} pusingan tepat sepenuhnya'**
+  String quickScanResult(int n, int total);
+
+  /// No description provided for @quickScanStreak.
+  ///
+  /// In ms, this message translates to:
+  /// **'Rentetan terbaik: {n}'**
+  String quickScanStreak(int n);
+
+  /// No description provided for @quickScanSessions.
+  ///
+  /// In ms, this message translates to:
+  /// **'Imbasan selesai: {n}'**
+  String quickScanSessions(int n);
+
+  /// No description provided for @quickScanAgain.
+  ///
+  /// In ms, this message translates to:
+  /// **'Imbas lagi'**
+  String get quickScanAgain;
+
+  /// No description provided for @quickScanNoXp.
+  ///
+  /// In ms, this message translates to:
+  /// **'Imbasan Pantas tidak memberi XP atau syiling. Ia hanya untuk berlatih.'**
+  String get quickScanNoXp;
+
+  /// No description provided for @verdictRight.
+  ///
+  /// In ms, this message translates to:
+  /// **'Keputusan tepat'**
+  String get verdictRight;
+
+  /// No description provided for @verdictWrong.
+  ///
+  /// In ms, this message translates to:
+  /// **'Keputusan belum tepat'**
+  String get verdictWrong;
+
+  /// No description provided for @actionRight.
+  ///
+  /// In ms, this message translates to:
+  /// **'Tindakan paling selamat'**
+  String get actionRight;
+
+  /// No description provided for @actionWrong.
+  ///
+  /// In ms, this message translates to:
+  /// **'Ada tindakan yang lebih selamat'**
+  String get actionWrong;
+
+  /// No description provided for @journalTitle.
+  ///
+  /// In ms, this message translates to:
+  /// **'Jurnal Bukti'**
+  String get journalTitle;
+
+  /// No description provided for @journalCount.
+  ///
+  /// In ms, this message translates to:
+  /// **'{n} kes direkodkan'**
+  String journalCount(int n);
+
+  /// No description provided for @journalEmpty.
+  ///
+  /// In ms, this message translates to:
+  /// **'Selesaikan satu kes dan butirannya akan muncul di sini.'**
+  String get journalEmpty;
+
+  /// No description provided for @journalNoDetails.
+  ///
+  /// In ms, this message translates to:
+  /// **'Kes ini dimainkan sebelum jurnal wujud. Main semula untuk merekod butirannya.'**
+  String get journalNoDetails;
+
+  /// No description provided for @journalBest.
+  ///
+  /// In ms, this message translates to:
+  /// **'Skor terbaik'**
+  String get journalBest;
+
+  /// No description provided for @journalLast.
+  ///
+  /// In ms, this message translates to:
+  /// **'Percubaan terakhir'**
+  String get journalLast;
+
+  /// No description provided for @journalAttempts.
+  ///
+  /// In ms, this message translates to:
+  /// **'Percubaan: {n}'**
+  String journalAttempts(int n);
+
+  /// No description provided for @journalVerdict.
+  ///
+  /// In ms, this message translates to:
+  /// **'Keputusan anda'**
+  String get journalVerdict;
+
+  /// No description provided for @journalDecoys.
+  ///
+  /// In ms, this message translates to:
+  /// **'Bahagian biasa yang diketik: {n}'**
+  String journalDecoys(int n);
+
+  /// No description provided for @journalHints.
+  ///
+  /// In ms, this message translates to:
+  /// **'Petunjuk digunakan: {n}'**
+  String journalHints(int n);
+
+  /// No description provided for @journalHigher.
+  ///
+  /// In ms, this message translates to:
+  /// **'Skor terbaik anda lebih tinggi daripada percubaan terakhir.'**
+  String get journalHigher;
+
+  /// No description provided for @journalSame.
+  ///
+  /// In ms, this message translates to:
+  /// **'Percubaan terakhir ialah skor terbaik anda.'**
+  String get journalSame;
+
+  /// No description provided for @journalEvidence.
+  ///
+  /// In ms, this message translates to:
+  /// **'Bukti'**
+  String get journalEvidence;
+
+  /// No description provided for @masteryTitle.
+  ///
+  /// In ms, this message translates to:
+  /// **'Penguasaan Ilmu'**
+  String get masteryTitle;
+
+  /// No description provided for @masterySub.
+  ///
+  /// In ms, this message translates to:
+  /// **'Skor anda mengikut jenis scam.'**
+  String get masterySub;
+
+  /// No description provided for @masteryFootnote.
+  ///
+  /// In ms, this message translates to:
+  /// **'Ini ringkasan skor anda sendiri, bukan ukuran saintifik. Nombor itu ialah purata skor terbaik anda bagi kes dalam kumpulan itu, dan kes yang belum dimainkan dikira 0.'**
+  String get masteryFootnote;
+
+  /// No description provided for @masteryDetail.
+  ///
+  /// In ms, this message translates to:
+  /// **'Purata skor terbaik {avg}/100 · {solved} daripada {total} kes'**
+  String masteryDetail(int avg, int solved, int total);
+
+  /// No description provided for @masteryAccuracy.
+  ///
+  /// In ms, this message translates to:
+  /// **'Ketepatan keputusan {p}%'**
+  String masteryAccuracy(int p);
+
+  /// No description provided for @anatomyTitle.
+  ///
+  /// In ms, this message translates to:
+  /// **'Anatomi Scam'**
+  String get anatomyTitle;
+
+  /// No description provided for @anatomySub.
+  ///
+  /// In ms, this message translates to:
+  /// **'8 cara penipu mempengaruhi perasaan anda.'**
+  String get anatomySub;
+
+  /// No description provided for @anatomyExample.
+  ///
+  /// In ms, this message translates to:
+  /// **'Contoh'**
+  String get anatomyExample;
+
+  /// No description provided for @anatomySeen.
+  ///
+  /// In ms, this message translates to:
+  /// **'Dalam kes: {cases}'**
+  String anatomySeen(String cases);
+
+  /// No description provided for @anatomyCase.
+  ///
+  /// In ms, this message translates to:
+  /// **'Taktik dalam kes ini'**
+  String get anatomyCase;
+
+  /// No description provided for @kitTitle.
+  ///
+  /// In ms, this message translates to:
+  /// **'Kit Bertahan'**
+  String get kitTitle;
+
+  /// No description provided for @kitSub.
+  ///
+  /// In ms, this message translates to:
+  /// **'Panduan luar talian: sebelum dan selepas scam.'**
+  String get kitSub;
+
+  /// No description provided for @kitReviewed.
+  ///
+  /// In ms, this message translates to:
+  /// **'Disemak terakhir {date}. Nombor dan prosedur rasmi boleh berubah, jadi sahkan di saluran rasmi bank atau pihak berkuasa.'**
+  String kitReviewed(String date);
+
+  /// No description provided for @kitSteps.
+  ///
+  /// In ms, this message translates to:
+  /// **'Langkah-langkah'**
+  String get kitSteps;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

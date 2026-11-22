@@ -12,6 +12,7 @@ final _case07 = ScamCase(
   number: 7,
   category: Category.impersonation,
   difficulty: Difficulty.medium,
+  tactics: const [Tactic.authority, Tactic.fear, Tactic.urgency, Tactic.secrecy],
   title: const L('Panggilan "Pegawai Polis"', 'The "Police Officer" Call'),
   summary: const L(
     'Pemanggil mendakwa anda disiasat polis.',
@@ -215,6 +216,7 @@ final _case08 = ScamCase(
   number: 8,
   category: Category.romance,
   difficulty: Difficulty.medium,
+  tactics: const [Tactic.trust, Tactic.greed, Tactic.secrecy],
   title: const L('Cinta di Pelantar Minyak', 'Love on the Oil Rig'),
   summary: const L(
     'Kekasih dalam talian menghantar hadiah yang "tertahan".',
@@ -410,6 +412,7 @@ final _case09 = ScamCase(
   number: 9,
   category: Category.investment,
   difficulty: Difficulty.hard,
+  tactics: const [Tactic.greed, Tactic.socialProof, Tactic.authority, Tactic.technical],
   title: const L('Untung 30% Seminggu', '30% a Week'),
   summary: const L(
     'Aplikasi pelaburan menunjukkan untung, tetapi wang tidak boleh dikeluarkan.',
@@ -616,6 +619,7 @@ final _case10 = ScamCase(
   number: 10,
   category: Category.interview,
   difficulty: Difficulty.hard,
+  tactics: const [],
   title: const L('Jemputan Temu Duga', 'The Interview Invitation'),
   summary: const L(
     'Email jemputan temu duga untuk latihan industri.',
