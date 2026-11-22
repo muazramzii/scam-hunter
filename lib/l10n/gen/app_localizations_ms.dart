@@ -777,4 +777,105 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get kitSteps => 'Langkah-langkah';
+
+  @override
+  String get tacticAppeared => 'Bagaimana ia muncul dalam kes ini';
+
+  @override
+  String get tacticWhy => 'Kenapa ia berkesan';
+
+  @override
+  String get tacticSpot => 'Cara mengenalinya';
+
+  @override
+  String get anatomyIntro => 'Penipu memakai beberapa helah yang sama berulang kali. Kenali polanya, bukan hanya satu contoh.';
+
+  @override
+  String anatomyCases(String cases) {
+    return 'Dalam kes: $cases';
+  }
+
+  @override
+  String get anatomyNone => 'Belum dilihat dalam kes yang tersedia.';
+
+  @override
+  String get journalShowAll => 'Semua bukti kes ini';
+
+  @override
+  String get journalMistake => 'Kenapa jawapan itu belum tepat';
+
+  @override
+  String get journalLessons => 'Pelajaran keselamatan';
+
+  @override
+  String get journalOpen => 'Buka kes ini semula';
+
+  @override
+  String get kitEmergencyHint => 'Langkah pertama jika wang sudah dipindahkan';
+
+  @override
+  String get kitGuides => 'Panduan';
+
+  @override
+  String get challengeTitle => 'Cabaran Detektif';
+
+  @override
+  String get challengeSub => '5 kes secara rawak daripada kes yang anda sudah selesaikan. Skor dan rentetan disimpan pada telefon ini.';
+
+  @override
+  String get challengeLocked => 'Selesaikan sekurang-kurangnya 2 kes dahulu, termasuk bagi yang sah, untuk membuka Cabaran Detektif.';
+
+  @override
+  String get challengeStart => 'Mula cabaran';
+
+  @override
+  String get challengeIntroTilik => 'Lima kes, tanpa tekanan masa. Ketepatan mengatasi kelajuan.';
+
+  @override
+  String challengeRound(int n, int total) {
+    return 'Kes $n daripada $total';
+  }
+
+  @override
+  String challengePoints(int n) {
+    return '$n mata';
+  }
+
+  @override
+  String challengeScore(int n, int total) {
+    return 'Skor: $n daripada $total';
+  }
+
+  @override
+  String challengeBest(int p) {
+    return 'Skor terbaik: $p%';
+  }
+
+  @override
+  String challengeStreak(int n) {
+    return 'Rentetan sempurna terbaik: $n';
+  }
+
+  @override
+  String challengeRuns(int n) {
+    return 'Cabaran selesai: $n';
+  }
+
+  @override
+  String get challengeSummary => 'Keputusan cabaran';
+
+  @override
+  String get challengeNewBest => 'Skor terbaik baharu!';
+
+  @override
+  String get challengeAgain => 'Cabar lagi';
+
+  @override
+  String get challengeNoRewards => 'Cabaran Detektif tidak memberi XP atau syiling, supaya kes pertama tetap bermakna.';
+
+  @override
+  String get challengeRules => 'Setiap kes: 1 mata untuk keputusan yang tepat dan 1 mata untuk tindakan paling selamat. Kes dengan kedua-duanya tepat menambah rentetan.';
+
+  @override
+  String get challengeCaseExplain => 'Kenapa';
 }

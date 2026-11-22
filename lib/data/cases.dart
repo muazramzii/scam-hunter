@@ -28,7 +28,7 @@ final _case01 = ScamCase(
   number: 1,
   category: Category.parcel,
   difficulty: Difficulty.easy,
-  tactics: const [Tactic.urgency, Tactic.technical, Tactic.authority],
+  tacticClues: const {Tactic.urgency: ['urgency'], Tactic.technical: ['fake_link', 'foreign_number']},
   title: const L('Parcel Tertahan', 'The Stuck Parcel'),
   summary: const L(
     'SMS mendakwa parcel anda tidak dapat dihantar.',
@@ -189,7 +189,7 @@ final _case02 = ScamCase(
   number: 2,
   category: Category.job,
   difficulty: Difficulty.easy,
-  tactics: const [Tactic.greed, Tactic.urgency, Tactic.authority],
+  tacticClues: const {Tactic.greed: ['easy_task', 'high_pay'], Tactic.urgency: ['pressure']},
   title: const L('Kerja Sambilan "Mudah"', 'The "Easy" Part-Time Job'),
   summary: const L(
     'Tawaran kerja dari rumah dengan gaji lumayan.',
@@ -359,7 +359,7 @@ final _case03 = ScamCase(
   number: 3,
   category: Category.phishing,
   difficulty: Difficulty.medium,
-  tactics: const [Tactic.authority, Tactic.fear, Tactic.urgency, Tactic.technical],
+  tacticClues: const {Tactic.authority: ['sender_domain'], Tactic.fear: ['threat'], Tactic.urgency: ['threat'], Tactic.technical: ['bad_link']},
   title: const L('Akaun Akan Disekat?', 'Account Suspended?'),
   summary: const L(
     'Email "bank" memberi amaran akaun anda akan disekat.',
@@ -532,7 +532,7 @@ final _case04 = ScamCase(
   number: 4,
   category: Category.shopping,
   difficulty: Difficulty.medium,
-  tactics: const [Tactic.greed, Tactic.urgency, Tactic.socialProof, Tactic.technical],
+  tacticClues: const {Tactic.greed: ['too_cheap'], Tactic.urgency: ['countdown'], Tactic.socialProof: ['fake_reviews'], Tactic.technical: ['unofficial_site']},
   title: const L('Telefon Murah Gila', 'The Too-Cheap Phone'),
   summary: const L(
     'Iklan telefon flagship dengan diskaun 90%.',
@@ -694,7 +694,7 @@ final _case05 = ScamCase(
   number: 5,
   category: Category.otp,
   difficulty: Difficulty.hard,
-  tactics: const [Tactic.trust, Tactic.urgency],
+  tacticClues: const {Tactic.trust: ['unknown_number', 'asks_code'], Tactic.urgency: ['urgent']},
   title: const L('Kawan Tersalah Taip', 'The Friend Who Mistyped'),
   summary: const L(
     '"Kawan" meminta kod 6 digit yang baru anda terima.',
@@ -867,7 +867,6 @@ final _case06 = ScamCase(
   number: 6,
   category: Category.legit,
   difficulty: Difficulty.hard,
-  tactics: const [],
   title: const L('Amaran Transaksi RM1,250', 'The RM1,250 Alert'),
   summary: const L(
     'SMS bank tentang transaksi besar. Scam atau sah?',

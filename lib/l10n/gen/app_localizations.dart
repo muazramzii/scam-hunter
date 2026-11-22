@@ -1462,6 +1462,180 @@ abstract class AppLocalizations {
   /// In ms, this message translates to:
   /// **'Langkah-langkah'**
   String get kitSteps;
+
+  /// No description provided for @tacticAppeared.
+  ///
+  /// In ms, this message translates to:
+  /// **'Bagaimana ia muncul dalam kes ini'**
+  String get tacticAppeared;
+
+  /// No description provided for @tacticWhy.
+  ///
+  /// In ms, this message translates to:
+  /// **'Kenapa ia berkesan'**
+  String get tacticWhy;
+
+  /// No description provided for @tacticSpot.
+  ///
+  /// In ms, this message translates to:
+  /// **'Cara mengenalinya'**
+  String get tacticSpot;
+
+  /// No description provided for @anatomyIntro.
+  ///
+  /// In ms, this message translates to:
+  /// **'Penipu memakai beberapa helah yang sama berulang kali. Kenali polanya, bukan hanya satu contoh.'**
+  String get anatomyIntro;
+
+  /// No description provided for @anatomyCases.
+  ///
+  /// In ms, this message translates to:
+  /// **'Dalam kes: {cases}'**
+  String anatomyCases(String cases);
+
+  /// No description provided for @anatomyNone.
+  ///
+  /// In ms, this message translates to:
+  /// **'Belum dilihat dalam kes yang tersedia.'**
+  String get anatomyNone;
+
+  /// No description provided for @journalShowAll.
+  ///
+  /// In ms, this message translates to:
+  /// **'Semua bukti kes ini'**
+  String get journalShowAll;
+
+  /// No description provided for @journalMistake.
+  ///
+  /// In ms, this message translates to:
+  /// **'Kenapa jawapan itu belum tepat'**
+  String get journalMistake;
+
+  /// No description provided for @journalLessons.
+  ///
+  /// In ms, this message translates to:
+  /// **'Pelajaran keselamatan'**
+  String get journalLessons;
+
+  /// No description provided for @journalOpen.
+  ///
+  /// In ms, this message translates to:
+  /// **'Buka kes ini semula'**
+  String get journalOpen;
+
+  /// No description provided for @kitEmergencyHint.
+  ///
+  /// In ms, this message translates to:
+  /// **'Langkah pertama jika wang sudah dipindahkan'**
+  String get kitEmergencyHint;
+
+  /// No description provided for @kitGuides.
+  ///
+  /// In ms, this message translates to:
+  /// **'Panduan'**
+  String get kitGuides;
+
+  /// No description provided for @challengeTitle.
+  ///
+  /// In ms, this message translates to:
+  /// **'Cabaran Detektif'**
+  String get challengeTitle;
+
+  /// No description provided for @challengeSub.
+  ///
+  /// In ms, this message translates to:
+  /// **'5 kes secara rawak daripada kes yang anda sudah selesaikan. Skor dan rentetan disimpan pada telefon ini.'**
+  String get challengeSub;
+
+  /// No description provided for @challengeLocked.
+  ///
+  /// In ms, this message translates to:
+  /// **'Selesaikan sekurang-kurangnya 2 kes dahulu, termasuk bagi yang sah, untuk membuka Cabaran Detektif.'**
+  String get challengeLocked;
+
+  /// No description provided for @challengeStart.
+  ///
+  /// In ms, this message translates to:
+  /// **'Mula cabaran'**
+  String get challengeStart;
+
+  /// No description provided for @challengeIntroTilik.
+  ///
+  /// In ms, this message translates to:
+  /// **'Lima kes, tanpa tekanan masa. Ketepatan mengatasi kelajuan.'**
+  String get challengeIntroTilik;
+
+  /// No description provided for @challengeRound.
+  ///
+  /// In ms, this message translates to:
+  /// **'Kes {n} daripada {total}'**
+  String challengeRound(int n, int total);
+
+  /// No description provided for @challengePoints.
+  ///
+  /// In ms, this message translates to:
+  /// **'{n} mata'**
+  String challengePoints(int n);
+
+  /// No description provided for @challengeScore.
+  ///
+  /// In ms, this message translates to:
+  /// **'Skor: {n} daripada {total}'**
+  String challengeScore(int n, int total);
+
+  /// No description provided for @challengeBest.
+  ///
+  /// In ms, this message translates to:
+  /// **'Skor terbaik: {p}%'**
+  String challengeBest(int p);
+
+  /// No description provided for @challengeStreak.
+  ///
+  /// In ms, this message translates to:
+  /// **'Rentetan sempurna terbaik: {n}'**
+  String challengeStreak(int n);
+
+  /// No description provided for @challengeRuns.
+  ///
+  /// In ms, this message translates to:
+  /// **'Cabaran selesai: {n}'**
+  String challengeRuns(int n);
+
+  /// No description provided for @challengeSummary.
+  ///
+  /// In ms, this message translates to:
+  /// **'Keputusan cabaran'**
+  String get challengeSummary;
+
+  /// No description provided for @challengeNewBest.
+  ///
+  /// In ms, this message translates to:
+  /// **'Skor terbaik baharu!'**
+  String get challengeNewBest;
+
+  /// No description provided for @challengeAgain.
+  ///
+  /// In ms, this message translates to:
+  /// **'Cabar lagi'**
+  String get challengeAgain;
+
+  /// No description provided for @challengeNoRewards.
+  ///
+  /// In ms, this message translates to:
+  /// **'Cabaran Detektif tidak memberi XP atau syiling, supaya kes pertama tetap bermakna.'**
+  String get challengeNoRewards;
+
+  /// No description provided for @challengeRules.
+  ///
+  /// In ms, this message translates to:
+  /// **'Setiap kes: 1 mata untuk keputusan yang tepat dan 1 mata untuk tindakan paling selamat. Kes dengan kedua-duanya tepat menambah rentetan.'**
+  String get challengeRules;
+
+  /// No description provided for @challengeCaseExplain.
+  ///
+  /// In ms, this message translates to:
+  /// **'Kenapa'**
+  String get challengeCaseExplain;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

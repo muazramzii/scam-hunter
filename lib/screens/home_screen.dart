@@ -3,6 +3,8 @@ import 'package:flutter/material.dart';
 import '../data/cases.dart';
 import '../l10n/gen/app_localizations.dart';
 import '../logic/progression.dart';
+import '../mascot/tilik_expression.dart';
+import '../mascot/tilik_view.dart';
 import '../models/case_model.dart';
 import '../state/app_scope.dart';
 import '../ui/components.dart';
@@ -267,7 +269,22 @@ class _DailyChallenge extends StatelessWidget {
             child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(mission.description.of(app.lang), style: T.body.copyWith(fontWeight: FontWeight.w600)),
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.center,
+                children: [
+                  Expanded(child: Text(mission.description.of(app.lang), style: T.body.copyWith(fontWeight: FontWeight.w600))),
+                  const SizedBox(width: Sp.s),
+                  // TILIK reflects today's mission: ready to claim, done, or still going.
+                  TilikView(
+                    expression: claimed
+                        ? TilikExpression.proud
+                        : app.canClaimMission
+                            ? TilikExpression.celebrating
+                            : TilikExpression.idle,
+                    height: 56,
+                  ),
+                ],
+              ),
               const SizedBox(height: Sp.m),
               Row(
                 children: [

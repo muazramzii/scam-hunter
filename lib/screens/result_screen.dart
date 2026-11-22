@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../audio/sound.dart';
 import '../l10n/gen/app_localizations.dart';
+import '../learn/tactics_section.dart';
 import '../logic/progression.dart';
 import '../logic/scoring.dart';
 import '../mascot/mascot_reactions.dart';
@@ -277,6 +278,9 @@ class ResultScreen extends StatelessWidget {
         // Why
         SectionHeading(s.why),
         _Para(scamCase.verdictExplanation.of(lang)),
+
+        // Which manipulation tactics the case used, from the case's own tags.
+        TacticsSection(scamCase: scamCase),
 
         // Evidence, numbered as it was marked; missed clues keep the pin shape, empty.
         if (foundOrder.isNotEmpty) ...[

@@ -777,4 +777,105 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get kitSteps => 'Steps';
+
+  @override
+  String get tacticAppeared => 'How it appeared in this case';
+
+  @override
+  String get tacticWhy => 'Why it works';
+
+  @override
+  String get tacticSpot => 'How to spot it';
+
+  @override
+  String get anatomyIntro => 'Scammers use the same few tricks again and again. Learn the pattern, not just one example.';
+
+  @override
+  String anatomyCases(String cases) {
+    return 'In cases: $cases';
+  }
+
+  @override
+  String get anatomyNone => 'Not seen in the available cases yet.';
+
+  @override
+  String get journalShowAll => 'All the evidence in this case';
+
+  @override
+  String get journalMistake => 'Why that answer wasn\'t quite right';
+
+  @override
+  String get journalLessons => 'Safety lessons';
+
+  @override
+  String get journalOpen => 'Open this case again';
+
+  @override
+  String get kitEmergencyHint => 'The first steps if money has already been transferred';
+
+  @override
+  String get kitGuides => 'Guides';
+
+  @override
+  String get challengeTitle => 'Detective Challenge';
+
+  @override
+  String get challengeSub => '5 random cases from the ones you have solved. Your score and streak are saved on this phone.';
+
+  @override
+  String get challengeLocked => 'Solve at least 2 cases first, including a genuine one, to unlock the Detective Challenge.';
+
+  @override
+  String get challengeStart => 'Start challenge';
+
+  @override
+  String get challengeIntroTilik => 'Five cases, no time pressure. Accuracy beats speed.';
+
+  @override
+  String challengeRound(int n, int total) {
+    return 'Case $n of $total';
+  }
+
+  @override
+  String challengePoints(int n) {
+    return '$n points';
+  }
+
+  @override
+  String challengeScore(int n, int total) {
+    return 'Score: $n out of $total';
+  }
+
+  @override
+  String challengeBest(int p) {
+    return 'Best score: $p%';
+  }
+
+  @override
+  String challengeStreak(int n) {
+    return 'Best perfect streak: $n';
+  }
+
+  @override
+  String challengeRuns(int n) {
+    return 'Challenges completed: $n';
+  }
+
+  @override
+  String get challengeSummary => 'Challenge result';
+
+  @override
+  String get challengeNewBest => 'New best score!';
+
+  @override
+  String get challengeAgain => 'Challenge again';
+
+  @override
+  String get challengeNoRewards => 'The Detective Challenge gives no XP or coins, so your first clear stays meaningful.';
+
+  @override
+  String get challengeRules => 'Each case: 1 point for the right verdict and 1 point for the safest action. A case with both right adds to your streak.';
+
+  @override
+  String get challengeCaseExplain => 'Why';
 }

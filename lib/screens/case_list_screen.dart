@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 
 import '../data/cases.dart';
+import '../mascot/tilik_expression.dart';
+import '../mascot/tilik_view.dart';
 import '../models/case_model.dart';
 import '../state/app_scope.dart';
 import '../ui/components.dart';
@@ -115,6 +117,9 @@ class _ChapterHeading extends StatelessWidget {
                   mainAxisSize: MainAxisSize.min,
                   children: [
                     if (complete) ...[
+                      // A finished chapter: TILIK is proud, and the check is there for everyone.
+                      const TilikView(expression: TilikExpression.proud, height: 32),
+                      const SizedBox(width: 4),
                       const Icon(Icons.check_circle_rounded, size: 16, color: C.success),
                       const SizedBox(width: 4),
                     ],

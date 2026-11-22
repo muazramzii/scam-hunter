@@ -6,6 +6,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../data/cases.dart';
 import '../l10n/lang.dart';
+import '../learn/challenge.dart';
 import '../logic/progression.dart';
 import '../logic/scoring.dart';
 import '../models/case_model.dart';
@@ -123,6 +124,30 @@ class QuickScanStats {
   }
 }
 
+/// Local stats for the Detective Challenge. It never gives XP or coins.
+class ChallengeStats {
+  const ChallengeStats({this.runs = 0, this.bestPercent = 0, this.bestStreak = 0, this.lastPercent = 0});
+
+  final int runs;
+
+  /// Best score as a percentage, so runs with different numbers of cases compare fairly.
+  final int bestPercent;
+  final int bestStreak;
+  final int lastPercent;
+
+  Map<String, dynamic> toJson() => {'n': runs, 'b': bestPercent, 's': bestStreak, 'l': lastPercent};
+
+  factory ChallengeStats.fromJson(Object? j) {
+    if (j is! Map) return const ChallengeStats();
+    return ChallengeStats(
+      runs: _asInt(j['n']).clamp(0, 1000000),
+      bestPercent: _asInt(j['b']).clamp(0, 100),
+      bestStreak: _asInt(j['s']).clamp(0, 1000000),
+      lastPercent: _asInt(j['l']).clamp(0, 100),
+    );
+  }
+}
+
 /// What a submitted attempt earned, shown on the result screen.
 class RewardSummary {
   const RewardSummary({
@@ -179,6 +204,7 @@ class AppState extends ChangeNotifier {
   static const _kCompanion = 'companion';
   static const _kSchema = 'schema';
   static const _kQuickScan = 'quickScan';
+  static const _kChallenge = 'challenge';
   static const _kVoice = 'voice';
   static const _kVolume = 'volume';
   static const _kStoryIntros = 'storyIntros';
@@ -208,6 +234,7 @@ class AppState extends ChangeNotifier {
   bool _storyIntros = true;
   Set<String> _storySeen = {};
   QuickScanStats _quickScan = const QuickScanStats();
+  ChallengeStats _challenge = const ChallengeStats();
 
   /// Version of the saved data. 1 = V1 (no version key), 2 = V2.
   static const schemaVersion = 2;
@@ -267,6 +294,17 @@ class AppState extends ChangeNotifier {
     _storyIntros = _get<bool?>((p) => p.getBool(_kStoryIntros), null) ?? true;
     _storySeen = (_get<List<String>?>((p) => p.getStringList(_kStorySeen), null) ?? const []).toSet();
     _quickScan = _readQuickScan();
+    _challenge = _readChallenge();
+  }
+
+  ChallengeStats _readChallenge() {
+    final raw = _get<String?>((p) => p.getString(_kChallenge), null);
+    if (raw == null) return const ChallengeStats();
+    try {
+      return ChallengeStats.fromJson(jsonDecode(raw));
+    } on FormatException {
+      return const ChallengeStats();
+    }
   }
 
   /// Case progress is one JSON value. If it is damaged as a whole, the player
@@ -334,6 +372,7 @@ class AppState extends ChangeNotifier {
         p.setBool(_kStoryIntros, _storyIntros),
         p.setStringList(_kStorySeen, _storySeen.toList()),
         p.setString(_kQuickScan, jsonEncode(_quickScan.toJson())),
+        p.setString(_kChallenge, jsonEncode(_challenge.toJson())),
       ]);
       final newest = (loadedSchema ?? 0) > schemaVersion ? loadedSchema! : schemaVersion;
       await p.setInt(_kSchema, newest);
@@ -636,6 +675,24 @@ class AppState extends ChangeNotifier {
     _changed();
   }
 
+  // ---- Detective Challenge --------------------------------------------------
+
+  ChallengeStats get challenge => _challenge;
+
+  /// Saves a finished challenge. Returns true when it is a new best score.
+  /// XP, coins and case progress are deliberately untouched.
+  bool recordChallenge(ChallengeResult r) {
+    final newBest = r.percent > _challenge.bestPercent;
+    _challenge = ChallengeStats(
+      runs: _challenge.runs + 1,
+      bestPercent: newBest ? r.percent : _challenge.bestPercent,
+      bestStreak: r.bestStreak > _challenge.bestStreak ? r.bestStreak : _challenge.bestStreak,
+      lastPercent: r.percent,
+    );
+    _changed();
+    return newBest;
+  }
+
   // ---- Reset -------------------------------------------------------------------
 
   /// Clears game progress. Language, nickname and settings are kept.
@@ -652,6 +709,7 @@ class AppState extends ChangeNotifier {
     _missionClaimed = false;
     _storySeen = {};
     _quickScan = const QuickScanStats();
+    _challenge = const ChallengeStats();
     _changed();
   }
 }

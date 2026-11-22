@@ -4,6 +4,7 @@ import '../state/app_scope.dart';
 import '../ui/motion.dart';
 import '../ui/tokens.dart';
 import 'case_list_screen.dart';
+import '../learn/learn_screen.dart';
 import 'home_screen.dart';
 import 'profile_screen.dart';
 
@@ -51,6 +52,7 @@ class _MainShellState extends State<MainShell> with SingleTickerProviderStateMix
               children: [
                 HomeScreen(onOpenCases: () => _goTo(1)),
                 const CaseListScreen(),
+                const LearnScreen(),
                 const ProfileScreen(),
               ],
             ),
@@ -67,6 +69,11 @@ class _MainShellState extends State<MainShell> with SingleTickerProviderStateMix
             destinations: [
               NavigationDestination(icon: const Icon(Icons.home_outlined), selectedIcon: const _SelectedIcon(Icons.home_rounded), label: s.navHome),
               NavigationDestination(icon: const Icon(Icons.folder_outlined), selectedIcon: const _SelectedIcon(Icons.folder_rounded), label: s.navCases),
+              NavigationDestination(
+                icon: const Icon(Icons.school_outlined),
+                selectedIcon: const _SelectedIcon(Icons.school_rounded),
+                label: s.navLearn,
+              ),
               NavigationDestination(
                 icon: const Icon(Icons.person_outline_rounded),
                 selectedIcon: const _SelectedIcon(Icons.person_rounded),

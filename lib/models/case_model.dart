@@ -197,7 +197,7 @@ class ScamCase {
     required this.verdictExplanation,
     required this.actions,
     required this.tips,
-    this.tactics = const [],
+    this.tacticClues = const {},
   });
 
   final String id;
@@ -215,8 +215,12 @@ class ScamCase {
   final List<ActionOption> actions;
   final List<L> tips;
 
-  /// Manipulation tactics this case shows (empty for genuine messages).
-  final List<Tactic> tactics;
+  /// The manipulation tactics this case shows, each with the ids of the clues
+  /// where it appears. Empty for genuine messages. This is the only place a
+  /// case's tactics are recorded.
+  final Map<Tactic, List<String>> tacticClues;
+
+  List<Tactic> get tactics => tacticClues.keys.toList();
 
   Clue clue(String id) => clues.firstWhere((c) => c.id == id);
 
