@@ -48,7 +48,8 @@ enum MasteryLevel {
 /// player's own results, so it can be explained in one sentence:
 /// - average: the mean of the best scores of the group's cases, counting a
 ///   case that has not been played as 0;
-/// - accuracy: right verdicts divided by attempts (null before any attempt).
+/// - accuracy: right verdicts divided by the attempts whose verdict was
+///   recorded (null until there is one; attempts from before V2 have none).
 class MasteryRow {
   const MasteryRow({required this.group, required this.cases, required this.solved, required this.average, required this.accuracy});
 
@@ -68,21 +69,21 @@ List<MasteryRow> masteryRows(CaseProgress Function(ScamCase) progressOf) {
     if (cases.isEmpty) continue;
     var sum = 0;
     var solved = 0;
-    var attempts = 0;
+    var judged = 0;
     var correct = 0;
     for (final c in cases) {
       final p = progressOf(c);
       sum += p.completed ? p.bestScore : 0;
       if (p.completed) solved++;
-      attempts += p.attempts;
-      correct += p.correctVerdicts.clamp(0, p.attempts);
+      judged += p.judgedAttempts;
+      correct += p.correctVerdicts.clamp(0, p.judgedAttempts);
     }
     rows.add(MasteryRow(
       group: g,
       cases: cases,
       solved: solved,
       average: (sum / cases.length).round(),
-      accuracy: attempts == 0 ? null : (100 * correct / attempts).round(),
+      accuracy: judged == 0 ? null : (100 * correct / judged).round(),
     ));
   }
   return rows;

@@ -122,6 +122,7 @@ class LearnScreen extends StatelessWidget {
             ),
           ),
 
+          const SizedBox(height: Sp.l),
           GroupedSection(
             dividerIndent: Sp.l + 28 + Sp.m,
             children: [

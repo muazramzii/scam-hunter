@@ -35,7 +35,7 @@ class PanelArtView extends StatelessWidget {
           children: [
             // Emphasis lines: the comic way of saying "look here".
             Positioned.fill(child: CustomPaint(painter: _BurstPainter())),
-            _subject(),
+            Padding(padding: const EdgeInsets.all(8), child: FittedBox(fit: BoxFit.scaleDown, child: _subject())),
           ],
         ),
       ),

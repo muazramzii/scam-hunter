@@ -309,6 +309,8 @@ class _InvestigationScreenState extends State<InvestigationScreen> {
           controller: _ctrl,
           onShowEvidence: _showEvidenceList,
           onDecide: () => _setDeciding(true),
+          // TILIK's opening line says the same thing, so the hint is not repeated.
+          showIdleHint: !(context.app.companion && !_collapsed),
           companion: TilikCompanion(
             controller: _mascot,
             collapsed: _collapsed,
@@ -416,7 +418,13 @@ class _InvestigationScreenState extends State<InvestigationScreen> {
 
 /// Bottom of the examine phase: the latest finding, then the actions.
 class _FindingPanel extends StatelessWidget {
-  const _FindingPanel({required this.controller, required this.onShowEvidence, required this.onDecide, required this.companion});
+  const _FindingPanel({
+    required this.controller,
+    required this.onShowEvidence,
+    required this.onDecide,
+    required this.companion,
+    required this.showIdleHint,
+  });
 
   final InvestigationController controller;
   final VoidCallback onShowEvidence;
@@ -424,6 +432,9 @@ class _FindingPanel extends StatelessWidget {
 
   /// TILIK's "says" row; sits above the finding so it never covers evidence.
   final Widget companion;
+
+  /// Whether the "tap anything suspicious" hint shows before the first tap.
+  final bool showIdleHint;
 
   @override
   Widget build(BuildContext context) {
@@ -464,7 +475,7 @@ class _FindingPanel extends StatelessWidget {
                       key: ValueKey(e?.stamp ?? -1),
                       child: Padding(
                         padding: const EdgeInsets.fromLTRB(Sp.gutter, Sp.l, Sp.gutter, Sp.m),
-                        child: _FindingContent(event: e, controller: controller),
+                        child: _FindingContent(event: e, controller: controller, showIdleHint: showIdleHint),
                       ),
                     ),
                   ),
@@ -497,9 +508,10 @@ class _FindingPanel extends StatelessWidget {
 }
 
 class _FindingContent extends StatelessWidget {
-  const _FindingContent({required this.event, required this.controller});
+  const _FindingContent({required this.event, required this.controller, required this.showIdleHint});
   final TrayEvent? event;
   final InvestigationController controller;
+  final bool showIdleHint;
 
   @override
   Widget build(BuildContext context) {
@@ -594,12 +606,21 @@ class _FindingContent extends StatelessWidget {
       case RepeatEvent():
         return Text(s.alreadyChecked, style: T.callout);
       case null:
+        if (!showIdleHint) return const SizedBox.shrink();
         return Row(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             const Icon(Icons.touch_app_outlined, color: C.ink, size: 22),
             const SizedBox(width: Sp.m),
-            Expanded(child: Text(s.instructionIdle, style: T.callout.copyWith(color: C.ink))),
+            // On a short phone the hint is kept to two lines so the evidence keeps its room.
+            Expanded(
+              child: Text(
+                s.instructionIdle,
+                maxLines: MediaQuery.sizeOf(context).height < 700 ? 2 : null,
+                overflow: MediaQuery.sizeOf(context).height < 700 ? TextOverflow.ellipsis : null,
+                style: T.callout.copyWith(color: C.ink),
+              ),
+            ),
           ],
         );
     }

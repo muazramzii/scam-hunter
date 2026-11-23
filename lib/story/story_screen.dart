@@ -156,7 +156,8 @@ class _Panel extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            PanelArtView(scene.art),
+            // On a short phone the picture shrinks so TILIK's line stays in view.
+            PanelArtView(scene.art, height: MediaQuery.sizeOf(context).height < 700 ? 124 : 176),
             const SizedBox(height: Sp.m),
             // The caption box: narration, the way a comic narrates.
             Container(

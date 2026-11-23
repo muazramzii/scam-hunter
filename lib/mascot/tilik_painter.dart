@@ -48,7 +48,7 @@ class TilikPainter extends CustomPainter {
       (size.height - box.height * scale) / 2 - box.top * scale,
     );
     canvas.scale(scale);
-    canvas.clipRect(box.inflate(40));
+    canvas.clipRect(bust ? box : box.inflate(40));
 
     _drawTail(canvas);
     _drawLegs(canvas);
@@ -58,6 +58,11 @@ class TilikPainter extends CustomPainter {
     _drawScarf(canvas);
     _drawArms(canvas);
     _drawProps(canvas);
+    if (bust) {
+      // The portrait is cut off on purpose: TILIK peeks over a ground line.
+      final y = box.bottom - _line / 2;
+      canvas.drawLine(Offset(box.left, y), Offset(box.right, y), _ink);
+    }
     canvas.restore();
   }
 

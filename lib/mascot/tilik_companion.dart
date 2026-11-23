@@ -35,7 +35,7 @@ class TilikCompanion extends StatelessWidget {
         final text = reaction?.line.of(lang) ?? '';
         final expression = controller.expression;
         return Padding(
-          padding: const EdgeInsets.fromLTRB(Sp.gutter, Sp.s, Sp.gutter, 0),
+          padding: EdgeInsets.fromLTRB(Sp.gutter, collapsed ? Sp.xs : Sp.s, Sp.gutter, 0),
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
@@ -44,7 +44,7 @@ class TilikCompanion extends StatelessWidget {
                 duration: reduce ? Duration.zero : Motion.fast,
                 child: KeyedSubtree(
                   key: ValueKey<TilikExpression>(expression),
-                  child: TilikView(expression: expression, height: collapsed ? 44 : 56),
+                  child: TilikView(expression: expression, height: collapsed ? 32 : 56),
                 ),
               ),
               const SizedBox(width: Sp.s),

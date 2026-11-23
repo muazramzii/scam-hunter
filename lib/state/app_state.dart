@@ -65,6 +65,7 @@ class CaseProgress {
     this.completed = false,
     this.attempts = 0,
     this.correctVerdicts = 0,
+    this.judgedAttempts = 0,
     this.last,
   });
 
@@ -76,6 +77,10 @@ class CaseProgress {
   /// Attempts where the scam-or-legitimate verdict was right (for mastery).
   final int correctVerdicts;
 
+  /// Attempts whose verdict was recorded. Attempts made before V2 did not
+  /// record it, so accuracy is only worked out from these.
+  final int judgedAttempts;
+
   /// null for cases played before V2 and for damaged data.
   final LastAttempt? last;
 
@@ -85,6 +90,7 @@ class CaseProgress {
         'c': completed,
         'a': attempts,
         'cv': correctVerdicts,
+        'jv': judgedAttempts,
         if (last != null) 'l': last!.toJson(),
       };
 
@@ -94,6 +100,7 @@ class CaseProgress {
         completed: j['c'] == true,
         attempts: _asInt(j['a']).clamp(0, 1000000),
         correctVerdicts: _asInt(j['cv']).clamp(0, 1000000),
+        judgedAttempts: _asInt(j['jv']).clamp(0, 1000000),
         last: LastAttempt.fromJson(j['l']),
       );
 }
@@ -560,6 +567,7 @@ class AppState extends ChangeNotifier {
       completed: true,
       attempts: prev.attempts + 1,
       correctVerdicts: prev.correctVerdicts + (r.verdictCorrect ? 1 : 0),
+      judgedAttempts: prev.judgedAttempts + 1,
       last: LastAttempt(
         foundClueIds: r.foundClueIds.toList(),
         falseFlags: r.falseFlags,

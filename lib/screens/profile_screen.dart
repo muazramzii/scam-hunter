@@ -360,8 +360,8 @@ class _PreviewRow extends StatelessWidget {
   Widget build(BuildContext context) {
     final app = context.app;
     final s = context.s;
-    Widget button(String label, IconData icon, bool enabled, VoidCallback onPressed) => Expanded(
-          child: SecondaryButton(label: label, icon: icon, onPressed: enabled ? onPressed : null),
+    Widget button(String label, bool enabled, VoidCallback onPressed) => Expanded(
+          child: SecondaryButton(label: label, onPressed: enabled ? onPressed : null),
         );
     return Padding(
       padding: const EdgeInsets.fromLTRB(Sp.l, Sp.s, Sp.l, Sp.l),
@@ -372,12 +372,12 @@ class _PreviewRow extends StatelessWidget {
           const SizedBox(height: Sp.s),
           Row(
             children: [
-              button(s.previewEffect, Icons.touch_app_outlined, app.sound, () => Sound.instance.play(Sfx.found)),
+              button(s.previewEffect, app.sound, () => Sound.instance.play(Sfx.found)),
               const SizedBox(width: Sp.s),
-              button(s.previewVoice, Icons.record_voice_over_outlined, app.voice,
+              button(s.previewVoice, app.voice,
                   () => Sound.instance.speak(TilikVoice.letsInvestigate, app.lang)),
               const SizedBox(width: Sp.s),
-              button(s.previewMusic, Icons.music_note_outlined, app.music, () => Sound.instance.sting()),
+              button(s.previewMusic, app.music, () => Sound.instance.sting()),
             ],
           ),
         ],
