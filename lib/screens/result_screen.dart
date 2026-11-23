@@ -141,15 +141,24 @@ class ResultScreen extends StatelessWidget {
                         crossAxisAlignment: CrossAxisAlignment.baseline,
                         textBaseline: TextBaseline.alphabetic,
                         children: [
-                          CountUp(
-                            value: result.score,
-                            from: 0,
-                            style: T.numeral,
-                            duration: const Duration(milliseconds: 900),
-                            delay: const Duration(milliseconds: 120),
+                          // A perfect 100 is three digits wide: on a narrow phone the
+                          // numeral scales down instead of overflowing the row.
+                          Flexible(
+                            flex: 3,
+                            child: FittedBox(
+                              fit: BoxFit.scaleDown,
+                              alignment: Alignment.bottomLeft,
+                              child: CountUp(
+                                value: result.score,
+                                from: 0,
+                                style: T.numeral,
+                                duration: const Duration(milliseconds: 900),
+                                delay: const Duration(milliseconds: 120),
+                              ),
+                            ),
                           ),
                           const SizedBox(width: Sp.s),
-                          Flexible(child: Text(s.scoreOutOf, style: T.callout)),
+                          Flexible(flex: 2, child: Text(s.scoreOutOf, style: T.callout)),
                         ],
                       ),
                     ),
