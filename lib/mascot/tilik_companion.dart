@@ -74,7 +74,6 @@ class TilikCompanion extends StatelessWidget {
               ),
               IconButton(
                 tooltip: collapsed ? s.tilikShow : s.tilikHide,
-                visualDensity: VisualDensity.compact,
                 onPressed: onToggle,
                 icon: Icon(collapsed ? Icons.expand_less_rounded : Icons.expand_more_rounded, color: C.ink),
               ),

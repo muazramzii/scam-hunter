@@ -383,7 +383,15 @@ class _PreviewRow extends StatelessWidget {
             children: [
               button(s.previewEffect, app.sound, () => Sound.instance.play(Sfx.found)),
               const SizedBox(width: Sp.s),
-              button(s.previewVoice, app.voice, () => Sound.instance.speak(TilikVoice.letsInvestigate, app.lang)),
+              button(s.previewVoice, app.voice, () {
+                Sound.instance.speak(TilikVoice.letsInvestigate, app.lang);
+                // Every spoken line has a caption, the preview included.
+                ScaffoldMessenger.of(context)
+                  ..hideCurrentSnackBar()
+                  ..showSnackBar(
+                    SnackBar(content: Text('${s.tilikName}: ${TilikVoice.letsInvestigate.caption.of(app.lang)}')),
+                  );
+              }),
               const SizedBox(width: Sp.s),
               button(s.previewMusic, app.music, () => Sound.instance.sting()),
             ],
