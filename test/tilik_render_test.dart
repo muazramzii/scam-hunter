@@ -91,9 +91,7 @@ void main() {
               child: Wrap(
                 spacing: 8,
                 runSpacing: 8,
-                children: [
-                  for (final e in TilikExpression.values) TilikView(expression: e, height: 56, lang: Lang.en),
-                ],
+                children: [for (final e in TilikExpression.values) TilikView(expression: e, height: 56, lang: Lang.en)],
               ),
             ),
           ),

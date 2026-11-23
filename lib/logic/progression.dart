@@ -112,22 +112,10 @@ enum Achievement {
 // ---------------------------------------------------------------------------
 
 enum MissionType {
-  findRedFlags(
-    3,
-    L('Temui 3 tanda amaran dalam mana-mana kes.', 'Find 3 red flags in any case.'),
-  ),
-  completeCase(
-    1,
-    L('Selesaikan 1 kes hari ini.', 'Solve 1 case today.'),
-  ),
-  noHints(
-    1,
-    L('Selesaikan 1 kes tanpa menggunakan petunjuk.', 'Solve 1 case without using a hint.'),
-  ),
-  correctVerdicts(
-    2,
-    L('Beri kesimpulan yang tepat dalam 2 kes.', 'Give the correct verdict in 2 cases.'),
-  );
+  findRedFlags(3, L('Temui 3 tanda amaran dalam mana-mana kes.', 'Find 3 red flags in any case.')),
+  completeCase(1, L('Selesaikan 1 kes hari ini.', 'Solve 1 case today.')),
+  noHints(1, L('Selesaikan 1 kes tanpa menggunakan petunjuk.', 'Solve 1 case without using a hint.')),
+  correctVerdicts(2, L('Beri kesimpulan yang tepat dalam 2 kes.', 'Give the correct verdict in 2 cases.'));
 
   const MissionType(this.target, this.description);
 

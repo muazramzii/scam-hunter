@@ -95,26 +95,30 @@ class _TailPainter extends CustomPainter {
     final Path edges;
     if (side == BubbleTail.left) {
       // Tip points left; the base sits inside the bubble's left edge.
-      closed = Path()
-        ..moveTo(w + 1.5, 1)
-        ..lineTo(1, h * 0.55)
-        ..lineTo(w + 1.5, h - 1)
-        ..close();
-      edges = Path()
-        ..moveTo(w + 1.5, 1)
-        ..lineTo(1, h * 0.55)
-        ..lineTo(w + 1.5, h - 1);
+      closed =
+          Path()
+            ..moveTo(w + 1.5, 1)
+            ..lineTo(1, h * 0.55)
+            ..lineTo(w + 1.5, h - 1)
+            ..close();
+      edges =
+          Path()
+            ..moveTo(w + 1.5, 1)
+            ..lineTo(1, h * 0.55)
+            ..lineTo(w + 1.5, h - 1);
     } else {
       final toLeft = side == BubbleTail.bottomLeft;
-      closed = Path()
-        ..moveTo(1, -1.5)
-        ..lineTo(toLeft ? 2 : w - 2, h)
-        ..lineTo(w - 1, -1.5)
-        ..close();
-      edges = Path()
-        ..moveTo(1, -1.5)
-        ..lineTo(toLeft ? 2 : w - 2, h)
-        ..lineTo(w - 1, -1.5);
+      closed =
+          Path()
+            ..moveTo(1, -1.5)
+            ..lineTo(toLeft ? 2 : w - 2, h)
+            ..lineTo(w - 1, -1.5)
+            ..close();
+      edges =
+          Path()
+            ..moveTo(1, -1.5)
+            ..lineTo(toLeft ? 2 : w - 2, h)
+            ..lineTo(w - 1, -1.5);
     }
     canvas.drawPath(closed, Paint()..color = fill);
     canvas.drawPath(

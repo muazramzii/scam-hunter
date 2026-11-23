@@ -57,7 +57,10 @@ class ResultScreen extends StatelessWidget {
     final lang = app.lang;
     final action = scamCase.actions[result.actionIndex];
     final best = scamCase.actions.firstWhere((a) => a.quality == ActionQuality.best);
-    final missed = [for (final c in scamCase.clues) if (!foundOrder.contains(c.id)) c];
+    final missed = [
+      for (final c in scamCase.clues)
+        if (!foundOrder.contains(c.id)) c,
+    ];
     final next = app.caseAfter(scamCase);
     final canGoNext = next != null && app.isUnlocked(next);
     final b = result.breakdown;
@@ -86,12 +89,13 @@ class ResultScreen extends StatelessWidget {
       // A genuine message correctly recognised: the check-mark pose.
       tilik = MascotReaction(TilikExpression.legitimate, mascotReactions[GameEvent.verdictCorrect]!.first.line);
     } else {
-      tilik = mascotReactions[switch (action.quality) {
-        ActionQuality.best => GameEvent.actionBest,
-        ActionQuality.okay => GameEvent.actionOkay,
-        ActionQuality.bad => GameEvent.actionBad,
-      }]!
-          .first;
+      tilik =
+          mascotReactions[switch (action.quality) {
+                ActionQuality.best => GameEvent.actionBest,
+                ActionQuality.okay => GameEvent.actionOkay,
+                ActionQuality.bad => GameEvent.actionBad,
+              }]!
+              .first;
     }
 
     final body = ListView(
@@ -111,24 +115,24 @@ class ResultScreen extends StatelessWidget {
                 _At.outcome,
                 result.verdictCorrect
                     ? Row(
+                      children: [
+                        const AnimatedCheck(size: 22, delay: Duration(milliseconds: 150)),
+                        const SizedBox(width: Sp.s),
+                        Expanded(child: Semantics(header: true, child: Text(_outcome(s), style: T.title2))),
+                      ],
+                    )
+                    // Not the verdict they chose: a small shake, never a penalty sound or red screen.
+                    : Shake(
+                      trigger: 1,
+                      distance: 4,
+                      child: Row(
                         children: [
-                          const AnimatedCheck(size: 22, delay: Duration(milliseconds: 150)),
+                          const Icon(Icons.info_rounded, color: C.warning, size: 22),
                           const SizedBox(width: Sp.s),
                           Expanded(child: Semantics(header: true, child: Text(_outcome(s), style: T.title2))),
                         ],
-                      )
-                    // Not the verdict they chose: a small shake, never a penalty sound or red screen.
-                    : Shake(
-                        trigger: 1,
-                        distance: 4,
-                        child: Row(
-                          children: [
-                            const Icon(Icons.info_rounded, color: C.warning, size: 22),
-                            const SizedBox(width: Sp.s),
-                            Expanded(child: Semantics(header: true, child: Text(_outcome(s), style: T.title2))),
-                          ],
-                        ),
                       ),
+                    ),
               ),
               const SizedBox(height: Sp.xl),
               Row(
@@ -267,10 +271,7 @@ class ResultScreen extends StatelessWidget {
           ),
         ),
         if (tilik.voice != null)
-          _OnceAfter(
-            delay: const Duration(milliseconds: _At.stamp + 800),
-            run: () => Fx.voice(context, tilik.voice!),
-          ),
+          _OnceAfter(delay: const Duration(milliseconds: _At.stamp + 800), run: () => Fx.voice(context, tilik.voice!)),
         const SizedBox(height: Sp.xl),
         at(
           _At.breakdown,
@@ -295,11 +296,16 @@ class ResultScreen extends StatelessWidget {
         if (foundOrder.isNotEmpty) ...[
           SectionHeading(
             s.whatYouFound,
-            trailing: Text('${foundOrder.length}/${scamCase.clues.length}',
-                style: T.footnote.copyWith(fontFeatures: T.tabular)),
+            trailing: Text(
+              '${foundOrder.length}/${scamCase.clues.length}',
+              style: T.footnote.copyWith(fontFeatures: T.tabular),
+            ),
           ),
           for (final (i, id) in foundOrder.indexed)
-            _ClueItem(clue: scamCase.clue(id), lead: EvidencePin(number: i + 1, kind: scamCase.clue(id).kind, size: 22)),
+            _ClueItem(
+              clue: scamCase.clue(id),
+              lead: EvidencePin(number: i + 1, kind: scamCase.clue(id).kind, size: 22),
+            ),
         ],
         if (missed.isNotEmpty) ...[
           SectionHeading(s.whatYouMissed),
@@ -364,8 +370,7 @@ class ResultScreen extends StatelessWidget {
           // A short, quiet burst for a correctly solved case. It starts below the
           // verdict line and only falls, behind the score, so the outcome stays
           // readable. Never blocks touches.
-          if (result.verdictCorrect)
-            const Positioned(left: 0, right: 0, top: 64, height: 420, child: ConfettiBurst()),
+          if (result.verdictCorrect) const Positioned(left: 0, right: 0, top: 64, height: 420, child: ConfettiBurst()),
           body,
         ],
       ),
@@ -388,8 +393,8 @@ class ResultScreen extends StatelessWidget {
           ),
           const SizedBox(height: Sp.xs),
           TextButton(
-            onPressed: () =>
-                Navigator.of(context).pushReplacement(appRoute(context, InvestigationScreen(scamCase: scamCase))),
+            onPressed:
+                () => Navigator.of(context).pushReplacement(appRoute(context, InvestigationScreen(scamCase: scamCase))),
             child: Text(s.tryAgain),
           ),
         ],
@@ -420,7 +425,10 @@ class _ScoreRow extends StatelessWidget {
       child: Row(
         children: [
           Expanded(child: Text(label, style: T.body.copyWith(fontSize: 16))),
-          Text(value, style: T.body.copyWith(fontSize: 16, fontWeight: FontWeight.w600, color: color, fontFeatures: T.tabular)),
+          Text(
+            value,
+            style: T.body.copyWith(fontSize: 16, fontWeight: FontWeight.w600, color: color, fontFeatures: T.tabular),
+          ),
         ],
       ),
     );
@@ -539,11 +547,12 @@ class _OnceAfterState extends State<_OnceAfter> with SingleTickerProviderStateMi
   @override
   void initState() {
     super.initState();
-    _c = AnimationController(vsync: this, duration: widget.delay)
-      ..addStatusListener((s) {
-        if (s == AnimationStatus.completed && mounted) widget.run();
-      })
-      ..forward();
+    _c =
+        AnimationController(vsync: this, duration: widget.delay)
+          ..addStatusListener((s) {
+            if (s == AnimationStatus.completed && mounted) widget.run();
+          })
+          ..forward();
   }
 
   @override

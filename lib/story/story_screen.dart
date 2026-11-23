@@ -95,8 +95,10 @@ class _StoryIntroScreenState extends State<StoryIntroScreen> {
               children: [
                 Semantics(
                   header: true,
-                  child: Text(s.chapterHeading(chapter.number, chapter.title.of(lang)),
-                      style: T.footnote.copyWith(color: C.ink, fontWeight: FontWeight.w700)),
+                  child: Text(
+                    s.chapterHeading(chapter.number, chapter.title.of(lang)),
+                    style: T.footnote.copyWith(color: C.ink, fontWeight: FontWeight.w700),
+                  ),
                 ),
                 const SizedBox(height: Sp.xs),
                 Text(c.title.of(lang), style: T.title1),
@@ -114,10 +116,14 @@ class _StoryIntroScreenState extends State<StoryIntroScreen> {
             duration: reduce ? Duration.zero : Motion.medium,
             switchInCurve: Motion.decelerate,
             switchOutCurve: Curves.easeIn,
-            transitionBuilder: (child, anim) => FadeTransition(
-              opacity: anim,
-              child: SlideTransition(position: Tween(begin: const Offset(0.05, 0), end: Offset.zero).animate(anim), child: child),
-            ),
+            transitionBuilder:
+                (child, anim) => FadeTransition(
+                  opacity: anim,
+                  child: SlideTransition(
+                    position: Tween(begin: const Offset(0.05, 0), end: Offset.zero).animate(anim),
+                    child: child,
+                  ),
+                ),
             child: KeyedSubtree(
               key: ValueKey(scene.id),
               child: _Panel(scene: scene, index: _index, total: _scenes.length),
@@ -176,9 +182,7 @@ class _Panel extends StatelessWidget {
                 children: [
                   TilikView(expression: scene.mascot, height: 96, animateIn: true),
                   const SizedBox(width: Sp.s),
-                  Expanded(
-                    child: SpeechBubble(speaker: s.tilikName, text: scene.dialogue!.of(lang), fill: C.surface),
-                  ),
+                  Expanded(child: SpeechBubble(speaker: s.tilikName, text: scene.dialogue!.of(lang), fill: C.surface)),
                 ],
               ),
             ],

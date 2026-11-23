@@ -67,8 +67,16 @@ class _MainShellState extends State<MainShell> with SingleTickerProviderStateMix
               _goTo(i);
             },
             destinations: [
-              NavigationDestination(icon: const Icon(Icons.home_outlined), selectedIcon: const _SelectedIcon(Icons.home_rounded), label: s.navHome),
-              NavigationDestination(icon: const Icon(Icons.folder_outlined), selectedIcon: const _SelectedIcon(Icons.folder_rounded), label: s.navCases),
+              NavigationDestination(
+                icon: const Icon(Icons.home_outlined),
+                selectedIcon: const _SelectedIcon(Icons.home_rounded),
+                label: s.navHome,
+              ),
+              NavigationDestination(
+                icon: const Icon(Icons.folder_outlined),
+                selectedIcon: const _SelectedIcon(Icons.folder_rounded),
+                label: s.navCases,
+              ),
               NavigationDestination(
                 icon: const Icon(Icons.school_outlined),
                 selectedIcon: const _SelectedIcon(Icons.school_rounded),

@@ -17,7 +17,10 @@ enum MasteryGroup {
   romance(Icons.favorite_border, L('Penipuan percintaan', 'Romance scams'), [Category.romance]),
   investment(Icons.trending_up, L('Penipuan pelaburan', 'Investment scams'), [Category.investment]),
   otp(Icons.password, L('OTP dan pengambilalihan akaun', 'OTP and account takeover'), [Category.otp]),
-  legit(Icons.verified_outlined, L('Mengenal mesej yang sah', 'Recognising genuine messages'), [Category.legit, Category.interview]);
+  legit(Icons.verified_outlined, L('Mengenal mesej yang sah', 'Recognising genuine messages'), [
+    Category.legit,
+    Category.interview,
+  ]);
 
   const MasteryGroup(this.icon, this.name, this.categories);
 
@@ -51,7 +54,13 @@ enum MasteryLevel {
 /// - accuracy: right verdicts divided by the attempts whose verdict was
 ///   recorded (null until there is one; attempts from before V2 have none).
 class MasteryRow {
-  const MasteryRow({required this.group, required this.cases, required this.solved, required this.average, required this.accuracy});
+  const MasteryRow({
+    required this.group,
+    required this.cases,
+    required this.solved,
+    required this.average,
+    required this.accuracy,
+  });
 
   final MasteryGroup group;
   final List<ScamCase> cases;
@@ -78,13 +87,15 @@ List<MasteryRow> masteryRows(CaseProgress Function(ScamCase) progressOf) {
       judged += p.judgedAttempts;
       correct += p.correctVerdicts.clamp(0, p.judgedAttempts);
     }
-    rows.add(MasteryRow(
-      group: g,
-      cases: cases,
-      solved: solved,
-      average: (sum / cases.length).round(),
-      accuracy: judged == 0 ? null : (100 * correct / judged).round(),
-    ));
+    rows.add(
+      MasteryRow(
+        group: g,
+        cases: cases,
+        solved: solved,
+        average: (sum / cases.length).round(),
+        accuracy: judged == 0 ? null : (100 * correct / judged).round(),
+      ),
+    );
   }
   return rows;
 }

@@ -22,7 +22,10 @@ class LearnScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final app = context.app;
     final s = context.s;
-    final solvedCases = [for (final c in allCases) if (app.progressFor(c).completed) c];
+    final solvedCases = [
+      for (final c in allCases)
+        if (app.progressFor(c).completed) c,
+    ];
     final solved = solvedCases.length;
     final stats = app.quickScan;
     final challenge = app.challenge;
@@ -67,8 +70,10 @@ class LearnScreen extends StatelessWidget {
                   Text(s.quickScanSub, style: T.callout.copyWith(color: C.ink)),
                   if (stats.sessions > 0) ...[
                     const SizedBox(height: Sp.m),
-                    Text('${s.quickScanStreak(stats.bestStreak)} · ${s.quickScanSessions(stats.sessions)}',
-                        style: T.footnote.copyWith(color: C.ink, fontWeight: FontWeight.w700, fontFeatures: T.tabular)),
+                    Text(
+                      '${s.quickScanStreak(stats.bestStreak)} · ${s.quickScanSessions(stats.sessions)}',
+                      style: T.footnote.copyWith(color: C.ink, fontWeight: FontWeight.w700, fontFeatures: T.tabular),
+                    ),
                   ],
                   const SizedBox(height: Sp.l),
                   if (solved == 0)
@@ -105,8 +110,10 @@ class LearnScreen extends StatelessWidget {
                   Text(s.challengeSub, style: T.callout.copyWith(color: C.ink)),
                   if (challenge.runs > 0) ...[
                     const SizedBox(height: Sp.m),
-                    Text('${s.challengeBest(challenge.bestPercent)} · ${s.challengeStreak(challenge.bestStreak)}',
-                        style: T.footnote.copyWith(color: C.ink, fontWeight: FontWeight.w700)),
+                    Text(
+                      '${s.challengeBest(challenge.bestPercent)} · ${s.challengeStreak(challenge.bestStreak)}',
+                      style: T.footnote.copyWith(color: C.ink, fontWeight: FontWeight.w700),
+                    ),
                   ],
                   const SizedBox(height: Sp.l),
                   if (!canChallenge)

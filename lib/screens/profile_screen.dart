@@ -19,31 +19,32 @@ class ProfileScreen extends StatelessWidget {
     final ctrl = TextEditingController(text: app.name);
     final result = await showDialog<String>(
       context: context,
-      builder: (ctx) => AlertDialog(
-        backgroundColor: C.surface,
-        surfaceTintColor: Colors.transparent,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(R.l)),
-        title: Text(s.editName, style: T.title2),
-        content: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            TextField(
-              controller: ctrl,
-              autofocus: true,
-              maxLength: 16,
-              style: T.body,
-              decoration: InputDecoration(hintText: s.nameLabel, fillColor: C.ground),
-              onSubmitted: (v) => Navigator.pop(ctx, v),
+      builder:
+          (ctx) => AlertDialog(
+            backgroundColor: C.surface,
+            surfaceTintColor: Colors.transparent,
+            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(R.l)),
+            title: Text(s.editName, style: T.title2),
+            content: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                TextField(
+                  controller: ctrl,
+                  autofocus: true,
+                  maxLength: 16,
+                  style: T.body,
+                  decoration: InputDecoration(hintText: s.nameLabel, fillColor: C.ground),
+                  onSubmitted: (v) => Navigator.pop(ctx, v),
+                ),
+                Text(s.nameHint, style: T.footnote),
+              ],
             ),
-            Text(s.nameHint, style: T.footnote),
-          ],
-        ),
-        actions: [
-          TextButton(onPressed: () => Navigator.pop(ctx), child: Text(s.cancel)),
-          TextButton(onPressed: () => Navigator.pop(ctx, ctrl.text), child: Text(s.save)),
-        ],
-      ),
+            actions: [
+              TextButton(onPressed: () => Navigator.pop(ctx), child: Text(s.cancel)),
+              TextButton(onPressed: () => Navigator.pop(ctx, ctrl.text), child: Text(s.save)),
+            ],
+          ),
     );
     ctrl.dispose();
     if (result != null) app.setName(result);
@@ -101,11 +102,11 @@ class ProfileScreen extends StatelessWidget {
     final level = app.level;
 
     Widget switchRow(String title, bool value, ValueChanged<bool> onChanged, {String? subtitle}) => GroupedRow(
-          title: title,
-          subtitle: subtitle,
-          trailing: Switch(value: value, onChanged: onChanged),
-          onTap: () => onChanged(!value),
-        );
+      title: title,
+      subtitle: subtitle,
+      trailing: Switch(value: value, onChanged: onChanged),
+      onTap: () => onChanged(!value),
+    );
 
     return SafeArea(
       bottom: false,
@@ -225,9 +226,10 @@ class ProfileScreen extends StatelessWidget {
                   title: a.title.of(lang),
                   titleColor: app.achievements.contains(a) ? C.ink : C.inkSecondary,
                   subtitle: a.description.of(lang),
-                  trailing: app.achievements.contains(a)
-                      ? const Icon(Icons.check_circle_rounded, color: C.success, size: 22)
-                      : const Icon(Icons.lock_outline_rounded, color: C.inkTertiary, size: 20),
+                  trailing:
+                      app.achievements.contains(a)
+                          ? const Icon(Icons.check_circle_rounded, color: C.success, size: 22)
+                          : const Icon(Icons.lock_outline_rounded, color: C.inkTertiary, size: 20),
                 ),
             ],
           ),
@@ -286,7 +288,12 @@ class ProfileScreen extends StatelessWidget {
                 title: s.aboutApp,
                 onTap: () => Navigator.of(context).push(appRoute(context, const AboutScreen())),
               ),
-              GroupedRow(title: s.resetProgress, titleColor: C.danger, onTap: () => _confirmReset(context), showChevron: false),
+              GroupedRow(
+                title: s.resetProgress,
+                titleColor: C.danger,
+                onTap: () => _confirmReset(context),
+                showChevron: false,
+              ),
             ],
           ),
         ],
@@ -344,8 +351,11 @@ class _VolumeRow extends StatelessWidget {
           ),
           SizedBox(
             width: 44,
-            child: Text(s.volumePercent(percent),
-                textAlign: TextAlign.end, style: T.footnote.copyWith(color: C.ink, fontFeatures: T.tabular)),
+            child: Text(
+              s.volumePercent(percent),
+              textAlign: TextAlign.end,
+              style: T.footnote.copyWith(color: C.ink, fontFeatures: T.tabular),
+            ),
           ),
         ],
       ),
@@ -360,9 +370,8 @@ class _PreviewRow extends StatelessWidget {
   Widget build(BuildContext context) {
     final app = context.app;
     final s = context.s;
-    Widget button(String label, bool enabled, VoidCallback onPressed) => Expanded(
-          child: SecondaryButton(label: label, onPressed: enabled ? onPressed : null),
-        );
+    Widget button(String label, bool enabled, VoidCallback onPressed) =>
+        Expanded(child: SecondaryButton(label: label, onPressed: enabled ? onPressed : null));
     return Padding(
       padding: const EdgeInsets.fromLTRB(Sp.l, Sp.s, Sp.l, Sp.l),
       child: Column(
@@ -374,8 +383,7 @@ class _PreviewRow extends StatelessWidget {
             children: [
               button(s.previewEffect, app.sound, () => Sound.instance.play(Sfx.found)),
               const SizedBox(width: Sp.s),
-              button(s.previewVoice, app.voice,
-                  () => Sound.instance.speak(TilikVoice.letsInvestigate, app.lang)),
+              button(s.previewVoice, app.voice, () => Sound.instance.speak(TilikVoice.letsInvestigate, app.lang)),
               const SizedBox(width: Sp.s),
               button(s.previewMusic, app.music, () => Sound.instance.sting()),
             ],

@@ -68,12 +68,13 @@ class TilikPainter extends CustomPainter {
 
   // ---- Helpers ---------------------------------------------------------------
 
-  Paint get _ink => Paint()
-    ..color = C.ink
-    ..style = PaintingStyle.stroke
-    ..strokeWidth = _line
-    ..strokeJoin = StrokeJoin.round
-    ..strokeCap = StrokeCap.round;
+  Paint get _ink =>
+      Paint()
+        ..color = C.ink
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = _line
+        ..strokeJoin = StrokeJoin.round
+        ..strokeCap = StrokeCap.round;
 
   Paint _fill(Color c) => Paint()..color = c;
 
@@ -98,23 +99,35 @@ class TilikPainter extends CustomPainter {
     for (var i = 1; i < pts.length; i++) {
       path.lineTo(pts[i].dx, pts[i].dy);
     }
-    final base = Paint()
-      ..style = PaintingStyle.stroke
-      ..strokeCap = StrokeCap.round
-      ..strokeJoin = StrokeJoin.round;
-    canvas.drawPath(path, base..color = C.ink..strokeWidth = width + _line * 2);
-    canvas.drawPath(path, base..color = _fur..strokeWidth = width);
+    final base =
+        Paint()
+          ..style = PaintingStyle.stroke
+          ..strokeCap = StrokeCap.round
+          ..strokeJoin = StrokeJoin.round;
+    canvas.drawPath(
+      path,
+      base
+        ..color = C.ink
+        ..strokeWidth = width + _line * 2,
+    );
+    canvas.drawPath(
+      path,
+      base
+        ..color = _fur
+        ..strokeWidth = width,
+    );
   }
 
   void _hoof(Canvas canvas, Offset c, {double r = 14}) {
     canvas.drawCircle(c, r, _fill(_fur));
     canvas.drawCircle(c, r, _ink);
     // Three small toe marks: tapirs have hooves, not paws.
-    final toe = Paint()
-      ..color = C.ink
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = _line * 0.6
-      ..strokeCap = StrokeCap.round;
+    final toe =
+        Paint()
+          ..color = C.ink
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = _line * 0.6
+          ..strokeCap = StrokeCap.round;
     for (final dx in [-r * 0.42, 0.0, r * 0.42]) {
       canvas.drawLine(c + Offset(dx, r * 0.2), c + Offset(dx, r * 0.62), toe);
     }
@@ -151,12 +164,13 @@ class TilikPainter extends CustomPainter {
     // The saddle: a broad white band between a dark chest and dark hindquarters.
     canvas.save();
     canvas.clipPath(torso);
-    final band = Path()
-      ..moveTo(40, 198)
-      ..quadraticBezierTo(121, 178, 202, 198)
-      ..lineTo(202, 236)
-      ..quadraticBezierTo(121, 254, 40, 236)
-      ..close();
+    final band =
+        Path()
+          ..moveTo(40, 198)
+          ..quadraticBezierTo(121, 178, 202, 198)
+          ..lineTo(202, 236)
+          ..quadraticBezierTo(121, 254, 40, 236)
+          ..close();
     canvas.drawPath(band, _fill(_saddle));
     final edge = _ink..strokeWidth = _line * 0.75;
     canvas.drawPath(band, edge);
@@ -166,9 +180,10 @@ class TilikPainter extends CustomPainter {
 
   void _drawSatchel(Canvas canvas) {
     // A thin strap across the white saddle, with the bag at the hip.
-    final strap = Path()
-      ..moveTo(82, 170)
-      ..quadraticBezierTo(112, 214, 168, 254);
+    final strap =
+        Path()
+          ..moveTo(82, 170)
+          ..quadraticBezierTo(112, 214, 168, 254);
     canvas.drawPath(
       strap,
       Paint()
@@ -180,17 +195,21 @@ class TilikPainter extends CustomPainter {
     canvas.save();
     canvas.translate(172, 256);
     canvas.rotate(0.14);
-    final bag = RRect.fromRectAndRadius(Rect.fromCenter(center: Offset.zero, width: 46, height: 36), const Radius.circular(8));
+    final bag = RRect.fromRectAndRadius(
+      Rect.fromCenter(center: Offset.zero, width: 46, height: 36),
+      const Radius.circular(8),
+    );
     canvas.drawRRect(bag, _fill(C.sky));
     canvas.drawRRect(bag, _ink);
-    final flap = Path()
-      ..moveTo(-23, -2)
-      ..lineTo(23, -2)
-      ..lineTo(23, -10)
-      ..arcToPoint(const Offset(15, -18), radius: const Radius.circular(8), clockwise: false)
-      ..lineTo(-15, -18)
-      ..arcToPoint(const Offset(-23, -10), radius: const Radius.circular(8), clockwise: false)
-      ..close();
+    final flap =
+        Path()
+          ..moveTo(-23, -2)
+          ..lineTo(23, -2)
+          ..lineTo(23, -10)
+          ..arcToPoint(const Offset(15, -18), radius: const Radius.circular(8), clockwise: false)
+          ..lineTo(-15, -18)
+          ..arcToPoint(const Offset(-23, -10), radius: const Radius.circular(8), clockwise: false)
+          ..close();
     canvas.drawPath(flap, _fill(C.accent));
     canvas.drawPath(flap, _ink);
     canvas.drawCircle(const Offset(0, -2), 4.2, _fill(C.ink));
@@ -198,27 +217,30 @@ class TilikPainter extends CustomPainter {
   }
 
   void _drawScarf(Canvas canvas) {
-    final tail = Path()
-      ..moveTo(122, 160)
-      ..lineTo(146, 162)
-      ..lineTo(150, 196)
-      ..lineTo(128, 190)
-      ..close();
+    final tail =
+        Path()
+          ..moveTo(122, 160)
+          ..lineTo(146, 162)
+          ..lineTo(150, 196)
+          ..lineTo(128, 190)
+          ..close();
     _shape(canvas, tail, C.accent);
-    final band = Path()
-      ..moveTo(62, 146)
-      ..quadraticBezierTo(112, 168, 168, 142)
-      ..lineTo(174, 156)
-      ..quadraticBezierTo(116, 186, 58, 162)
-      ..close();
+    final band =
+        Path()
+          ..moveTo(62, 146)
+          ..quadraticBezierTo(112, 168, 168, 142)
+          ..lineTo(174, 156)
+          ..quadraticBezierTo(116, 186, 58, 162)
+          ..close();
     _shape(canvas, band, C.accent);
     _oval(canvas, const Offset(138, 163), 13, 12, C.accent, angle: -0.2);
     // Stripes so the scarf reads as knitted, not as a plain band.
-    final stripe = Paint()
-      ..color = C.ink
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = _line * 0.6
-      ..strokeCap = StrokeCap.round;
+    final stripe =
+        Paint()
+          ..color = C.ink
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = _line * 0.6
+          ..strokeCap = StrokeCap.round;
     canvas.drawLine(const Offset(84, 154), const Offset(85, 168), stripe);
     canvas.drawLine(const Offset(104, 160), const Offset(105, 173), stripe);
     canvas.drawLine(const Offset(124, 160), const Offset(125, 172), stripe);
@@ -251,14 +273,15 @@ class TilikPainter extends CustomPainter {
   /// The snout runs forward from the brow and its tip hangs over the mouth:
   /// a short flexible proboscis, never a long elephant trunk.
   void _drawProboscis(Canvas canvas) {
-    final snout = Path()
-      ..moveTo(118, 96)
-      ..cubicTo(146, 82, 184, 84, 198, 104)
-      ..cubicTo(206, 118, 198, 134, 186, 132)
-      ..cubicTo(178, 130, 172, 124, 162, 124)
-      ..lineTo(136, 122)
-      ..cubicTo(122, 116, 114, 108, 118, 96)
-      ..close();
+    final snout =
+        Path()
+          ..moveTo(118, 96)
+          ..cubicTo(146, 82, 184, 84, 198, 104)
+          ..cubicTo(206, 118, 198, 134, 186, 132)
+          ..cubicTo(178, 130, 172, 124, 162, 124)
+          ..lineTo(136, 122)
+          ..cubicTo(122, 116, 114, 108, 118, 96)
+          ..close();
     _shape(canvas, snout, _muzzle);
     // Two soft folds on the flexible tip.
     final folds = _ink..strokeWidth = _line * 0.6;
@@ -312,12 +335,13 @@ class TilikPainter extends CustomPainter {
 
   void _openMouth(Canvas canvas, {required bool big}) {
     final h = big ? 22.0 : 17.0;
-    final mouth = Path()
-      ..moveTo(128, 132)
-      ..quadraticBezierTo(150, 136, 176, 130)
-      ..quadraticBezierTo(166, 132 + h, 150, 132 + h)
-      ..quadraticBezierTo(134, 132 + h, 128, 132)
-      ..close();
+    final mouth =
+        Path()
+          ..moveTo(128, 132)
+          ..quadraticBezierTo(150, 136, 176, 130)
+          ..quadraticBezierTo(166, 132 + h, 150, 132 + h)
+          ..quadraticBezierTo(134, 132 + h, 128, 132)
+          ..close();
     canvas.drawPath(mouth, _fill(C.ink));
     canvas.save();
     canvas.clipPath(mouth);
@@ -393,19 +417,21 @@ class TilikPainter extends CustomPainter {
 
   void _happyEye(Canvas canvas, Offset c, {double scale = 1}) {
     final w = 13 * scale;
-    final p = Path()
-      ..moveTo(c.dx - w, c.dy + 5 * scale)
-      ..quadraticBezierTo(c.dx, c.dy - 17 * scale, c.dx + w, c.dy + 5 * scale);
+    final p =
+        Path()
+          ..moveTo(c.dx - w, c.dy + 5 * scale)
+          ..quadraticBezierTo(c.dx, c.dy - 17 * scale, c.dx + w, c.dy + 5 * scale);
     canvas.drawPath(p, _ink..strokeWidth = _line * 1.5);
   }
 
   /// Cream brow marks: the head is dark, so brows have to be light to read.
   void _drawBrows(Canvas canvas, Offset near, Offset far) {
-    final paint = Paint()
-      ..color = const Color(0xFFF4F1E8)
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = _line * 1.1
-      ..strokeCap = StrokeCap.round;
+    final paint =
+        Paint()
+          ..color = const Color(0xFFF4F1E8)
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = _line * 1.1
+          ..strokeCap = StrokeCap.round;
     double nearTilt;
     double farTilt;
     var lift = 0.0;
@@ -505,10 +531,14 @@ class TilikPainter extends CustomPainter {
     canvas.drawRRect(handle, _ink);
     canvas.drawCircle(Offset.zero, r, _fill(C.sky));
     canvas.drawCircle(Offset.zero, r, _ink..strokeWidth = _line * 2.4);
-    canvas.drawCircle(Offset.zero, r, Paint()
-      ..color = C.accent
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = _line * 1.2);
+    canvas.drawCircle(
+      Offset.zero,
+      r,
+      Paint()
+        ..color = C.accent
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = _line * 1.2,
+    );
     // A glint on the glass.
     canvas.drawArc(
       Rect.fromCircle(center: Offset.zero, radius: r * 0.62),
@@ -558,35 +588,65 @@ class TilikPainter extends CustomPainter {
   /// Glyphs are drawn as an ink stroke with a yellow stroke on top, so they
   /// keep the comic outline without needing a font.
   void _glyph(Canvas canvas, Path path, {Color color = C.accent, double width = 7}) {
-    final base = Paint()
-      ..style = PaintingStyle.stroke
-      ..strokeCap = StrokeCap.round
-      ..strokeJoin = StrokeJoin.round;
-    canvas.drawPath(path, base..color = C.ink..strokeWidth = width + _line * 1.6);
-    canvas.drawPath(path, base..color = color..strokeWidth = width);
+    final base =
+        Paint()
+          ..style = PaintingStyle.stroke
+          ..strokeCap = StrokeCap.round
+          ..strokeJoin = StrokeJoin.round;
+    canvas.drawPath(
+      path,
+      base
+        ..color = C.ink
+        ..strokeWidth = width + _line * 1.6,
+    );
+    canvas.drawPath(
+      path,
+      base
+        ..color = color
+        ..strokeWidth = width,
+    );
   }
 
   void _questionMark(Canvas canvas, Offset o) {
-    final p = Path()
-      ..moveTo(o.dx - 12, o.dy - 6)
-      ..cubicTo(o.dx - 12, o.dy - 26, o.dx + 14, o.dy - 26, o.dx + 12, o.dy - 6)
-      ..cubicTo(o.dx + 11, o.dy + 4, o.dx, o.dy + 4, o.dx, o.dy + 16);
+    final p =
+        Path()
+          ..moveTo(o.dx - 12, o.dy - 6)
+          ..cubicTo(o.dx - 12, o.dy - 26, o.dx + 14, o.dy - 26, o.dx + 12, o.dy - 6)
+          ..cubicTo(o.dx + 11, o.dy + 4, o.dx, o.dy + 4, o.dx, o.dy + 16);
     _glyph(canvas, p);
-    _glyph(canvas, Path()..moveTo(o.dx, o.dy + 30)..lineTo(o.dx, o.dy + 31));
+    _glyph(
+      canvas,
+      Path()
+        ..moveTo(o.dx, o.dy + 30)
+        ..lineTo(o.dx, o.dy + 31),
+    );
   }
 
   void _exclaim(Canvas canvas, Offset o, {bool small = false}) {
     final k = small ? 0.75 : 1.0;
-    _glyph(canvas, Path()..moveTo(o.dx, o.dy)..lineTo(o.dx, o.dy + 22 * k), width: 7 * k);
-    _glyph(canvas, Path()..moveTo(o.dx, o.dy + 34 * k)..lineTo(o.dx, o.dy + 35 * k), width: 7.5 * k);
+    _glyph(
+      canvas,
+      Path()
+        ..moveTo(o.dx, o.dy)
+        ..lineTo(o.dx, o.dy + 22 * k),
+      width: 7 * k,
+    );
+    _glyph(
+      canvas,
+      Path()
+        ..moveTo(o.dx, o.dy + 34 * k)
+        ..lineTo(o.dx, o.dy + 35 * k),
+      width: 7.5 * k,
+    );
   }
 
   void _warningSign(Canvas canvas, Offset o) {
-    final tri = Path()
-      ..moveTo(o.dx, o.dy - 24)
-      ..lineTo(o.dx + 26, o.dy + 20)
-      ..lineTo(o.dx - 26, o.dy + 20)
-      ..close();
+    final tri =
+        Path()
+          ..moveTo(o.dx, o.dy - 24)
+          ..lineTo(o.dx + 26, o.dy + 20)
+          ..lineTo(o.dx - 26, o.dy + 20)
+          ..close();
     _shape(canvas, tri, C.accent);
     canvas.drawPath(tri, _ink..strokeWidth = _line * 1.3);
     canvas.drawLine(Offset(o.dx, o.dy - 9), Offset(o.dx, o.dy + 4), _ink..strokeWidth = _line * 1.4);
@@ -594,13 +654,14 @@ class TilikPainter extends CustomPainter {
   }
 
   void _sparkle(Canvas canvas, Offset o, double r) {
-    final p = Path()
-      ..moveTo(o.dx, o.dy - r)
-      ..quadraticBezierTo(o.dx, o.dy, o.dx + r, o.dy)
-      ..quadraticBezierTo(o.dx, o.dy, o.dx, o.dy + r)
-      ..quadraticBezierTo(o.dx, o.dy, o.dx - r, o.dy)
-      ..quadraticBezierTo(o.dx, o.dy, o.dx, o.dy - r)
-      ..close();
+    final p =
+        Path()
+          ..moveTo(o.dx, o.dy - r)
+          ..quadraticBezierTo(o.dx, o.dy, o.dx + r, o.dy)
+          ..quadraticBezierTo(o.dx, o.dy, o.dx, o.dy + r)
+          ..quadraticBezierTo(o.dx, o.dy, o.dx - r, o.dy)
+          ..quadraticBezierTo(o.dx, o.dy, o.dx, o.dy - r)
+          ..close();
     _shape(canvas, p, C.accent);
   }
 
@@ -619,14 +680,18 @@ class TilikPainter extends CustomPainter {
   void _bulb(Canvas canvas, Offset o) {
     canvas.drawCircle(o, 17, _fill(C.accent));
     canvas.drawCircle(o, 17, _ink);
-    final base = RRect.fromRectAndRadius(Rect.fromCenter(center: o + const Offset(0, 22), width: 16, height: 11), const Radius.circular(3));
+    final base = RRect.fromRectAndRadius(
+      Rect.fromCenter(center: o + const Offset(0, 22), width: 16, height: 11),
+      const Radius.circular(3),
+    );
     canvas.drawRRect(base, _fill(C.sky));
     canvas.drawRRect(base, _ink);
-    final rays = Paint()
-      ..color = C.ink
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = _line * 0.8
-      ..strokeCap = StrokeCap.round;
+    final rays =
+        Paint()
+          ..color = C.ink
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = _line * 0.8
+          ..strokeCap = StrokeCap.round;
     for (final a in [-2.4, -1.57, -0.74]) {
       canvas.drawLine(o + Offset(math.cos(a), math.sin(a)) * 24, o + Offset(math.cos(a), math.sin(a)) * 33, rays);
     }
@@ -636,10 +701,11 @@ class TilikPainter extends CustomPainter {
   void _checkBadge(Canvas canvas, Offset o) {
     canvas.drawCircle(o, 22, _fill(C.successFill));
     canvas.drawCircle(o, 22, _ink);
-    final tick = Path()
-      ..moveTo(o.dx - 10, o.dy + 1)
-      ..lineTo(o.dx - 3, o.dy + 9)
-      ..lineTo(o.dx + 11, o.dy - 8);
+    final tick =
+        Path()
+          ..moveTo(o.dx - 10, o.dy + 1)
+          ..lineTo(o.dx - 3, o.dy + 9)
+          ..lineTo(o.dx + 11, o.dy - 8);
     canvas.drawPath(
       tick,
       Paint()
@@ -652,11 +718,12 @@ class TilikPainter extends CustomPainter {
   }
 
   void _heart(Canvas canvas, Offset o) {
-    final p = Path()
-      ..moveTo(o.dx, o.dy + 14)
-      ..cubicTo(o.dx - 26, o.dy - 2, o.dx - 12, o.dy - 22, o.dx, o.dy - 8)
-      ..cubicTo(o.dx + 12, o.dy - 22, o.dx + 26, o.dy - 2, o.dx, o.dy + 14)
-      ..close();
+    final p =
+        Path()
+          ..moveTo(o.dx, o.dy + 14)
+          ..cubicTo(o.dx - 26, o.dy - 2, o.dx - 12, o.dy - 22, o.dx, o.dy - 8)
+          ..cubicTo(o.dx + 12, o.dy - 22, o.dx + 26, o.dy - 2, o.dx, o.dy + 14)
+          ..close();
     _shape(canvas, p, C.accent);
   }
 

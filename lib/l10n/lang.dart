@@ -14,8 +14,7 @@ enum Lang {
 
   Locale get locale => Locale(code);
 
-  static Lang fromCode(String? code) =>
-      Lang.values.firstWhere((l) => l.code == code, orElse: () => Lang.ms);
+  static Lang fromCode(String? code) => Lang.values.firstWhere((l) => l.code == code, orElse: () => Lang.ms);
 }
 
 /// A piece of game content (cases, achievements, missions) in both languages.

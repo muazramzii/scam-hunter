@@ -21,11 +21,12 @@ class AboutScreen extends StatelessWidget {
             padding: EdgeInsets.fromLTRB(Sp.gutter, Sp.s, Sp.gutter, Sp.l),
             child: Align(alignment: Alignment.centerLeft, child: BrandMark(size: 56)),
           ),
-          LargeTitle(s.appName, subtitle: s.version(appVersion), padding: const EdgeInsets.fromLTRB(Sp.gutter, 0, Sp.gutter, Sp.l)),
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: Sp.gutter),
-            child: Text(s.aboutBody, style: T.body),
+          LargeTitle(
+            s.appName,
+            subtitle: s.version(appVersion),
+            padding: const EdgeInsets.fromLTRB(Sp.gutter, 0, Sp.gutter, Sp.l),
           ),
+          Padding(padding: const EdgeInsets.symmetric(horizontal: Sp.gutter), child: Text(s.aboutBody, style: T.body)),
           SectionHeading(s.privacyTitle),
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: Sp.gutter),
@@ -39,12 +40,13 @@ class AboutScreen extends StatelessWidget {
             children: [
               GroupedRow(
                 title: s.licences,
-                onTap: () => showLicensePage(
-                  context: context,
-                  applicationName: s.appName,
-                  applicationVersion: appVersion,
-                  applicationIcon: const Padding(padding: EdgeInsets.all(Sp.l), child: BrandMark(size: 48)),
-                ),
+                onTap:
+                    () => showLicensePage(
+                      context: context,
+                      applicationName: s.appName,
+                      applicationVersion: appVersion,
+                      applicationIcon: const Padding(padding: EdgeInsets.all(Sp.l), child: BrandMark(size: 48)),
+                    ),
               ),
             ],
           ),

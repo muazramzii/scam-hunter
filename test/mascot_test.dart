@@ -16,10 +16,9 @@ Widget _harness(Widget child, {AppState? state, bool disableAnimations = false})
     localizationsDelegates: AppLocalizations.localizationsDelegates,
     supportedLocales: AppLocalizations.supportedLocales,
     locale: const Locale('en'),
-    builder: (context, child) => MediaQuery(
-      data: MediaQuery.of(context).copyWith(disableAnimations: disableAnimations),
-      child: child!,
-    ),
+    builder:
+        (context, child) =>
+            MediaQuery(data: MediaQuery.of(context).copyWith(disableAnimations: disableAnimations), child: child!),
     home: Scaffold(body: Center(child: child)),
   );
   return state == null ? app : AppScope(state: state, child: app);
@@ -32,10 +31,23 @@ void main() {
     test('there are the 12 blueprint poses with unique ids', () {
       expect(TilikExpression.values.length, 12);
       expect(TilikExpression.values.map((e) => e.id).toSet().length, 12);
-      expect(TilikExpression.values.map((e) => e.id), containsAll([
-        'tilik_idle', 'tilik_happy', 'tilik_thinking', 'tilik_suspicious', 'tilik_surprised', 'tilik_warning',
-        'tilik_found_clue', 'tilik_hint', 'tilik_encouraging', 'tilik_celebrating', 'tilik_proud', 'tilik_legitimate',
-      ]));
+      expect(
+        TilikExpression.values.map((e) => e.id),
+        containsAll([
+          'tilik_idle',
+          'tilik_happy',
+          'tilik_thinking',
+          'tilik_suspicious',
+          'tilik_surprised',
+          'tilik_warning',
+          'tilik_found_clue',
+          'tilik_hint',
+          'tilik_encouraging',
+          'tilik_celebrating',
+          'tilik_proud',
+          'tilik_legitimate',
+        ]),
+      );
     });
 
     test('an unknown id falls back to idle instead of failing', () {
@@ -78,7 +90,10 @@ void main() {
     });
 
     test('nothing TILIK says shames the player', () {
-      final banned = RegExp(r'bodoh|stupid|how could you|sepatutnya tahu|should have known|idiot|pathetic', caseSensitive: false);
+      final banned = RegExp(
+        r'bodoh|stupid|how could you|sepatutnya tahu|should have known|idiot|pathetic',
+        caseSensitive: false,
+      );
       for (final options in mascotReactions.values) {
         for (final r in options) {
           expect(banned.hasMatch(r.line.ms), isFalse, reason: r.line.ms);
@@ -142,21 +157,27 @@ void main() {
   group('TilikView', () {
     testWidgets('draws every pose, full and bust, without errors', (tester) async {
       for (final bust in [true, false]) {
-        await tester.pumpWidget(_harness(
-          Wrap(children: [
-            for (final e in TilikExpression.values) TilikView(expression: e, height: 120, bust: bust),
-          ]),
-        ));
+        await tester.pumpWidget(
+          _harness(
+            Wrap(children: [for (final e in TilikExpression.values) TilikView(expression: e, height: 120, bust: bust)]),
+          ),
+        );
         expect(tester.takeException(), isNull);
         expect(find.byType(CustomPaint), findsWidgets);
       }
     });
 
     testWidgets('survives very small and large sizes', (tester) async {
-      await tester.pumpWidget(_harness(Row(children: [
-        const TilikView(expression: TilikExpression.happy, height: 16),
-        const TilikView(expression: TilikExpression.celebrating, height: 600, bust: false),
-      ])));
+      await tester.pumpWidget(
+        _harness(
+          Row(
+            children: [
+              const TilikView(expression: TilikExpression.happy, height: 16),
+              const TilikView(expression: TilikExpression.celebrating, height: 600, bust: false),
+            ],
+          ),
+        ),
+      );
       expect(tester.takeException(), isNull);
     });
 
@@ -168,10 +189,9 @@ void main() {
     });
 
     testWidgets('with reduced motion the pop-in is skipped: the static art is there at once', (tester) async {
-      await tester.pumpWidget(_harness(
-        const TilikView(expression: TilikExpression.happy, animateIn: true),
-        disableAnimations: true,
-      ));
+      await tester.pumpWidget(
+        _harness(const TilikView(expression: TilikExpression.happy, animateIn: true), disableAnimations: true),
+      );
       final opacity = tester.widget<Opacity>(find.byType(Opacity).first);
       expect(opacity.opacity, 1.0);
     });
@@ -183,12 +203,19 @@ void main() {
       final state = await AppState.load();
       final c = MascotController(start: GameEvent.hintUsed);
       var collapsed = false;
-      await tester.pumpWidget(StatefulBuilder(
-        builder: (context, setState) => _harness(
-          TilikCompanion(controller: c, collapsed: collapsed, onToggle: () => setState(() => collapsed = !collapsed)),
-          state: state,
+      await tester.pumpWidget(
+        StatefulBuilder(
+          builder:
+              (context, setState) => _harness(
+                TilikCompanion(
+                  controller: c,
+                  collapsed: collapsed,
+                  onToggle: () => setState(() => collapsed = !collapsed),
+                ),
+                state: state,
+              ),
         ),
-      ));
+      );
       await tester.pumpAndSettle();
       expect(find.text('TILIK says'), findsOneWidget);
       expect(find.text('Take a closer look at this part.'), findsOneWidget);
@@ -203,10 +230,12 @@ void main() {
     testWidgets('takes no space at all when switched off in Settings', (tester) async {
       SharedPreferences.setMockInitialValues({'companion': false});
       final state = await AppState.load();
-      await tester.pumpWidget(_harness(
-        TilikCompanion(controller: MascotController(start: GameEvent.hintUsed), collapsed: false, onToggle: () {}),
-        state: state,
-      ));
+      await tester.pumpWidget(
+        _harness(
+          TilikCompanion(controller: MascotController(start: GameEvent.hintUsed), collapsed: false, onToggle: () {}),
+          state: state,
+        ),
+      );
       expect(find.byType(TilikView), findsNothing);
       expect(tester.getSize(find.byType(TilikCompanion)), Size.zero);
     });

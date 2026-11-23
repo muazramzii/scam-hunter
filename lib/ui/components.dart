@@ -144,33 +144,33 @@ class PrimaryButton extends StatelessWidget {
       elevation: 0,
       side: BorderSide(color: enabled ? C.ink : C.inkTertiary, width: Stroke.line),
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(R.button)),
-    ).copyWith(
-      overlayColor: WidgetStateProperty.all((onYellow ? C.accent : C.ink).withValues(alpha: 0.08)),
-    );
-    final button = icon == null
-        ? FilledButton(onPressed: onPressed, style: style, child: Text(label))
-        : FilledButton.icon(
-            onPressed: onPressed,
-            style: style,
-            iconAlignment: IconAlignment.end,
-            icon: Icon(icon, size: 22),
-            label: Text(label),
-          );
+    ).copyWith(overlayColor: WidgetStateProperty.all((onYellow ? C.accent : C.ink).withValues(alpha: 0.08)));
+    final button =
+        icon == null
+            ? FilledButton(onPressed: onPressed, style: style, child: Text(label))
+            : FilledButton.icon(
+              onPressed: onPressed,
+              style: style,
+              iconAlignment: IconAlignment.end,
+              icon: Icon(icon, size: 22),
+              label: Text(label),
+            );
     // On a yellow panel an ink shadow would vanish into the ink button; it
     // presses by scale instead.
     if (onYellow) return PressScale(enabled: enabled, child: button);
     return _InkPress(
       enabled: enabled,
       radius: R.button,
-      child: icon == null
-          ? FilledButton(onPressed: onPressed, style: style, child: Text(label))
-          : FilledButton.icon(
-              onPressed: onPressed,
-              style: style,
-              iconAlignment: IconAlignment.end,
-              icon: Icon(icon, size: 22),
-              label: Text(label),
-            ),
+      child:
+          icon == null
+              ? FilledButton(onPressed: onPressed, style: style, child: Text(label))
+              : FilledButton.icon(
+                onPressed: onPressed,
+                style: style,
+                iconAlignment: IconAlignment.end,
+                icon: Icon(icon, size: 22),
+                label: Text(label),
+              ),
     );
   }
 }
@@ -199,9 +199,10 @@ class SecondaryButton extends StatelessWidget {
     ).copyWith(overlayColor: WidgetStateProperty.all(C.accentSoft));
     return PressScale(
       enabled: onPressed != null,
-      child: icon == null
-          ? FilledButton(onPressed: onPressed, style: style, child: Text(label))
-          : FilledButton.icon(onPressed: onPressed, style: style, icon: Icon(icon, size: 20), label: Text(label)),
+      child:
+          icon == null
+              ? FilledButton(onPressed: onPressed, style: style, child: Text(label))
+              : FilledButton.icon(onPressed: onPressed, style: style, icon: Icon(icon, size: 20), label: Text(label)),
     );
   }
 }
@@ -215,10 +216,7 @@ class BottomActions extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return DecoratedBox(
-      decoration: BoxDecoration(
-        color: C.ground,
-        border: showDivider ? const Border(top: Stroke.border) : null,
-      ),
+      decoration: BoxDecoration(color: C.ground, border: showDivider ? const Border(top: Stroke.border) : null),
       child: SafeArea(
         top: false,
         minimum: const EdgeInsets.only(bottom: Sp.l),
@@ -255,10 +253,7 @@ class LargeTitle extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Semantics(header: true, child: Text(title, style: T.largeTitle)),
-                if (subtitle != null) ...[
-                  const SizedBox(height: Sp.s),
-                  Text(subtitle!, style: T.callout),
-                ],
+                if (subtitle != null) ...[const SizedBox(height: Sp.s), Text(subtitle!, style: T.callout)],
               ],
             ),
           ),
@@ -379,20 +374,14 @@ class GroupedRow extends StatelessWidget {
           padding: const EdgeInsets.symmetric(horizontal: Sp.l, vertical: 12),
           child: Row(
             children: [
-              if (leading != null) ...[
-                SizedBox(width: 28, child: Center(child: leading)),
-                const SizedBox(width: Sp.m),
-              ],
+              if (leading != null) ...[SizedBox(width: 28, child: Center(child: leading)), const SizedBox(width: Sp.m)],
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   mainAxisSize: MainAxisSize.min,
                   children: [
                     Text(title, style: T.body.copyWith(color: titleColor ?? C.ink, height: 1.3)),
-                    if (subtitle != null) ...[
-                      const SizedBox(height: 2),
-                      Text(subtitle!, style: T.footnote),
-                    ],
+                    if (subtitle != null) ...[const SizedBox(height: 2), Text(subtitle!, style: T.footnote)],
                   ],
                 ),
               ),
@@ -415,10 +404,8 @@ class RowValue extends StatelessWidget {
   final String text;
 
   @override
-  Widget build(BuildContext context) => Text(
-        text,
-        style: T.body.copyWith(color: C.ink, fontWeight: FontWeight.w700, fontFeatures: T.tabular),
-      );
+  Widget build(BuildContext context) =>
+      Text(text, style: T.body.copyWith(color: C.ink, fontWeight: FontWeight.w700, fontFeatures: T.tabular));
 }
 
 // ---------------------------------------------------------------------------
@@ -446,53 +433,53 @@ class SegmentedControl<V> extends StatelessWidget {
         borderRadius: BorderRadius.circular(R.button),
         border: Border.all(color: C.ink, width: Stroke.line),
       ),
-      child: LayoutBuilder(builder: (context, box) {
-        final w = box.maxWidth / options.length;
-        return Stack(
-          children: [
-            AnimatedPositioned(
-              duration: reduce ? Duration.zero : Motion.medium,
-              curve: Motion.decelerate,
-              left: w * index,
-              top: 0,
-              bottom: 0,
-              width: w,
-              child: Container(
-                decoration: BoxDecoration(color: C.ink, borderRadius: BorderRadius.circular(R.s + 2)),
+      child: LayoutBuilder(
+        builder: (context, box) {
+          final w = box.maxWidth / options.length;
+          return Stack(
+            children: [
+              AnimatedPositioned(
+                duration: reduce ? Duration.zero : Motion.medium,
+                curve: Motion.decelerate,
+                left: w * index,
+                top: 0,
+                bottom: 0,
+                width: w,
+                child: Container(decoration: BoxDecoration(color: C.ink, borderRadius: BorderRadius.circular(R.s + 2))),
               ),
-            ),
-            Row(
-              children: [
-                for (final (v, label) in options)
-                  Expanded(
-                    child: Semantics(
-                      button: true,
-                      selected: v == value,
-                      // InkWell, not a bare gesture detector: it is focusable, so keyboard
-                      // and Switch Access users can reach and activate each segment.
-                      child: InkWell(
-                        onTap: () => onChanged(v),
-                        borderRadius: BorderRadius.circular(R.s + 2),
-                        focusColor: C.accentSoft,
-                        child: Center(
-                          child: AnimatedDefaultTextStyle(
-                            duration: reduce ? Duration.zero : Motion.fast,
-                            style: T.subhead.copyWith(
-                              fontSize: 14.5,
-                              fontWeight: FontWeight.w700,
-                              color: v == value ? C.accent : C.ink,
+              Row(
+                children: [
+                  for (final (v, label) in options)
+                    Expanded(
+                      child: Semantics(
+                        button: true,
+                        selected: v == value,
+                        // InkWell, not a bare gesture detector: it is focusable, so keyboard
+                        // and Switch Access users can reach and activate each segment.
+                        child: InkWell(
+                          onTap: () => onChanged(v),
+                          borderRadius: BorderRadius.circular(R.s + 2),
+                          focusColor: C.accentSoft,
+                          child: Center(
+                            child: AnimatedDefaultTextStyle(
+                              duration: reduce ? Duration.zero : Motion.fast,
+                              style: T.subhead.copyWith(
+                                fontSize: 14.5,
+                                fontWeight: FontWeight.w700,
+                                color: v == value ? C.accent : C.ink,
+                              ),
+                              child: Text(label, maxLines: 1, overflow: TextOverflow.ellipsis),
                             ),
-                            child: Text(label, maxLines: 1, overflow: TextOverflow.ellipsis),
                           ),
                         ),
                       ),
                     ),
-                  ),
-              ],
-            ),
-          ],
-        );
-      }),
+                ],
+              ),
+            ],
+          );
+        },
+      ),
     );
   }
 }
@@ -524,16 +511,17 @@ class ProgressLine extends StatelessWidget {
         tween: Tween(begin: reduce ? value.clamp(0, 1) : 0, end: value.clamp(0, 1)),
         duration: reduce ? Duration.zero : const Duration(milliseconds: 650),
         curve: Motion.decelerate,
-        builder: (context, v, _) => Align(
-          alignment: Alignment.centerLeft,
-          child: FractionallySizedBox(
-            widthFactor: v,
-            child: DecoratedBox(
-              decoration: BoxDecoration(color: color, borderRadius: BorderRadius.circular(height / 2)),
-              child: const SizedBox.expand(),
+        builder:
+            (context, v, _) => Align(
+              alignment: Alignment.centerLeft,
+              child: FractionallySizedBox(
+                widthFactor: v,
+                child: DecoratedBox(
+                  decoration: BoxDecoration(color: color, borderRadius: BorderRadius.circular(height / 2)),
+                  child: const SizedBox.expand(),
+                ),
+              ),
             ),
-          ),
-        ),
       ),
     );
   }
@@ -554,29 +542,30 @@ class SegmentedProgress extends StatelessWidget {
       tween: Tween(begin: reduce ? filled.toDouble() : 0, end: filled.toDouble()),
       duration: reduce ? Duration.zero : Motion.slow,
       curve: Motion.decelerate,
-      builder: (context, v, _) => Row(
-        children: [
-          for (var i = 0; i < total; i++) ...[
-            if (i > 0) const SizedBox(width: 5),
-            Expanded(
-              child: Container(
-                height: 12,
-                decoration: BoxDecoration(
-                  color: C.surface,
-                  borderRadius: BorderRadius.circular(3),
-                  border: Border.all(color: C.ink, width: 1.5),
+      builder:
+          (context, v, _) => Row(
+            children: [
+              for (var i = 0; i < total; i++) ...[
+                if (i > 0) const SizedBox(width: 5),
+                Expanded(
+                  child: Container(
+                    height: 12,
+                    decoration: BoxDecoration(
+                      color: C.surface,
+                      borderRadius: BorderRadius.circular(3),
+                      border: Border.all(color: C.ink, width: 1.5),
+                    ),
+                    alignment: Alignment.centerLeft,
+                    child: FractionallySizedBox(
+                      widthFactor: (v - i).clamp(0.0, 1.0),
+                      heightFactor: 1,
+                      child: ColoredBox(color: color),
+                    ),
+                  ),
                 ),
-                alignment: Alignment.centerLeft,
-                child: FractionallySizedBox(
-                  widthFactor: (v - i).clamp(0.0, 1.0),
-                  heightFactor: 1,
-                  child: ColoredBox(color: color),
-                ),
-              ),
-            ),
-          ],
-        ],
-      ),
+              ],
+            ],
+          ),
     );
   }
 }
@@ -677,22 +666,23 @@ class EvidencePin extends StatelessWidget {
       height: 1,
       fontFeatures: T.tabular,
     );
-    final pin = missed
-        ? CustomPaint(
-            painter: _DashedRingPainter(markColor(kind)),
-            child: SizedBox.square(dimension: size, child: Center(child: Text('?', style: glyph))),
-          )
-        : Container(
-            width: size,
-            height: size,
-            alignment: Alignment.center,
-            decoration: BoxDecoration(
-              color: markColor(kind),
-              shape: BoxShape.circle,
-              border: Border.all(color: C.ink, width: 1.5),
-            ),
-            child: Text('$number', style: glyph),
-          );
+    final pin =
+        missed
+            ? CustomPaint(
+              painter: _DashedRingPainter(markColor(kind)),
+              child: SizedBox.square(dimension: size, child: Center(child: Text('?', style: glyph))),
+            )
+            : Container(
+              width: size,
+              height: size,
+              alignment: Alignment.center,
+              decoration: BoxDecoration(
+                color: markColor(kind),
+                shape: BoxShape.circle,
+                border: Border.all(color: C.ink, width: 1.5),
+              ),
+              child: Text('$number', style: glyph),
+            );
     if (!animate || MediaQuery.of(context).disableAnimations) return pin;
     return TweenAnimationBuilder<double>(
       tween: Tween(begin: 0.4, end: 1),
@@ -711,11 +701,12 @@ class _DashedRingPainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     const dashes = 10;
-    final paint = Paint()
-      ..color = color
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = 2
-      ..strokeCap = StrokeCap.round;
+    final paint =
+        Paint()
+          ..color = color
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = 2
+          ..strokeCap = StrokeCap.round;
     final rect = (Offset.zero & size).deflate(1);
     const sweep = 2 * math.pi / dashes;
     for (var i = 0; i < dashes; i++) {
@@ -769,10 +760,11 @@ class _CoinPainter extends CustomPainter {
     final s = size.width;
     final c = Offset(s / 2, s / 2);
     canvas.drawCircle(c, s * 0.44, Paint()..color = C.accent);
-    final p = Paint()
-      ..color = color
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = s * 0.12;
+    final p =
+        Paint()
+          ..color = color
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = s * 0.12;
     canvas.drawCircle(c, s * 0.42, p);
     canvas.drawCircle(c, s * 0.18, p..strokeWidth = s * 0.1);
   }
@@ -940,20 +932,22 @@ class _BrandMarkPainter extends CustomPainter {
         ..strokeWidth = s * 0.04,
     );
 
-    final stroke = Paint()
-      ..color = C.ink
-      ..style = PaintingStyle.stroke
-      ..strokeCap = StrokeCap.round;
+    final stroke =
+        Paint()
+          ..color = C.ink
+          ..style = PaintingStyle.stroke
+          ..strokeCap = StrokeCap.round;
 
     final center = Offset(s * 0.45, s * 0.45);
     canvas.drawCircle(center, s * 0.205, Paint()..color = C.surface);
     canvas.drawCircle(center, s * 0.205, stroke..strokeWidth = s * 0.07);
     canvas.drawLine(Offset(s * 0.605, s * 0.605), Offset(s * 0.75, s * 0.75), stroke..strokeWidth = s * 0.095);
 
-    final lines = Paint()
-      ..color = C.ink
-      ..strokeCap = StrokeCap.round
-      ..strokeWidth = s * 0.042;
+    final lines =
+        Paint()
+          ..color = C.ink
+          ..strokeCap = StrokeCap.round
+          ..strokeWidth = s * 0.042;
     canvas.drawLine(Offset(s * 0.36, s * 0.415), Offset(s * 0.54, s * 0.415), lines);
     canvas.drawLine(Offset(s * 0.36, s * 0.495), Offset(s * 0.48, s * 0.495), lines);
   }
@@ -974,19 +968,20 @@ Future<V?> showAppDialog<V>({
 }) {
   return showDialog<V>(
     context: context,
-    builder: (ctx) => AlertDialog(
-      backgroundColor: C.surface,
-      surfaceTintColor: Colors.transparent,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(R.l),
-        side: const BorderSide(color: C.ink, width: Stroke.heavy),
-      ),
-      titlePadding: const EdgeInsets.fromLTRB(Sp.xl, Sp.xl, Sp.xl, 0),
-      contentPadding: const EdgeInsets.fromLTRB(Sp.xl, Sp.m, Sp.xl, Sp.s),
-      actionsPadding: const EdgeInsets.fromLTRB(Sp.m, 0, Sp.m, Sp.m),
-      title: Text(title, style: T.title2),
-      content: Text(body, style: T.callout),
-      actions: actions,
-    ),
+    builder:
+        (ctx) => AlertDialog(
+          backgroundColor: C.surface,
+          surfaceTintColor: Colors.transparent,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(R.l),
+            side: const BorderSide(color: C.ink, width: Stroke.heavy),
+          ),
+          titlePadding: const EdgeInsets.fromLTRB(Sp.xl, Sp.xl, Sp.xl, 0),
+          contentPadding: const EdgeInsets.fromLTRB(Sp.xl, Sp.m, Sp.xl, Sp.s),
+          actionsPadding: const EdgeInsets.fromLTRB(Sp.m, 0, Sp.m, Sp.m),
+          title: Text(title, style: T.title2),
+          content: Text(body, style: T.callout),
+          actions: actions,
+        ),
   );
 }

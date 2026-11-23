@@ -78,9 +78,9 @@ abstract final class T {
   static const tabular = [FontFeature.tabularFigures()];
 
   static List<FontVariation> _arch(double weight, double width) => [
-        FontVariation('wght', weight),
-        FontVariation('wdth', width),
-      ];
+    FontVariation('wght', weight),
+    FontVariation('wdth', width),
+  ];
 
   static final largeTitle = TextStyle(
     fontFamily: _display,

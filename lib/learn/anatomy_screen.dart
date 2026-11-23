@@ -57,7 +57,10 @@ class _TacticEntry extends StatelessWidget {
   Widget build(BuildContext context) {
     final s = context.s;
     final lang = context.app.lang;
-    final cases = [for (final c in allCases) if (c.tacticClues.containsKey(tactic)) c];
+    final cases = [
+      for (final c in allCases)
+        if (c.tacticClues.containsKey(tactic)) c,
+    ];
     return Padding(
       padding: const EdgeInsets.fromLTRB(Sp.gutter, Sp.l, Sp.gutter, Sp.l),
       child: Column(
@@ -67,7 +70,12 @@ class _TacticEntry extends StatelessWidget {
             children: [
               Icon(tactic.icon, size: 24, color: C.ink),
               const SizedBox(width: Sp.m),
-              Expanded(child: Semantics(header: true, child: Text(tactic.name.of(lang), style: T.title2.copyWith(fontSize: 19)))),
+              Expanded(
+                child: Semantics(
+                  header: true,
+                  child: Text(tactic.name.of(lang), style: T.title2.copyWith(fontSize: 19)),
+                ),
+              ),
             ],
           ),
           const SizedBox(height: Sp.s),
@@ -98,7 +106,9 @@ class _TacticEntry extends StatelessWidget {
           Text(tactic.spot.of(lang), style: T.callout.copyWith(fontSize: 15)),
           const SizedBox(height: Sp.s),
           Text(
-            cases.isEmpty ? s.anatomyNone : s.anatomyCases(cases.map((c) => '${caseNo(c.number)} ${c.title.of(lang)}').join(', ')),
+            cases.isEmpty
+                ? s.anatomyNone
+                : s.anatomyCases(cases.map((c) => '${caseNo(c.number)} ${c.title.of(lang)}').join(', ')),
             style: T.footnote,
           ),
         ],

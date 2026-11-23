@@ -79,10 +79,11 @@ class _RevealState extends State<Reveal> with SingleTickerProviderStateMixin {
   Widget build(BuildContext context) {
     return AnimatedBuilder(
       animation: _t,
-      builder: (context, child) => Opacity(
-        opacity: _t.value,
-        child: Transform.translate(offset: widget.offset * (1 - _t.value), child: child),
-      ),
+      builder:
+          (context, child) => Opacity(
+            opacity: _t.value,
+            child: Transform.translate(offset: widget.offset * (1 - _t.value), child: child),
+          ),
       child: widget.child,
     );
   }
@@ -116,7 +117,11 @@ class CountUp extends StatefulWidget {
 }
 
 class _CountUpState extends State<CountUp> with SingleTickerProviderStateMixin {
-  late final AnimationController _c = AnimationController(vsync: this, value: 1, duration: widget.delay + widget.duration);
+  late final AnimationController _c = AnimationController(
+    vsync: this,
+    value: 1,
+    duration: widget.delay + widget.duration,
+  );
   late final Animation<double> _t = _delayed(_c, widget.delay, widget.duration, Motion.standard);
   late int _from = widget.from ?? widget.value;
   late int _to = widget.from ?? widget.value;
@@ -159,11 +164,12 @@ class _CountUpState extends State<CountUp> with SingleTickerProviderStateMixin {
     final fmt = widget.format ?? (v) => '$v';
     return AnimatedBuilder(
       animation: _t,
-      builder: (context, _) => Text(
-        fmt(_current),
-        style: widget.style.copyWith(fontFeatures: T.tabular),
-        semanticsLabel: fmt(widget.value),
-      ),
+      builder:
+          (context, _) => Text(
+            fmt(_current),
+            style: widget.style.copyWith(fontFeatures: T.tabular),
+            semanticsLabel: fmt(widget.value),
+          ),
     );
   }
 }
@@ -283,8 +289,10 @@ class AttentionPulse extends StatefulWidget {
 }
 
 class _AttentionPulseState extends State<AttentionPulse> with SingleTickerProviderStateMixin {
-  late final AnimationController _c =
-      AnimationController(vsync: this, duration: widget.delay + const Duration(milliseconds: 650));
+  late final AnimationController _c = AnimationController(
+    vsync: this,
+    duration: widget.delay + const Duration(milliseconds: 650),
+  );
   late final Animation<double> _t = _delayed(_c, widget.delay, const Duration(milliseconds: 650), Curves.linear);
   bool _started = false;
 
@@ -324,8 +332,10 @@ class AnimatedCheck extends StatefulWidget {
 }
 
 class _AnimatedCheckState extends State<AnimatedCheck> with SingleTickerProviderStateMixin {
-  late final AnimationController _c =
-      AnimationController(vsync: this, duration: widget.delay + const Duration(milliseconds: 520));
+  late final AnimationController _c = AnimationController(
+    vsync: this,
+    duration: widget.delay + const Duration(milliseconds: 520),
+  );
   late final Animation<double> _t = _delayed(_c, widget.delay, const Duration(milliseconds: 520), Curves.linear);
   bool _started = false;
 
@@ -368,10 +378,11 @@ class _CheckPainter extends CustomPainter {
 
     final strokeT = Curves.easeOutCubic.transform(((t - 0.35) / 0.65).clamp(0.0, 1.0));
     if (strokeT <= 0) return;
-    final path = Path()
-      ..moveTo(s * 0.28, s * 0.52)
-      ..lineTo(s * 0.44, s * 0.67)
-      ..lineTo(s * 0.73, s * 0.37);
+    final path =
+        Path()
+          ..moveTo(s * 0.28, s * 0.52)
+          ..lineTo(s * 0.44, s * 0.67)
+          ..lineTo(s * 0.73, s * 0.37);
     final metric = path.computeMetrics().first;
     canvas.drawPath(
       metric.extractPath(0, metric.length * strokeT),
@@ -400,8 +411,10 @@ class ConfettiBurst extends StatefulWidget {
 }
 
 class _ConfettiBurstState extends State<ConfettiBurst> with SingleTickerProviderStateMixin {
-  late final AnimationController _c =
-      AnimationController(vsync: this, duration: widget.delay + const Duration(milliseconds: 1300));
+  late final AnimationController _c = AnimationController(
+    vsync: this,
+    duration: widget.delay + const Duration(milliseconds: 1300),
+  );
   late final Animation<double> _t = _delayed(_c, widget.delay, const Duration(milliseconds: 1300), Curves.linear);
   late final List<_Fleck> _flecks;
   bool _started = false;
@@ -453,9 +466,11 @@ class _ConfettiBurstState extends State<ConfettiBurst> with SingleTickerProvider
       child: RepaintBoundary(
         child: AnimatedBuilder(
           animation: _t,
-          builder: (context, _) => _t.value == 0 || _t.value == 1
-              ? const SizedBox.expand()
-              : CustomPaint(size: Size.infinite, painter: _ConfettiPainter(_flecks, _t.value)),
+          builder:
+              (context, _) =>
+                  _t.value == 0 || _t.value == 1
+                      ? const SizedBox.expand()
+                      : CustomPaint(size: Size.infinite, painter: _ConfettiPainter(_flecks, _t.value)),
         ),
       ),
     );
@@ -493,7 +508,10 @@ class _ConfettiPainter extends CustomPainter {
       canvas.translate(x, y);
       canvas.rotate(f.spin * t);
       canvas.drawRRect(
-        RRect.fromRectAndRadius(Rect.fromCenter(center: Offset.zero, width: f.w, height: f.h), const Radius.circular(1)),
+        RRect.fromRectAndRadius(
+          Rect.fromCenter(center: Offset.zero, width: f.w, height: f.h),
+          const Radius.circular(1),
+        ),
         Paint()..color = f.color.withValues(alpha: 0.85 * fade),
       );
       canvas.restore();

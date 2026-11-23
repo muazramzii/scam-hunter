@@ -7,7 +7,13 @@ import 'package:scam_hunter/models/case_model.dart';
 import 'package:scam_hunter/state/app_state.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-CaseResult _result(ScamCase c, {int found = -1, bool verdict = true, ActionQuality action = ActionQuality.best, int hints = 0}) {
+CaseResult _result(
+  ScamCase c, {
+  int found = -1,
+  bool verdict = true,
+  ActionQuality action = ActionQuality.best,
+  int hints = 0,
+}) {
   final n = found < 0 ? c.clues.length : found;
   final b = scoreAttempt(
     scamCase: c,

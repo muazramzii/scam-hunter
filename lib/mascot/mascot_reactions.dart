@@ -54,17 +54,30 @@ class MascotReaction {
 /// moment, never something to be ashamed of.
 const Map<GameEvent, List<MascotReaction>> mascotReactions = {
   GameEvent.welcome: [
-    MascotReaction(TilikExpression.happy, L('Hai, Penyiasat! Sedia untuk kes hari ini?', 'Hey, Investigator! Ready for today\'s case?')),
+    MascotReaction(
+      TilikExpression.happy,
+      L('Hai, Penyiasat! Sedia untuk kes hari ini?', 'Hey, Investigator! Ready for today\'s case?'),
+    ),
   ],
   GameEvent.caseStarted: [
-    MascotReaction(TilikExpression.idle, L('Jom siasat! Ketik apa yang meragukan.', 'Let\'s investigate! Tap what looks doubtful.'),
-        voice: TilikVoice.letsInvestigate),
+    MascotReaction(
+      TilikExpression.idle,
+      L('Jom siasat! Ketik apa yang meragukan.', 'Let\'s investigate! Tap what looks doubtful.'),
+      voice: TilikVoice.letsInvestigate,
+    ),
   ],
   GameEvent.evidenceOpened: [
-    MascotReaction(TilikExpression.thinking, L('Hmm... mari kita periksa dengan teliti.', 'Hmm... let\'s inspect this carefully.')),
+    MascotReaction(
+      TilikExpression.thinking,
+      L('Hmm... mari kita periksa dengan teliti.', 'Hmm... let\'s inspect this carefully.'),
+    ),
   ],
   GameEvent.firstClueFound: [
-    MascotReaction(TilikExpression.foundClue, L('Bagus! Kita jumpa satu petunjuk.', 'Nice! We found a clue.'), voice: TilikVoice.goodFind),
+    MascotReaction(
+      TilikExpression.foundClue,
+      L('Bagus! Kita jumpa satu petunjuk.', 'Nice! We found a clue.'),
+      voice: TilikVoice.goodFind,
+    ),
   ],
   GameEvent.clueFound: [
     MascotReaction(TilikExpression.suspicious, L('Hmm, yang itu memang mencurigakan.', 'Hmm, that one is suspicious.')),
@@ -72,45 +85,88 @@ const Map<GameEvent, List<MascotReaction>> mascotReactions = {
     MascotReaction(TilikExpression.foundClue, L('Satu lagi petunjuk dijumpai.', 'Another clue found.')),
   ],
   GameEvent.goodSignFound: [
-    MascotReaction(TilikExpression.legitimate, L('Tanda yang baik. Ini menyokong mesej yang sah.', 'A good sign. This supports a genuine message.')),
+    MascotReaction(
+      TilikExpression.legitimate,
+      L('Tanda yang baik. Ini menyokong mesej yang sah.', 'A good sign. This supports a genuine message.'),
+    ),
   ],
   GameEvent.decoySelected: [
-    MascotReaction(TilikExpression.encouraging,
-        L('Nampak pelik, tetapi ini belum cukup untuk buktikan ia scam.', 'It looks unusual, but that alone doesn\'t prove it\'s a scam.')),
-    MascotReaction(TilikExpression.encouraging, L('Tak mengapa. Cuba bahagian lain.', 'That\'s okay. Try another part.')),
+    MascotReaction(
+      TilikExpression.encouraging,
+      L(
+        'Nampak pelik, tetapi ini belum cukup untuk buktikan ia scam.',
+        'It looks unusual, but that alone doesn\'t prove it\'s a scam.',
+      ),
+    ),
+    MascotReaction(
+      TilikExpression.encouraging,
+      L('Tak mengapa. Cuba bahagian lain.', 'That\'s okay. Try another part.'),
+    ),
   ],
   GameEvent.hintUsed: [
-    MascotReaction(TilikExpression.hint, L('Cuba periksa bahagian ini dengan lebih dekat.', 'Take a closer look at this part.')),
+    MascotReaction(
+      TilikExpression.hint,
+      L('Cuba periksa bahagian ini dengan lebih dekat.', 'Take a closer look at this part.'),
+    ),
   ],
   GameEvent.allEvidenceFound: [
-    MascotReaction(TilikExpression.proud, L('Semua bukti sudah dijumpai. Bersedia membuat keputusan?', 'All the evidence is found. Ready to decide?')),
+    MascotReaction(
+      TilikExpression.proud,
+      L('Semua bukti sudah dijumpai. Bersedia membuat keputusan?', 'All the evidence is found. Ready to decide?'),
+    ),
   ],
   GameEvent.verdictCorrect: [
-    MascotReaction(TilikExpression.happy, L('Tepat sekali! Bukti menyokong keputusan itu.', 'Exactly! The evidence supports that decision.')),
+    MascotReaction(
+      TilikExpression.happy,
+      L('Tepat sekali! Bukti menyokong keputusan itu.', 'Exactly! The evidence supports that decision.'),
+    ),
   ],
   GameEvent.verdictIncorrect: [
-    MascotReaction(TilikExpression.encouraging, L('Tak mengapa. Mari kita lihat bukti sekali lagi.', 'That\'s okay. Let\'s look at the evidence again.'),
-        voice: TilikVoice.verifyFirst),
+    MascotReaction(
+      TilikExpression.encouraging,
+      L('Tak mengapa. Mari kita lihat bukti sekali lagi.', 'That\'s okay. Let\'s look at the evidence again.'),
+      voice: TilikVoice.verifyFirst,
+    ),
   ],
   GameEvent.actionBest: [
-    MascotReaction(TilikExpression.celebrating, L('Kes selesai! Kerja yang hebat!', 'Case closed! Great work!'), voice: TilikVoice.caseClosed),
+    MascotReaction(
+      TilikExpression.celebrating,
+      L('Kes selesai! Kerja yang hebat!', 'Case closed! Great work!'),
+      voice: TilikVoice.caseClosed,
+    ),
   ],
   GameEvent.actionOkay: [
-    MascotReaction(TilikExpression.encouraging, L('Selamat, tetapi ada pilihan yang lebih baik.', 'Safe, but there is a better option.')),
+    MascotReaction(
+      TilikExpression.encouraging,
+      L('Selamat, tetapi ada pilihan yang lebih baik.', 'Safe, but there is a better option.'),
+    ),
   ],
   GameEvent.actionBad: [
-    MascotReaction(TilikExpression.encouraging, L('Tak mengapa. Mari lihat pilihan yang lebih selamat.', 'That\'s okay. Let\'s look at a safer option.')),
+    MascotReaction(
+      TilikExpression.encouraging,
+      L('Tak mengapa. Mari lihat pilihan yang lebih selamat.', 'That\'s okay. Let\'s look at a safer option.'),
+    ),
   ],
   GameEvent.caseCompleted: [
-    MascotReaction(TilikExpression.celebrating, L('Kes selesai! Kerja yang hebat!', 'Case closed! Great work!'), voice: TilikVoice.caseClosed),
+    MascotReaction(
+      TilikExpression.celebrating,
+      L('Kes selesai! Kerja yang hebat!', 'Case closed! Great work!'),
+      voice: TilikVoice.caseClosed,
+    ),
   ],
   GameEvent.levelUp: [
-    MascotReaction(TilikExpression.proud, L('Naik tahap! Anda makin tajam menyiasat.', 'Level up! You\'re getting sharper.')),
+    MascotReaction(
+      TilikExpression.proud,
+      L('Naik tahap! Anda makin tajam menyiasat.', 'Level up! You\'re getting sharper.'),
+    ),
   ],
   GameEvent.achievementUnlocked: [
     MascotReaction(TilikExpression.proud, L('Pencapaian baharu! Tahniah!', 'New achievement! Congratulations!')),
   ],
   GameEvent.chapterCompleted: [
-    MascotReaction(TilikExpression.celebrating, L('Bab selesai! Bersedia untuk yang seterusnya?', 'Chapter complete! Ready for the next one?')),
+    MascotReaction(
+      TilikExpression.celebrating,
+      L('Bab selesai! Bersedia untuk yang seterusnya?', 'Chapter complete! Ready for the next one?'),
+    ),
   ],
 };

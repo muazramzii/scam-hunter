@@ -3,9 +3,9 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:scam_hunter/ui/motion.dart';
 
 Widget _host(Widget child, {bool reduce = false}) => MediaQuery(
-      data: MediaQueryData(disableAnimations: reduce),
-      child: Directionality(textDirection: TextDirection.ltr, child: Center(child: child)),
-    );
+  data: MediaQueryData(disableAnimations: reduce),
+  child: Directionality(textDirection: TextDirection.ltr, child: Center(child: child)),
+);
 
 double _opacityOf(WidgetTester tester, Finder f) =>
     tester.widget<Opacity>(find.ancestor(of: f, matching: find.byType(Opacity)).first).opacity;
@@ -46,19 +46,23 @@ void main() {
   });
 
   testWidgets('one-shot effects finish and leave no pending timers', (tester) async {
-    await tester.pumpWidget(_host(const SizedBox(
-      width: 300,
-      height: 400,
-      child: Column(
-        children: [
-          AnimatedCheck(delay: Duration(milliseconds: 300)),
-          AttentionPulse(child: Text('next')),
-          PopIn(delay: Duration(milliseconds: 100), child: Text('pop')),
-          Shake(trigger: 1, child: Text('shake')),
-          Expanded(child: ConfettiBurst()),
-        ],
+    await tester.pumpWidget(
+      _host(
+        const SizedBox(
+          width: 300,
+          height: 400,
+          child: Column(
+            children: [
+              AnimatedCheck(delay: Duration(milliseconds: 300)),
+              AttentionPulse(child: Text('next')),
+              PopIn(delay: Duration(milliseconds: 100), child: Text('pop')),
+              Shake(trigger: 1, child: Text('shake')),
+              Expanded(child: ConfettiBurst()),
+            ],
+          ),
+        ),
       ),
-    )));
+    );
     await tester.pumpAndSettle();
     expect(find.text('next'), findsOneWidget);
     expect(_opacityOf(tester, find.text('pop')), 1);

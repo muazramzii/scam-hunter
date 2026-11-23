@@ -49,24 +49,28 @@ class TilikCompanion extends StatelessWidget {
               ),
               const SizedBox(width: Sp.s),
               Expanded(
-                child: collapsed || reaction == null
-                    ? const SizedBox(height: 0)
-                    : AnimatedSwitcher(
-                        duration: reduce ? Duration.zero : Motion.fast,
-                        switchInCurve: Motion.decelerate,
-                        transitionBuilder: (child, anim) => FadeTransition(
-                          opacity: anim,
-                          child: ScaleTransition(scale: Tween(begin: 0.96, end: 1.0).animate(anim), alignment: Alignment.centerLeft, child: child),
-                        ),
-                        child: Semantics(
-                          liveRegion: true,
-                          key: ValueKey<int>(controller.stamp),
-                          label: '${s.tilikSays}: $text',
-                          child: ExcludeSemantics(
-                            child: SpeechBubble(speaker: s.tilikSays, text: text, maxLines: 3),
+                child:
+                    collapsed || reaction == null
+                        ? const SizedBox(height: 0)
+                        : AnimatedSwitcher(
+                          duration: reduce ? Duration.zero : Motion.fast,
+                          switchInCurve: Motion.decelerate,
+                          transitionBuilder:
+                              (child, anim) => FadeTransition(
+                                opacity: anim,
+                                child: ScaleTransition(
+                                  scale: Tween(begin: 0.96, end: 1.0).animate(anim),
+                                  alignment: Alignment.centerLeft,
+                                  child: child,
+                                ),
+                              ),
+                          child: Semantics(
+                            liveRegion: true,
+                            key: ValueKey<int>(controller.stamp),
+                            label: '${s.tilikSays}: $text',
+                            child: ExcludeSemantics(child: SpeechBubble(speaker: s.tilikSays, text: text, maxLines: 3)),
                           ),
                         ),
-                      ),
               ),
               IconButton(
                 tooltip: collapsed ? s.tilikShow : s.tilikHide,

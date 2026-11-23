@@ -228,7 +228,8 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get instructionIdle => 'Tap anything that looks suspicious, or anything that shows the message can be trusted.';
+  String get instructionIdle =>
+      'Tap anything that looks suspicious, or anything that shows the message can be trusted.';
 
   @override
   String get redFlag => 'Red flag';
@@ -419,7 +420,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get backHome => 'Back to home';
 
   @override
-  String get disclaimer => 'Scam Hunter is educational material, not a substitute for reporting to the authorities. If you have been scammed, contact your bank and the National Scam Response Centre (NSRC) at 997 immediately.';
+  String get disclaimer =>
+      'Scam Hunter is educational material, not a substitute for reporting to the authorities. If you have been scammed, contact your bank and the National Scam Response Centre (NSRC) at 997 immediately.';
 
   @override
   String get profileTitle => 'Profile';
@@ -518,7 +520,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get resetConfirmTitle => 'Reset all progress?';
 
   @override
-  String get resetConfirmBody => 'XP, coins, avatars, achievements and case records will be deleted. Language and nickname are kept. This can\'t be undone.';
+  String get resetConfirmBody =>
+      'XP, coins, avatars, achievements and case records will be deleted. Language and nickname are kept. This can\'t be undone.';
 
   @override
   String get reset => 'Reset';
@@ -529,13 +532,15 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get aboutBody => 'Scam Hunter teaches you to spot online scams through simulated cases. All names, numbers, links and companies in this game are fictional.';
+  String get aboutBody =>
+      'Scam Hunter teaches you to spot online scams through simulated cases. All names, numbers, links and companies in this game are fictional.';
 
   @override
   String get privacyTitle => 'Privacy';
 
   @override
-  String get privacyNote => 'All data stays on your device. This app doesn\'t collect or send any personal information.';
+  String get privacyNote =>
+      'All data stays on your device. This app doesn\'t collect or send any personal information.';
 
   @override
   String get licences => 'Open-source licences';
@@ -693,7 +698,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get journalEmpty => 'Solve a case and its details will appear here.';
 
   @override
-  String get journalNoDetails => 'This case was played before the journal existed. Play it again to record its details.';
+  String get journalNoDetails =>
+      'This case was played before the journal existed. Play it again to record its details.';
 
   @override
   String get journalBest => 'Best score';
@@ -735,7 +741,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get masterySub => 'Your scores by type of scam.';
 
   @override
-  String get masteryFootnote => 'This is a summary of your own scores, not a scientific measure. The number is the average of your best scores for the cases in that group, and cases not played yet count as 0.';
+  String get masteryFootnote =>
+      'This is a summary of your own scores, not a scientific measure. The number is the average of your best scores for the cases in that group, and cases not played yet count as 0.';
 
   @override
   String masteryDetail(int avg, int solved, int total) {
@@ -788,7 +795,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get tacticSpot => 'How to spot it';
 
   @override
-  String get anatomyIntro => 'Scammers use the same few tricks again and again. Learn the pattern, not just one example.';
+  String get anatomyIntro =>
+      'Scammers use the same few tricks again and again. Learn the pattern, not just one example.';
 
   @override
   String anatomyCases(String cases) {
@@ -820,10 +828,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get challengeTitle => 'Detective Challenge';
 
   @override
-  String get challengeSub => '5 random cases from the ones you have solved. Your score and streak are saved on this phone.';
+  String get challengeSub =>
+      '5 random cases from the ones you have solved. Your score and streak are saved on this phone.';
 
   @override
-  String get challengeLocked => 'Solve at least 2 cases first, including a genuine one, to unlock the Detective Challenge.';
+  String get challengeLocked =>
+      'Solve at least 2 cases first, including a genuine one, to unlock the Detective Challenge.';
 
   @override
   String get challengeStart => 'Start challenge';
@@ -871,10 +881,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get challengeAgain => 'Challenge again';
 
   @override
-  String get challengeNoRewards => 'The Detective Challenge gives no XP or coins, so your first clear stays meaningful.';
+  String get challengeNoRewards =>
+      'The Detective Challenge gives no XP or coins, so your first clear stays meaningful.';
 
   @override
-  String get challengeRules => 'Each case: 1 point for the right verdict and 1 point for the safest action. A case with both right adds to your streak.';
+  String get challengeRules =>
+      'Each case: 1 point for the right verdict and 1 point for the safest action. A case with both right adds to your streak.';
 
   @override
   String get challengeCaseExplain => 'Why';

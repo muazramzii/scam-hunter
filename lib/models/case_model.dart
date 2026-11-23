@@ -113,11 +113,11 @@ class ChatArtifact extends Artifact {
   /// The player's own (outgoing) messages aren't tappable.
   @override
   Iterable<Seg> get segs => [
-        contact,
-        if (contactSub != null) contactSub!,
-        for (final m in messages)
-          if (m.incoming) ...m.segs,
-      ];
+    contact,
+    if (contactSub != null) contactSub!,
+    for (final m in messages)
+      if (m.incoming) ...m.segs,
+  ];
 }
 
 enum BlockType { heading, text, small, button, quote, banner }

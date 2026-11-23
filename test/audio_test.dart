@@ -24,7 +24,8 @@ class FakeBackend implements AudioBackend {
   Future<void> voice(TilikVoice line, Lang lang, double volume) async => calls.add('voice:${line.name}:${lang.code}');
 
   @override
-  Future<void> playMusic(MusicScene scene, double volume) async => calls.add('music:${scene.name}@${volume.toStringAsFixed(2)}');
+  Future<void> playMusic(MusicScene scene, double volume) async =>
+      calls.add('music:${scene.name}@${volume.toStringAsFixed(2)}');
 
   @override
   void setMusicVolume(double volume) => calls.add('musicVolume@${volume.toStringAsFixed(2)}');

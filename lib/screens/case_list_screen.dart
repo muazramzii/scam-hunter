@@ -35,9 +35,8 @@ class _CaseListScreenState extends State<CaseListScreen> {
       };
     }
 
-    final groups = [
-      for (final ch in chapters) (ch, casesIn(ch).where(shown).toList()),
-    ].where((g) => g.$2.isNotEmpty).toList();
+    final groups =
+        [for (final ch in chapters) (ch, casesIn(ch).where(shown).toList())].where((g) => g.$2.isNotEmpty).toList();
 
     return SafeArea(
       bottom: false,
@@ -234,7 +233,10 @@ class _CaseRow extends StatelessWidget {
                           ),
                         ),
                         const SizedBox(width: Sp.m),
-                        DifficultyMeter(difficulty: scamCase.difficulty, label: difficultyLabel(s, scamCase.difficulty)),
+                        DifficultyMeter(
+                          difficulty: scamCase.difficulty,
+                          label: difficultyLabel(s, scamCase.difficulty),
+                        ),
                       ],
                     ),
                     const SizedBox(height: 6),

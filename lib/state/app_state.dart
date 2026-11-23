@@ -34,13 +34,13 @@ class LastAttempt {
   final int score;
 
   Map<String, dynamic> toJson() => {
-        'f': foundClueIds,
-        'x': falseFlags,
-        'h': hintsUsed,
-        'v': verdictCorrect,
-        'a': actionIndex,
-        's': score,
-      };
+    'f': foundClueIds,
+    'x': falseFlags,
+    'h': hintsUsed,
+    'v': verdictCorrect,
+    'a': actionIndex,
+    's': score,
+  };
 
   /// Returns null when the data is damaged, so the journal simply shows less.
   static LastAttempt? fromJson(Object? j) {
@@ -48,7 +48,10 @@ class LastAttempt {
     final found = j['f'];
     if (found is! List) return null;
     return LastAttempt(
-      foundClueIds: [for (final id in found) if (id is String) id],
+      foundClueIds: [
+        for (final id in found)
+          if (id is String) id,
+      ],
       falseFlags: _asInt(j['x']),
       hintsUsed: _asInt(j['h']),
       verdictCorrect: j['v'] == true,
@@ -85,29 +88,35 @@ class CaseProgress {
   final LastAttempt? last;
 
   Map<String, dynamic> toJson() => {
-        'b': bestScore,
-        's': stars,
-        'c': completed,
-        'a': attempts,
-        'cv': correctVerdicts,
-        'jv': judgedAttempts,
-        if (last != null) 'l': last!.toJson(),
-      };
+    'b': bestScore,
+    's': stars,
+    'c': completed,
+    'a': attempts,
+    'cv': correctVerdicts,
+    'jv': judgedAttempts,
+    if (last != null) 'l': last!.toJson(),
+  };
 
   factory CaseProgress.fromJson(Map<String, dynamic> j) => CaseProgress(
-        bestScore: _asInt(j['b']).clamp(0, 100),
-        stars: _asInt(j['s']).clamp(0, 3),
-        completed: j['c'] == true,
-        attempts: _asInt(j['a']).clamp(0, 1000000),
-        correctVerdicts: _asInt(j['cv']).clamp(0, 1000000),
-        judgedAttempts: _asInt(j['jv']).clamp(0, 1000000),
-        last: LastAttempt.fromJson(j['l']),
-      );
+    bestScore: _asInt(j['b']).clamp(0, 100),
+    stars: _asInt(j['s']).clamp(0, 3),
+    completed: j['c'] == true,
+    attempts: _asInt(j['a']).clamp(0, 1000000),
+    correctVerdicts: _asInt(j['cv']).clamp(0, 1000000),
+    judgedAttempts: _asInt(j['jv']).clamp(0, 1000000),
+    last: LastAttempt.fromJson(j['l']),
+  );
 }
 
 /// Local stats for Quick Scan. No XP or coins: it never touches progression.
 class QuickScanStats {
-  const QuickScanStats({this.rounds = 0, this.cleanRounds = 0, this.streak = 0, this.bestStreak = 0, this.sessions = 0});
+  const QuickScanStats({
+    this.rounds = 0,
+    this.cleanRounds = 0,
+    this.streak = 0,
+    this.bestStreak = 0,
+    this.sessions = 0,
+  });
 
   final int rounds;
 
@@ -281,10 +290,11 @@ class AppState extends ChangeNotifier {
     _avatarId = _get<String?>((p) => p.getString(_kAvatar), null) ?? avatars.first.id;
     _ownedAvatars = (_get<List<String>?>((p) => p.getStringList(_kOwnedAvatars), null) ?? const []).toSet();
     _progress = _readProgress();
-    _achievements = (_get<List<String>?>((p) => p.getStringList(_kAchievements), null) ?? const [])
-        .map((n) => Achievement.values.where((a) => a.name == n))
-        .expand((e) => e)
-        .toSet();
+    _achievements =
+        (_get<List<String>?>((p) => p.getStringList(_kAchievements), null) ?? const [])
+            .map((n) => Achievement.values.where((a) => a.name == n))
+            .expand((e) => e)
+            .toSet();
     _totalRedFlags = (_get<int?>((p) => p.getInt(_kRedFlags), null) ?? 0).clamp(0, 100000000);
     _sound = _get<bool?>((p) => p.getBool(_kSound), null) ?? true;
     _vibration = _get<bool?>((p) => p.getBool(_kVibration), null) ?? true;
@@ -506,8 +516,9 @@ class AppState extends ChangeNotifier {
 
   /// Completed cases that still have room to improve, weakest first.
   List<ScamCase> get casesToReview {
-    final done = allCases.where((c) => progressFor(c).completed && progressFor(c).bestScore < 90).toList()
-      ..sort((a, b) => progressFor(a).bestScore.compareTo(progressFor(b).bestScore));
+    final done =
+        allCases.where((c) => progressFor(c).completed && progressFor(c).bestScore < 90).toList()
+          ..sort((a, b) => progressFor(a).bestScore.compareTo(progressFor(b).bestScore));
     return done.take(2).toList();
   }
 
@@ -555,9 +566,8 @@ class AppState extends ChangeNotifier {
     final firstClear = !prev.completed;
 
     final xpGained = firstClear ? r.score + Rewards.firstClearBonusXp : max(0, r.score - prev.bestScore);
-    final coinsGained = firstClear
-        ? r.stars * Rewards.coinsPerStar
-        : max(0, r.stars - prev.stars) * Rewards.coinsPerStar;
+    final coinsGained =
+        firstClear ? r.stars * Rewards.coinsPerStar : max(0, r.stars - prev.stars) * Rewards.coinsPerStar;
 
     _xp += xpGained;
     _coins += coinsGained;

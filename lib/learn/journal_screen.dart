@@ -21,36 +21,40 @@ class JournalScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final app = context.app;
     final s = context.s;
-    final done = [for (final c in allCases) if (app.progressFor(c).completed) c];
+    final done = [
+      for (final c in allCases)
+        if (app.progressFor(c).completed) c,
+    ];
     return Scaffold(
       appBar: AppBar(title: Text(s.journalTitle)),
-      body: done.isEmpty
-          ? Center(
-              child: Padding(
-                padding: const EdgeInsets.all(Sp.xl),
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    const TilikView(expression: TilikExpression.idle, height: 110),
-                    const SizedBox(height: Sp.l),
-                    Text(s.journalEmpty, style: T.body, textAlign: TextAlign.center),
+      body:
+          done.isEmpty
+              ? Center(
+                child: Padding(
+                  padding: const EdgeInsets.all(Sp.xl),
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      const TilikView(expression: TilikExpression.idle, height: 110),
+                      const SizedBox(height: Sp.l),
+                      Text(s.journalEmpty, style: T.body, textAlign: TextAlign.center),
+                    ],
+                  ),
+                ),
+              )
+              : ListView(
+                padding: const EdgeInsets.only(bottom: Sp.xxl),
+                children: [
+                  Padding(
+                    padding: const EdgeInsets.fromLTRB(Sp.gutter, 0, Sp.gutter, Sp.s),
+                    child: Text(s.journalCount(done.length), style: T.footnote),
+                  ),
+                  for (final (i, c) in done.indexed) ...[
+                    if (i > 0) const Hairline(indent: Sp.gutter + 60),
+                    _JournalRow(scamCase: c),
                   ],
-                ),
-              ),
-            )
-          : ListView(
-              padding: const EdgeInsets.only(bottom: Sp.xxl),
-              children: [
-                Padding(
-                  padding: const EdgeInsets.fromLTRB(Sp.gutter, 0, Sp.gutter, Sp.s),
-                  child: Text(s.journalCount(done.length), style: T.footnote),
-                ),
-                for (final (i, c) in done.indexed) ...[
-                  if (i > 0) const Hairline(indent: Sp.gutter + 60),
-                  _JournalRow(scamCase: c),
                 ],
-              ],
-            ),
+              ),
     );
   }
 }
@@ -93,8 +97,10 @@ class _JournalRow extends StatelessWidget {
                   children: [
                     Text(scamCase.title.of(app.lang), style: T.title2.copyWith(fontSize: 18)),
                     const SizedBox(height: 3),
-                    Text('${s.journalBest}: ${p.bestScore} · ${s.journalAttempts(p.attempts)}',
-                        style: T.footnote.copyWith(fontFeatures: T.tabular)),
+                    Text(
+                      '${s.journalBest}: ${p.bestScore} · ${s.journalAttempts(p.attempts)}',
+                      style: T.footnote.copyWith(fontFeatures: T.tabular),
+                    ),
                   ],
                 ),
               ),
@@ -122,19 +128,31 @@ class JournalEntryScreen extends StatelessWidget {
     final p = app.progressFor(c);
     final last = p.last;
     final best = c.actions.firstWhere((a) => a.quality == ActionQuality.best);
-    final found = last == null ? <Clue>[] : [for (final id in last.foundClueIds) if (c.clues.any((x) => x.id == id)) c.clue(id)];
-    final missed = [for (final x in c.clues) if (!found.contains(x)) x];
-    final chosen = last != null && last.actionIndex >= 0 && last.actionIndex < c.actions.length ? c.actions[last.actionIndex] : null;
+    final found =
+        last == null
+            ? <Clue>[]
+            : [
+              for (final id in last.foundClueIds)
+                if (c.clues.any((x) => x.id == id)) c.clue(id),
+            ];
+    final missed = [
+      for (final x in c.clues)
+        if (!found.contains(x)) x,
+    ];
+    final chosen =
+        last != null && last.actionIndex >= 0 && last.actionIndex < c.actions.length
+            ? c.actions[last.actionIndex]
+            : null;
 
     Widget stat(String label, String value) => Padding(
-          padding: const EdgeInsets.only(bottom: Sp.xs),
-          child: Row(
-            children: [
-              Expanded(child: Text(label, style: T.callout)),
-              Text(value, style: T.headline.copyWith(fontFeatures: T.tabular)),
-            ],
-          ),
-        );
+      padding: const EdgeInsets.only(bottom: Sp.xs),
+      child: Row(
+        children: [
+          Expanded(child: Text(label, style: T.callout)),
+          Text(value, style: T.headline.copyWith(fontFeatures: T.tabular)),
+        ],
+      ),
+    );
 
     return Scaffold(
       appBar: AppBar(title: Text(s.caseNumber(caseNo(c.number)))),
@@ -151,7 +169,9 @@ class JournalEntryScreen extends StatelessWidget {
                 Align(
                   alignment: Alignment.centerLeft,
                   child: Text(
-                    last != null && last.score < p.bestScore ? '${s.journalAttempts(p.attempts)} · ${s.journalHigher}' : s.journalAttempts(p.attempts),
+                    last != null && last.score < p.bestScore
+                        ? '${s.journalAttempts(p.attempts)} · ${s.journalHigher}'
+                        : s.journalAttempts(p.attempts),
                     style: T.footnote,
                   ),
                 ),
@@ -180,19 +200,17 @@ class JournalEntryScreen extends StatelessWidget {
               child: Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Icon(last.verdictCorrect ? Icons.check_circle_rounded : Icons.info_rounded,
-                      size: 22, color: last.verdictCorrect ? C.success : C.warning),
-                  const SizedBox(width: Sp.m),
-                  Expanded(
-                    child: Text(last.verdictCorrect ? s.verdictRight : s.verdictWrong, style: T.headline),
+                  Icon(
+                    last.verdictCorrect ? Icons.check_circle_rounded : Icons.info_rounded,
+                    size: 22,
+                    color: last.verdictCorrect ? C.success : C.warning,
                   ),
+                  const SizedBox(width: Sp.m),
+                  Expanded(child: Text(last.verdictCorrect ? s.verdictRight : s.verdictWrong, style: T.headline)),
                 ],
               ),
             ),
-            if (!last.verdictCorrect) ...[
-              SectionHeading(s.journalMistake),
-              _Para(c.verdictExplanation.of(lang)),
-            ],
+            if (!last.verdictCorrect) ...[SectionHeading(s.journalMistake), _Para(c.verdictExplanation.of(lang))],
             SectionHeading(s.yourAction),
             if (chosen != null) ...[
               _Para(chosen.text.of(lang), strong: true),
@@ -234,7 +252,10 @@ class JournalEntryScreen extends StatelessWidget {
               child: Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  const Padding(padding: EdgeInsets.only(top: 2), child: Icon(Icons.shield_outlined, size: 20, color: C.ink)),
+                  const Padding(
+                    padding: EdgeInsets.only(top: 2),
+                    child: Icon(Icons.shield_outlined, size: 20, color: C.ink),
+                  ),
                   const SizedBox(width: Sp.m),
                   Expanded(child: Text(tip.of(lang), style: T.callout.copyWith(color: C.ink))),
                 ],
@@ -264,9 +285,9 @@ class _Para extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Padding(
-        padding: const EdgeInsets.symmetric(horizontal: Sp.gutter),
-        child: Text(text, style: strong ? T.headline : T.body),
-      );
+    padding: const EdgeInsets.symmetric(horizontal: Sp.gutter),
+    child: Text(text, style: strong ? T.headline : T.body),
+  );
 }
 
 class _ClueRow extends StatelessWidget {

@@ -14,9 +14,9 @@ class PanelArtView extends StatelessWidget {
   final double height;
 
   Color get _background => switch (art) {
-        PanelArt.sms || PanelArt.call || PanelArt.group || PanelArt.portal => C.sky,
-        PanelArt.chat || PanelArt.email || PanelArt.shop || PanelArt.bank => C.accentSoft,
-      };
+    PanelArt.sms || PanelArt.call || PanelArt.group || PanelArt.portal => C.sky,
+    PanelArt.chat || PanelArt.email || PanelArt.shop || PanelArt.bank => C.accentSoft,
+  };
 
   @override
   Widget build(BuildContext context) {
@@ -43,36 +43,38 @@ class PanelArtView extends StatelessWidget {
   }
 
   Widget _subject() => switch (art) {
-        PanelArt.sms => const _Phone(
-            lines: [_Bubble(width: 62, lines: 3, link: true)],
-            badge: true,
-          ),
-        PanelArt.chat => const _Phone(
-            lines: [_Bubble(width: 58, lines: 2), _Bubble(width: 50, lines: 1, mine: true), _Bubble(width: 62, lines: 2)],
-          ),
-        PanelArt.email => const _Sticker(Icons.mail_outline_rounded, extra: Icons.alternate_email_rounded),
-        PanelArt.shop => const _Sticker(Icons.shopping_bag_outlined, extra: Icons.sell_outlined),
-        PanelArt.bank => const _Sticker(Icons.account_balance_outlined, extra: Icons.credit_card_rounded),
-        PanelArt.call => const _Sticker(Icons.phone_in_talk_outlined, extra: Icons.help_outline_rounded),
-        PanelArt.group => const _Sticker(Icons.groups_outlined, extra: Icons.trending_up_rounded),
-        PanelArt.portal => const _Sticker(Icons.web_asset_outlined, extra: Icons.checklist_rounded),
-      };
+    PanelArt.sms => const _Phone(lines: [_Bubble(width: 62, lines: 3, link: true)], badge: true),
+    PanelArt.chat => const _Phone(
+      lines: [_Bubble(width: 58, lines: 2), _Bubble(width: 50, lines: 1, mine: true), _Bubble(width: 62, lines: 2)],
+    ),
+    PanelArt.email => const _Sticker(Icons.mail_outline_rounded, extra: Icons.alternate_email_rounded),
+    PanelArt.shop => const _Sticker(Icons.shopping_bag_outlined, extra: Icons.sell_outlined),
+    PanelArt.bank => const _Sticker(Icons.account_balance_outlined, extra: Icons.credit_card_rounded),
+    PanelArt.call => const _Sticker(Icons.phone_in_talk_outlined, extra: Icons.help_outline_rounded),
+    PanelArt.group => const _Sticker(Icons.groups_outlined, extra: Icons.trending_up_rounded),
+    PanelArt.portal => const _Sticker(Icons.web_asset_outlined, extra: Icons.checklist_rounded),
+  };
 }
 
 class _BurstPainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     final c = size.center(Offset.zero);
-    final paint = Paint()
-      ..color = C.ink
-      ..strokeWidth = 3
-      ..strokeCap = StrokeCap.round;
+    final paint =
+        Paint()
+          ..color = C.ink
+          ..strokeWidth = 3
+          ..strokeCap = StrokeCap.round;
     final r = math.min(size.width, size.height) * 0.5;
     for (var i = 0; i < 16; i++) {
       final a = i * math.pi / 8;
       final inner = r * (i.isEven ? 0.92 : 0.98);
       final outer = r * (i.isEven ? 1.12 : 1.06);
-      canvas.drawLine(c + Offset(math.cos(a), math.sin(a)) * inner, c + Offset(math.cos(a), math.sin(a)) * outer, paint);
+      canvas.drawLine(
+        c + Offset(math.cos(a), math.sin(a)) * inner,
+        c + Offset(math.cos(a), math.sin(a)) * outer,
+        paint,
+      );
     }
   }
 
@@ -176,7 +178,10 @@ class _Phone extends StatelessWidget {
                   shape: BoxShape.circle,
                   border: Border.all(color: C.ink, width: Stroke.line),
                 ),
-                child: const Text('1', style: TextStyle(fontWeight: FontWeight.w800, fontSize: 14, color: C.ink, height: 1)),
+                child: const Text(
+                  '1',
+                  style: TextStyle(fontWeight: FontWeight.w800, fontSize: 14, color: C.ink, height: 1),
+                ),
               ),
             ),
         ],

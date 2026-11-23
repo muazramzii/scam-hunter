@@ -43,7 +43,10 @@ List<QuickScanRound> pickQuickScanRounds(List<ScamCase> solved, math.Random rand
     for (final c in picks)
       () {
         final best = c.actions.indexWhere((a) => a.quality == ActionQuality.best);
-        final others = [for (var i = 0; i < c.actions.length; i++) if (i != best) i]..shuffle(random);
+        final others = [
+          for (var i = 0; i < c.actions.length; i++)
+            if (i != best) i,
+        ]..shuffle(random);
         return QuickScanRound(c, [best, ...others.take(2)]..shuffle(random));
       }(),
   ];
@@ -92,10 +95,14 @@ class _QuickScanScreenState extends State<QuickScanScreen> {
     if (_ready) return;
     _ready = true;
     final app = context.appRead;
-    final solved = [for (final c in allCases) if (app.progressFor(c).completed) c];
-    _rounds = _challenge && !challengeUnlocked(solved)
-        ? const []
-        : pickQuickScanRounds(solved, widget.random ?? math.Random(), count: _challenge ? 5 : 3);
+    final solved = [
+      for (final c in allCases)
+        if (app.progressFor(c).completed) c,
+    ];
+    _rounds =
+        _challenge && !challengeUnlocked(solved)
+            ? const []
+            : pickQuickScanRounds(solved, widget.random ?? math.Random(), count: _challenge ? 5 : 3);
   }
 
   QuickScanRound get _round => _rounds[_index];
@@ -145,18 +152,23 @@ class _QuickScanScreenState extends State<QuickScanScreen> {
     final s = context.s;
     return Scaffold(
       appBar: AppBar(title: Text(_challenge ? s.challengeTitle : s.quickScanTitle)),
-      body: _rounds.isEmpty
-          ? Center(
-              child: Padding(
-                padding: const EdgeInsets.all(Sp.xl),
-                child: Text(_challenge ? s.challengeLocked : s.quickScanLocked, style: T.body, textAlign: TextAlign.center),
-              ),
-            )
-          : _summary
+      body:
+          _rounds.isEmpty
+              ? Center(
+                child: Padding(
+                  padding: const EdgeInsets.all(Sp.xl),
+                  child: Text(
+                    _challenge ? s.challengeLocked : s.quickScanLocked,
+                    style: T.body,
+                    textAlign: TextAlign.center,
+                  ),
+                ),
+              )
+              : _summary
               ? _buildSummary(context)
               : _intro
-                  ? _buildIntro(context)
-                  : _buildRound(context),
+              ? _buildIntro(context)
+              : _buildRound(context),
     );
   }
 
@@ -185,8 +197,10 @@ class _QuickScanScreenState extends State<QuickScanScreen> {
               Text(s.challengeRules, style: T.callout),
               if (stats.runs > 0) ...[
                 const SizedBox(height: Sp.l),
-                Text('${s.challengeBest(stats.bestPercent)} · ${s.challengeStreak(stats.bestStreak)}',
-                    style: T.footnote.copyWith(color: C.ink, fontWeight: FontWeight.w700)),
+                Text(
+                  '${s.challengeBest(stats.bestPercent)} · ${s.challengeStreak(stats.bestStreak)}',
+                  style: T.footnote.copyWith(color: C.ink, fontWeight: FontWeight.w700),
+                ),
                 Text(s.challengeRuns(stats.runs), style: T.footnote),
               ],
               const SizedBox(height: Sp.l),
@@ -230,7 +244,10 @@ class _QuickScanScreenState extends State<QuickScanScreen> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(_challenge ? s.challengeRound(_index + 1, total) : s.quickScanRound(_index + 1, total), style: T.footnote),
+                    Text(
+                      _challenge ? s.challengeRound(_index + 1, total) : s.quickScanRound(_index + 1, total),
+                      style: T.footnote,
+                    ),
                     const SizedBox(height: Sp.s),
                     SegmentedProgress(total: total, filled: _index + (_revealed ? 1 : 0)),
                   ],
@@ -249,7 +266,13 @@ class _QuickScanScreenState extends State<QuickScanScreen> {
                       if (artifacts.length > 1)
                         Padding(
                           padding: const EdgeInsets.fromLTRB(Sp.gutter, Sp.m, Sp.gutter, Sp.s),
-                          child: Align(alignment: Alignment.centerLeft, child: Text(a.tabLabel.of(lang), style: T.subhead.copyWith(color: C.ink, fontWeight: FontWeight.w700))),
+                          child: Align(
+                            alignment: Alignment.centerLeft,
+                            child: Text(
+                              a.tabLabel.of(lang),
+                              style: T.subhead.copyWith(color: C.ink, fontWeight: FontWeight.w700),
+                            ),
+                          ),
                         ),
                       ArtifactView(a),
                     ],
@@ -281,12 +304,13 @@ class _QuickScanScreenState extends State<QuickScanScreen> {
                         title: c.actions[i].text.of(lang),
                         leading: _Radio(selected: _action == i),
                         showChevron: false,
-                        onTap: _revealed
-                            ? null
-                            : () {
-                                Fx.tap(context);
-                                setState(() => _action = i);
-                              },
+                        onTap:
+                            _revealed
+                                ? null
+                                : () {
+                                  Fx.tap(context);
+                                  setState(() => _action = i);
+                                },
                       ),
                     ),
                 ],
@@ -294,7 +318,13 @@ class _QuickScanScreenState extends State<QuickScanScreen> {
               if (_revealed)
                 Reveal(
                   enabled: !reduce,
-                  child: _Reveal(round: _round, verdictScam: _verdictScam!, action: _action!, outcome: _outcomes.last, showPoints: _challenge),
+                  child: _Reveal(
+                    round: _round,
+                    verdictScam: _verdictScam!,
+                    action: _action!,
+                    outcome: _outcomes.last,
+                    showPoints: _challenge,
+                  ),
                 ),
             ],
           ),
@@ -317,20 +347,24 @@ class _QuickScanScreenState extends State<QuickScanScreen> {
     final app = context.app;
     final r = _result;
     final clean = _outcomes.where((o) => o.perfect).length;
-    final mood = r == null
-        ? TilikExpression.happy
-        : r.percent >= 80
+    final mood =
+        r == null
+            ? TilikExpression.happy
+            : r.percent >= 80
             ? TilikExpression.celebrating
             : r.percent >= 50
-                ? TilikExpression.happy
-                : TilikExpression.encouraging;
+            ? TilikExpression.happy
+            : TilikExpression.encouraging;
     return Column(
       children: [
         Expanded(
           child: ListView(
             padding: const EdgeInsets.fromLTRB(Sp.gutter, Sp.s, Sp.gutter, Sp.xl),
             children: [
-              Semantics(header: true, child: Text(_challenge ? s.challengeSummary : s.quickScanSummary, style: T.title1)),
+              Semantics(
+                header: true,
+                child: Text(_challenge ? s.challengeSummary : s.quickScanSummary, style: T.title1),
+              ),
               const SizedBox(height: Sp.l),
               Row(
                 crossAxisAlignment: CrossAxisAlignment.end,
@@ -350,8 +384,12 @@ class _QuickScanScreenState extends State<QuickScanScreen> {
                             Text('/ ${r?.maxPoints ?? _rounds.length}', style: T.title2),
                           ],
                         ),
-                        Text(r == null ? s.quickScanResult(clean, _rounds.length) : s.challengeScore(r.points, r.maxPoints),
-                            style: T.callout.copyWith(color: C.ink)),
+                        Text(
+                          r == null
+                              ? s.quickScanResult(clean, _rounds.length)
+                              : s.challengeScore(r.points, r.maxPoints),
+                          style: T.callout.copyWith(color: C.ink),
+                        ),
                       ],
                     ),
                   ),
@@ -395,20 +433,26 @@ class _Radio extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Container(
-        width: 24,
-        height: 24,
-        decoration: BoxDecoration(
-          shape: BoxShape.circle,
-          color: selected ? C.ink : C.surface,
-          border: Border.all(color: C.ink, width: Stroke.line),
-        ),
-        child: selected ? const Icon(Icons.check_rounded, size: 16, color: C.accent) : null,
-      );
+    width: 24,
+    height: 24,
+    decoration: BoxDecoration(
+      shape: BoxShape.circle,
+      color: selected ? C.ink : C.surface,
+      border: Border.all(color: C.ink, width: Stroke.line),
+    ),
+    child: selected ? const Icon(Icons.check_rounded, size: 16, color: C.accent) : null,
+  );
 }
 
 /// What the player got right, why, and the safest action with one habit.
 class _Reveal extends StatelessWidget {
-  const _Reveal({required this.round, required this.verdictScam, required this.action, required this.outcome, required this.showPoints});
+  const _Reveal({
+    required this.round,
+    required this.verdictScam,
+    required this.action,
+    required this.outcome,
+    required this.showPoints,
+  });
   final QuickScanRound round;
   final bool verdictScam;
   final int action;
@@ -421,15 +465,15 @@ class _Reveal extends StatelessWidget {
     final lang = context.app.lang;
     final c = round.scamCase;
     Widget line(bool ok, String text) => Padding(
-          padding: const EdgeInsets.only(bottom: Sp.s),
-          child: Row(
-            children: [
-              Icon(ok ? Icons.check_circle_rounded : Icons.info_rounded, size: 20, color: ok ? C.success : C.warning),
-              const SizedBox(width: Sp.s),
-              Expanded(child: Text(text, style: T.headline)),
-            ],
-          ),
-        );
+      padding: const EdgeInsets.only(bottom: Sp.s),
+      child: Row(
+        children: [
+          Icon(ok ? Icons.check_circle_rounded : Icons.info_rounded, size: 20, color: ok ? C.success : C.warning),
+          const SizedBox(width: Sp.s),
+          Expanded(child: Text(text, style: T.headline)),
+        ],
+      ),
+    );
     return Padding(
       padding: const EdgeInsets.fromLTRB(Sp.gutter, Sp.xl, Sp.gutter, 0),
       child: Column(

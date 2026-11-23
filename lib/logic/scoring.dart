@@ -25,12 +25,7 @@ class CaseResult {
 }
 
 class ScoreBreakdown {
-  const ScoreBreakdown({
-    required this.evidence,
-    required this.verdict,
-    required this.action,
-    required this.penalty,
-  });
+  const ScoreBreakdown({required this.evidence, required this.verdict, required this.action, required this.penalty});
 
   final int evidence;
   final int verdict;

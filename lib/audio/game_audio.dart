@@ -97,12 +97,12 @@ class GameAudio {
   bool get voiceEnabled => _voice;
   bool get musicEnabled => _music;
   double get volume => _volume;
+
   /// The scene of the screen that entered most recently; home by default.
   MusicScene get scene => _scenes.isEmpty ? MusicScene.home : _scenes.last.$2;
 
   /// The music that should be audible right now, or null for silence.
-  MusicScene? get desiredMusic =>
-      _ready && _music && _foreground && _volume > 0 && scene.asset != null ? scene : null;
+  MusicScene? get desiredMusic => _ready && _music && _foreground && _volume > 0 && scene.asset != null ? scene : null;
 
   Future<void> init() async {
     try {

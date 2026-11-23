@@ -39,7 +39,10 @@ class HomeScreen extends StatelessWidget {
       child: ListView(
         padding: const EdgeInsets.only(top: Sp.xl, bottom: Sp.xxl),
         children: [
-          LargeTitle(greeting(s, name, DateTime.now()), padding: const EdgeInsets.fromLTRB(Sp.gutter, Sp.s, Sp.gutter, Sp.l)),
+          LargeTitle(
+            greeting(s, name, DateTime.now()),
+            padding: const EdgeInsets.fromLTRB(Sp.gutter, Sp.s, Sp.gutter, Sp.l),
+          ),
           const _LevelBlock(),
           const SizedBox(height: Sp.xl),
           Reveal(
@@ -49,9 +52,10 @@ class HomeScreen extends StatelessWidget {
             child: Padding(
               padding: const EdgeInsets.symmetric(horizontal: Sp.gutter - 4),
               // Keyed by case so a newly unlocked case rises in again.
-              child: next == null
-                  ? _AllSolved(onOpenCases: onOpenCases)
-                  : KeyedSubtree(key: ValueKey(next.id), child: _NextCaseCover(scamCase: next)),
+              child:
+                  next == null
+                      ? _AllSolved(onOpenCases: onOpenCases)
+                      : KeyedSubtree(key: ValueKey(next.id), child: _NextCaseCover(scamCase: next)),
             ),
           ),
           const _DailyChallenge(),
@@ -148,10 +152,7 @@ class _NextCaseCover extends StatelessWidget {
                   ),
                 ),
               ),
-              Padding(
-                padding: const EdgeInsets.only(top: Sp.s),
-                child: Stamp(s.stampQuestion, size: 18, angle: 0.16),
-              ),
+              Padding(padding: const EdgeInsets.only(top: Sp.s), child: Stamp(s.stampQuestion, size: 18, angle: 0.16)),
             ],
           ),
           Text(
@@ -237,8 +238,10 @@ class _ReviewRow extends StatelessWidget {
             CategoryGlyph(scamCase.category.icon, size: 36),
             const SizedBox(width: Sp.m),
             Expanded(child: Text(scamCase.title.of(app.lang), style: T.headline)),
-            Text(context.s.bestScore(app.progressFor(scamCase).bestScore),
-                style: T.footnote.copyWith(fontFeatures: T.tabular)),
+            Text(
+              context.s.bestScore(app.progressFor(scamCase).bestScore),
+              style: T.footnote.copyWith(fontFeatures: T.tabular),
+            ),
             const SizedBox(width: Sp.xs),
             const Icon(Icons.chevron_right_rounded, color: C.ink),
           ],
@@ -267,71 +270,82 @@ class _DailyChallenge extends StatelessWidget {
           child: InkPanel(
             color: C.sky,
             child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Row(
-                crossAxisAlignment: CrossAxisAlignment.center,
-                children: [
-                  Expanded(child: Text(mission.description.of(app.lang), style: T.body.copyWith(fontWeight: FontWeight.w600))),
-                  const SizedBox(width: Sp.s),
-                  // TILIK reflects today's mission: ready to claim, done, or still going.
-                  TilikView(
-                    expression: claimed
-                        ? TilikExpression.proud
-                        : app.canClaimMission
-                            ? TilikExpression.celebrating
-                            : TilikExpression.idle,
-                    height: 56,
-                  ),
-                ],
-              ),
-              const SizedBox(height: Sp.m),
-              Row(
-                children: [
-                  Expanded(
-                    child: SegmentedProgress(
-                      total: mission.target,
-                      filled: progress,
-                      color: claimed ? C.successFill : C.accent,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                  children: [
+                    Expanded(
+                      child: Text(
+                        mission.description.of(app.lang),
+                        style: T.body.copyWith(fontWeight: FontWeight.w600),
+                      ),
                     ),
-                  ),
-                  const SizedBox(width: Sp.m),
-                  Text('$progress/${mission.target}', style: T.subhead.copyWith(fontFeatures: T.tabular)),
-                ],
-              ),
-              const SizedBox(height: Sp.m),
-              AnimatedSwitcher(
-                duration: reducedMotion(context) ? Duration.zero : Motion.medium,
-                switchInCurve: Motion.decelerate,
-                layoutBuilder: (current, previous) =>
-                    Stack(alignment: Alignment.centerLeft, children: [...previous, if (current != null) current]),
-                child: app.canClaimMission
-                    ? SecondaryButton(
-                        key: const ValueKey('claim'),
-                        label: s.claimReward,
-                        icon: Icons.redeem_outlined,
-                        onPressed: () {
-                          Fx.reward(context);
-                          app.claimMission();
-                        },
-                      )
-                    : claimed
-                        ? Row(
+                    const SizedBox(width: Sp.s),
+                    // TILIK reflects today's mission: ready to claim, done, or still going.
+                    TilikView(
+                      expression:
+                          claimed
+                              ? TilikExpression.proud
+                              : app.canClaimMission
+                              ? TilikExpression.celebrating
+                              : TilikExpression.idle,
+                      height: 56,
+                    ),
+                  ],
+                ),
+                const SizedBox(height: Sp.m),
+                Row(
+                  children: [
+                    Expanded(
+                      child: SegmentedProgress(
+                        total: mission.target,
+                        filled: progress,
+                        color: claimed ? C.successFill : C.accent,
+                      ),
+                    ),
+                    const SizedBox(width: Sp.m),
+                    Text('$progress/${mission.target}', style: T.subhead.copyWith(fontFeatures: T.tabular)),
+                  ],
+                ),
+                const SizedBox(height: Sp.m),
+                AnimatedSwitcher(
+                  duration: reducedMotion(context) ? Duration.zero : Motion.medium,
+                  switchInCurve: Motion.decelerate,
+                  layoutBuilder:
+                      (current, previous) =>
+                          Stack(alignment: Alignment.centerLeft, children: [...previous, if (current != null) current]),
+                  child:
+                      app.canClaimMission
+                          ? SecondaryButton(
+                            key: const ValueKey('claim'),
+                            label: s.claimReward,
+                            icon: Icons.redeem_outlined,
+                            onPressed: () {
+                              Fx.reward(context);
+                              app.claimMission();
+                            },
+                          )
+                          : claimed
+                          ? Row(
                             key: const ValueKey('claimed'),
                             children: [
                               const AnimatedCheck(size: 18),
                               const SizedBox(width: 6),
-                              Text(s.rewardClaimed, style: T.footnote.copyWith(color: C.ink, fontWeight: FontWeight.w700)),
+                              Text(
+                                s.rewardClaimed,
+                                style: T.footnote.copyWith(color: C.ink, fontWeight: FontWeight.w700),
+                              ),
                             ],
                           )
-                        : Text(
+                          : Text(
                             s.rewardPending,
                             key: const ValueKey('pending'),
                             style: T.footnote.copyWith(color: C.ink),
                           ),
-              ),
-            ],
-          ),
+                ),
+              ],
+            ),
           ),
         ),
       ],
@@ -349,19 +363,19 @@ class _Stats extends StatelessWidget {
     // Each figure rolls up from zero the first time Home appears, then to new
     // values as the player progresses.
     Widget stat(int value, String Function(int) fmt, String label) => Expanded(
-          child: Semantics(
-            label: '${fmt(value)} $label',
-            excludeSemantics: true,
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                CountUp(value: value, from: 0, style: T.stat, format: fmt, delay: const Duration(milliseconds: 200)),
-                const SizedBox(height: 2),
-                Text(label, style: T.footnote),
-              ],
-            ),
-          ),
-        );
+      child: Semantics(
+        label: '${fmt(value)} $label',
+        excludeSemantics: true,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            CountUp(value: value, from: 0, style: T.stat, format: fmt, delay: const Duration(milliseconds: 200)),
+            const SizedBox(height: 2),
+            Text(label, style: T.footnote),
+          ],
+        ),
+      ),
+    );
     const divider = SizedBox(height: 44, child: VerticalDivider(width: Sp.xl, thickness: Stroke.line, color: C.ink));
     return Column(
       children: [

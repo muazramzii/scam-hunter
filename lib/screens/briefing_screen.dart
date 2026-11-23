@@ -55,79 +55,80 @@ class BriefingScreen extends StatelessWidget {
 
   List<Widget> _sections(BuildContext context, AppLocalizations s, Lang lang, List<String> steps) {
     return [
-          LargeTitle(scamCase.title.of(lang), padding: const EdgeInsets.fromLTRB(Sp.gutter, Sp.s, Sp.gutter, Sp.m)),
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: Sp.gutter),
-            child: Row(
-              children: [
-                Icon(scamCase.category.icon, size: 16, color: C.ink),
-                const SizedBox(width: 6),
-                Flexible(
-                  child: Text(scamCase.category.label.of(lang), style: T.footnote.copyWith(color: C.ink, fontWeight: FontWeight.w700)),
-                ),
-                const SizedBox(width: Sp.l),
-                DifficultyMeter(difficulty: scamCase.difficulty, label: difficultyLabel(s, scamCase.difficulty)),
-              ],
+      LargeTitle(scamCase.title.of(lang), padding: const EdgeInsets.fromLTRB(Sp.gutter, Sp.s, Sp.gutter, Sp.m)),
+      Padding(
+        padding: const EdgeInsets.symmetric(horizontal: Sp.gutter),
+        child: Row(
+          children: [
+            Icon(scamCase.category.icon, size: 16, color: C.ink),
+            const SizedBox(width: 6),
+            Flexible(
+              child: Text(
+                scamCase.category.label.of(lang),
+                style: T.footnote.copyWith(color: C.ink, fontWeight: FontWeight.w700),
+              ),
+            ),
+            const SizedBox(width: Sp.l),
+            DifficultyMeter(difficulty: scamCase.difficulty, label: difficultyLabel(s, scamCase.difficulty)),
+          ],
+        ),
+      ),
+      SectionHeading(s.background),
+      _Prose(scamCase.background.of(lang)),
+      SectionHeading(s.objective),
+      // The instruction the player carries into the case: the page's one panel.
+      Padding(
+        padding: const EdgeInsets.symmetric(horizontal: Sp.gutter - 4),
+        child: InkPanel(
+          color: C.sky,
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              const Icon(Icons.search_rounded, color: C.ink, size: 24),
+              const SizedBox(width: Sp.m),
+              Expanded(child: Text(scamCase.objective.of(lang), style: T.body.copyWith(fontWeight: FontWeight.w600))),
+            ],
+          ),
+        ),
+      ),
+      if (storyFor(scamCase.id).isNotEmpty)
+        Padding(
+          padding: const EdgeInsets.fromLTRB(Sp.gutter - 8, Sp.s, Sp.gutter, 0),
+          child: Align(
+            alignment: Alignment.centerLeft,
+            child: TextButton.icon(
+              onPressed: () {
+                Fx.tap(context);
+                Navigator.of(context).push(appRoute(context, StoryIntroScreen(scamCase: scamCase, replay: true)));
+              },
+              icon: const Icon(Icons.auto_stories_outlined, size: 20, color: C.ink),
+              label: Text(s.storyReplay, style: T.subhead.copyWith(color: C.ink, fontWeight: FontWeight.w700)),
             ),
           ),
-          SectionHeading(s.background),
-          _Prose(scamCase.background.of(lang)),
-          SectionHeading(s.objective),
-          // The instruction the player carries into the case: the page's one panel.
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: Sp.gutter - 4),
-            child: InkPanel(
-              color: C.sky,
-              child: Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  const Icon(Icons.search_rounded, color: C.ink, size: 24),
-                  const SizedBox(width: Sp.m),
-                  Expanded(
-                    child: Text(scamCase.objective.of(lang), style: T.body.copyWith(fontWeight: FontWeight.w600)),
-                  ),
-                ],
-              ),
-            ),
-          ),
-          if (storyFor(scamCase.id).isNotEmpty)
-            Padding(
-              padding: const EdgeInsets.fromLTRB(Sp.gutter - 8, Sp.s, Sp.gutter, 0),
-              child: Align(
-                alignment: Alignment.centerLeft,
-                child: TextButton.icon(
-                  onPressed: () {
-                    Fx.tap(context);
-                    Navigator.of(context).push(appRoute(context, StoryIntroScreen(scamCase: scamCase, replay: true)));
-                  },
-                  icon: const Icon(Icons.auto_stories_outlined, size: 20, color: C.ink),
-                  label: Text(s.storyReplay, style: T.subhead.copyWith(color: C.ink, fontWeight: FontWeight.w700)),
+        ),
+      SectionHeading(s.howToPlay),
+      for (final (i, step) in steps.indexed)
+        Padding(
+          padding: const EdgeInsets.fromLTRB(Sp.gutter, 0, Sp.gutter, Sp.l),
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Container(
+                width: 28,
+                height: 28,
+                alignment: Alignment.center,
+                decoration: BoxDecoration(
+                  color: C.accent,
+                  shape: BoxShape.circle,
+                  border: Border.all(color: C.ink, width: Stroke.line),
                 ),
+                child: Text('${i + 1}', style: T.title2.copyWith(fontSize: 14)),
               ),
-            ),
-          SectionHeading(s.howToPlay),
-          for (final (i, step) in steps.indexed)
-            Padding(
-              padding: const EdgeInsets.fromLTRB(Sp.gutter, 0, Sp.gutter, Sp.l),
-              child: Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Container(
-                    width: 28,
-                    height: 28,
-                    alignment: Alignment.center,
-                    decoration: BoxDecoration(
-                      color: C.accent,
-                      shape: BoxShape.circle,
-                      border: Border.all(color: C.ink, width: Stroke.line),
-                    ),
-                    child: Text('${i + 1}', style: T.title2.copyWith(fontSize: 14)),
-                  ),
-                  const SizedBox(width: Sp.m),
-                  Expanded(child: Text(step, style: T.callout.copyWith(color: C.ink))),
-                ],
-              ),
-            ),
+              const SizedBox(width: Sp.m),
+              Expanded(child: Text(step, style: T.callout.copyWith(color: C.ink))),
+            ],
+          ),
+        ),
     ];
   }
 }
@@ -138,9 +139,6 @@ class _Prose extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: Sp.gutter),
-      child: Text(text, style: T.body),
-    );
+    return Padding(padding: const EdgeInsets.symmetric(horizontal: Sp.gutter), child: Text(text, style: T.body));
   }
 }

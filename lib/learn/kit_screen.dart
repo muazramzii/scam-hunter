@@ -33,7 +33,9 @@ class KitScreen extends StatelessWidget {
                 children: [
                   Row(
                     children: [
-                      Expanded(child: Semantics(header: true, child: Text(kitEmergencyTitle.of(lang), style: T.title1))),
+                      Expanded(
+                        child: Semantics(header: true, child: Text(kitEmergencyTitle.of(lang), style: T.title1)),
+                      ),
                       const TilikView(expression: TilikExpression.encouraging, height: 64),
                     ],
                   ),
@@ -56,7 +58,12 @@ class KitScreen extends StatelessWidget {
                             child: Text('${i + 1}', style: T.title2.copyWith(fontSize: 13)),
                           ),
                           const SizedBox(width: Sp.m),
-                          Expanded(child: Text(step.of(lang), style: T.callout.copyWith(color: C.ink, fontWeight: FontWeight.w600))),
+                          Expanded(
+                            child: Text(
+                              step.of(lang),
+                              style: T.callout.copyWith(color: C.ink, fontWeight: FontWeight.w600),
+                            ),
+                          ),
                         ],
                       ),
                     ),

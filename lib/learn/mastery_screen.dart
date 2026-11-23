@@ -41,7 +41,8 @@ class MasteryScreen extends StatelessWidget {
               padding: const EdgeInsets.fromLTRB(Sp.gutter, Sp.l, Sp.gutter, Sp.l),
               child: Semantics(
                 container: true,
-                label: '${r.group.name.of(lang)}. ${r.level.label.of(lang)}. ${s.masteryDetail(r.average, r.solved, r.cases.length)}',
+                label:
+                    '${r.group.name.of(lang)}. ${r.level.label.of(lang)}. ${s.masteryDetail(r.average, r.solved, r.cases.length)}',
                 child: ExcludeSemantics(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -51,14 +52,21 @@ class MasteryScreen extends StatelessWidget {
                           Icon(r.group.icon, size: 22, color: C.ink),
                           const SizedBox(width: Sp.m),
                           Expanded(child: Text(r.group.name.of(lang), style: T.headline)),
-                          Text(r.level.label.of(lang), style: T.subhead.copyWith(color: C.ink, fontWeight: FontWeight.w700)),
+                          Text(
+                            r.level.label.of(lang),
+                            style: T.subhead.copyWith(color: C.ink, fontWeight: FontWeight.w700),
+                          ),
                         ],
                       ),
                       const SizedBox(height: Sp.m),
                       ProgressLine(value: r.average / 100),
                       const SizedBox(height: Sp.s),
-                      Text(s.masteryDetail(r.average, r.solved, r.cases.length), style: T.footnote.copyWith(fontFeatures: T.tabular)),
-                      if (r.accuracy != null) Text(s.masteryAccuracy(r.accuracy!), style: T.footnote.copyWith(fontFeatures: T.tabular)),
+                      Text(
+                        s.masteryDetail(r.average, r.solved, r.cases.length),
+                        style: T.footnote.copyWith(fontFeatures: T.tabular),
+                      ),
+                      if (r.accuracy != null)
+                        Text(s.masteryAccuracy(r.accuracy!), style: T.footnote.copyWith(fontFeatures: T.tabular)),
                     ],
                   ),
                 ),

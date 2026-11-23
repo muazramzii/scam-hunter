@@ -228,7 +228,8 @@ class AppLocalizationsMs extends AppLocalizations {
   }
 
   @override
-  String get instructionIdle => 'Ketik apa-apa yang kelihatan mencurigakan, atau yang menunjukkan mesej ini boleh dipercayai.';
+  String get instructionIdle =>
+      'Ketik apa-apa yang kelihatan mencurigakan, atau yang menunjukkan mesej ini boleh dipercayai.';
 
   @override
   String get redFlag => 'Tanda amaran';
@@ -298,7 +299,8 @@ class AppLocalizationsMs extends AppLocalizations {
   String get yourEvidence => 'Bukti yang anda tandakan';
 
   @override
-  String get noEvidenceYet => 'Belum ada bukti ditandakan. Anda masih boleh membuat keputusan, atau kembali untuk menyiasat.';
+  String get noEvidenceYet =>
+      'Belum ada bukti ditandakan. Anda masih boleh membuat keputusan, atau kembali untuk menyiasat.';
 
   @override
   String get verdictQuestion => 'Scam atau sah?';
@@ -419,7 +421,8 @@ class AppLocalizationsMs extends AppLocalizations {
   String get backHome => 'Kembali ke utama';
 
   @override
-  String get disclaimer => 'Scam Hunter ialah bahan pendidikan dan bukan pengganti laporan kepada pihak berkuasa. Jika anda telah menjadi mangsa, hubungi bank anda dan National Scam Response Centre (NSRC) di talian 997 dengan segera.';
+  String get disclaimer =>
+      'Scam Hunter ialah bahan pendidikan dan bukan pengganti laporan kepada pihak berkuasa. Jika anda telah menjadi mangsa, hubungi bank anda dan National Scam Response Centre (NSRC) di talian 997 dengan segera.';
 
   @override
   String get profileTitle => 'Profil';
@@ -518,7 +521,8 @@ class AppLocalizationsMs extends AppLocalizations {
   String get resetConfirmTitle => 'Set semula semua kemajuan?';
 
   @override
-  String get resetConfirmBody => 'XP, syiling, avatar, pencapaian dan rekod kes akan dipadam. Bahasa dan nama samaran dikekalkan. Tindakan ini tidak boleh dibatalkan.';
+  String get resetConfirmBody =>
+      'XP, syiling, avatar, pencapaian dan rekod kes akan dipadam. Bahasa dan nama samaran dikekalkan. Tindakan ini tidak boleh dibatalkan.';
 
   @override
   String get reset => 'Set semula';
@@ -529,13 +533,15 @@ class AppLocalizationsMs extends AppLocalizations {
   }
 
   @override
-  String get aboutBody => 'Scam Hunter mengajar cara mengenal pasti penipuan dalam talian melalui kes simulasi. Semua nama, nombor, pautan dan syarikat dalam permainan ini adalah rekaan.';
+  String get aboutBody =>
+      'Scam Hunter mengajar cara mengenal pasti penipuan dalam talian melalui kes simulasi. Semua nama, nombor, pautan dan syarikat dalam permainan ini adalah rekaan.';
 
   @override
   String get privacyTitle => 'Privasi';
 
   @override
-  String get privacyNote => 'Semua data disimpan dalam peranti anda sahaja. Aplikasi ini tidak mengumpul atau menghantar maklumat peribadi.';
+  String get privacyNote =>
+      'Semua data disimpan dalam peranti anda sahaja. Aplikasi ini tidak mengumpul atau menghantar maklumat peribadi.';
 
   @override
   String get licences => 'Lesen sumber terbuka';
@@ -623,7 +629,8 @@ class AppLocalizationsMs extends AppLocalizations {
   String get quickScanTitle => 'Imbasan Pantas';
 
   @override
-  String get quickScanSub => '3 mesej pendek daripada kes yang anda sudah selesaikan. Ketepatan lebih penting daripada kelajuan.';
+  String get quickScanSub =>
+      '3 mesej pendek daripada kes yang anda sudah selesaikan. Ketepatan lebih penting daripada kelajuan.';
 
   @override
   String get quickScanLocked => 'Selesaikan satu kes dahulu untuk membuka Imbasan Pantas.';
@@ -735,7 +742,8 @@ class AppLocalizationsMs extends AppLocalizations {
   String get masterySub => 'Skor anda mengikut jenis scam.';
 
   @override
-  String get masteryFootnote => 'Ini ringkasan skor anda sendiri, bukan ukuran saintifik. Nombor itu ialah purata skor terbaik anda bagi kes dalam kumpulan itu, dan kes yang belum dimainkan dikira 0.';
+  String get masteryFootnote =>
+      'Ini ringkasan skor anda sendiri, bukan ukuran saintifik. Nombor itu ialah purata skor terbaik anda bagi kes dalam kumpulan itu, dan kes yang belum dimainkan dikira 0.';
 
   @override
   String masteryDetail(int avg, int solved, int total) {
@@ -788,7 +796,8 @@ class AppLocalizationsMs extends AppLocalizations {
   String get tacticSpot => 'Cara mengenalinya';
 
   @override
-  String get anatomyIntro => 'Penipu memakai beberapa helah yang sama berulang kali. Kenali polanya, bukan hanya satu contoh.';
+  String get anatomyIntro =>
+      'Penipu memakai beberapa helah yang sama berulang kali. Kenali polanya, bukan hanya satu contoh.';
 
   @override
   String anatomyCases(String cases) {
@@ -820,10 +829,12 @@ class AppLocalizationsMs extends AppLocalizations {
   String get challengeTitle => 'Cabaran Detektif';
 
   @override
-  String get challengeSub => '5 kes secara rawak daripada kes yang anda sudah selesaikan. Skor dan rentetan disimpan pada telefon ini.';
+  String get challengeSub =>
+      '5 kes secara rawak daripada kes yang anda sudah selesaikan. Skor dan rentetan disimpan pada telefon ini.';
 
   @override
-  String get challengeLocked => 'Selesaikan sekurang-kurangnya 2 kes dahulu, termasuk bagi yang sah, untuk membuka Cabaran Detektif.';
+  String get challengeLocked =>
+      'Selesaikan sekurang-kurangnya 2 kes dahulu, termasuk bagi yang sah, untuk membuka Cabaran Detektif.';
 
   @override
   String get challengeStart => 'Mula cabaran';
@@ -874,7 +885,8 @@ class AppLocalizationsMs extends AppLocalizations {
   String get challengeNoRewards => 'Cabaran Detektif tidak memberi XP atau syiling, supaya kes pertama tetap bermakna.';
 
   @override
-  String get challengeRules => 'Setiap kes: 1 mata untuk keputusan yang tepat dan 1 mata untuk tindakan paling selamat. Kes dengan kedua-duanya tepat menambah rentetan.';
+  String get challengeRules =>
+      'Setiap kes: 1 mata untuk keputusan yang tepat dan 1 mata untuk tindakan paling selamat. Kes dengan kedua-duanya tepat menambah rentetan.';
 
   @override
   String get challengeCaseExplain => 'Kenapa';

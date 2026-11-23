@@ -64,16 +64,16 @@ class _TacticBlock extends StatelessWidget {
     final lang = context.app.lang;
     final seen = [for (final id in clueIds) scamCase.clue(id).label.of(lang)].join(' · ');
     Widget part(String heading, String body) => Padding(
-          padding: const EdgeInsets.only(top: Sp.s),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(heading, style: T.caption.copyWith(color: C.ink, fontWeight: FontWeight.w700)),
-              const SizedBox(height: 2),
-              Text(body, style: T.callout.copyWith(fontSize: 15)),
-            ],
-          ),
-        );
+      padding: const EdgeInsets.only(top: Sp.s),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(heading, style: T.caption.copyWith(color: C.ink, fontWeight: FontWeight.w700)),
+          const SizedBox(height: 2),
+          Text(body, style: T.callout.copyWith(fontSize: 15)),
+        ],
+      ),
+    );
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [

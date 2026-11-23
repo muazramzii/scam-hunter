@@ -26,7 +26,14 @@ import 'package:scam_hunter/ui/components.dart';
 import 'package:scam_hunter/ui/verdict_choice.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-CaseResult _result(ScamCase c, {int found = -1, bool verdict = true, ActionQuality action = ActionQuality.best, int hints = 0, int flags = 0}) {
+CaseResult _result(
+  ScamCase c, {
+  int found = -1,
+  bool verdict = true,
+  ActionQuality action = ActionQuality.best,
+  int hints = 0,
+  int flags = 0,
+}) {
   final n = found < 0 ? c.clues.length : found;
   final b = scoreAttempt(
     scamCase: c,
@@ -48,14 +55,14 @@ CaseResult _result(ScamCase c, {int found = -1, bool verdict = true, ActionQuali
 }
 
 Widget _harness(AppState state, Widget child) => AppScope(
-      state: state,
-      child: MaterialApp(
-        localizationsDelegates: AppLocalizations.localizationsDelegates,
-        supportedLocales: AppLocalizations.supportedLocales,
-        locale: Locale(state.lang.code),
-        home: child,
-      ),
-    );
+  state: state,
+  child: MaterialApp(
+    localizationsDelegates: AppLocalizations.localizationsDelegates,
+    supportedLocales: AppLocalizations.supportedLocales,
+    locale: Locale(state.lang.code),
+    home: child,
+  ),
+);
 
 Future<void> _settle(WidgetTester tester) async {
   tester.view.physicalSize = const Size(1080, 2340);
@@ -70,10 +77,12 @@ Future<void> _reveal(WidgetTester tester, Finder f) async {
 }
 
 Map<String, Object> _solved(List<String> ids) => {
-      'lang': 'en',
-      'onboarded': true,
-      'progress': jsonEncode({for (final id in ids) id: {'b': 80, 's': 2, 'c': true, 'a': 1}}),
-    };
+  'lang': 'en',
+  'onboarded': true,
+  'progress': jsonEncode({
+    for (final id in ids) id: {'b': 80, 's': 2, 'c': true, 'a': 1},
+  }),
+};
 
 void main() {
   setUp(() => SharedPreferences.setMockInitialValues({}));
@@ -91,7 +100,9 @@ void main() {
         'xp': 150,
         'coins': 40,
         'onboarded': true,
-        'progress': jsonEncode({'parcel_01': {'b': 55, 's': 1, 'c': true, 'a': 1}}),
+        'progress': jsonEncode({
+          'parcel_01': {'b': 55, 's': 1, 'c': true, 'a': 1},
+        }),
         'achievements': ['firstCase'],
       });
       final app = await AppState.load();
@@ -205,7 +216,11 @@ void main() {
     test('damaged attempt details become null, not a crash', () {
       expect(LastAttempt.fromJson('x'), isNull);
       expect(LastAttempt.fromJson({'f': 'not a list'}), isNull);
-      final ok = LastAttempt.fromJson({'f': ['a', 3, null], 'x': 'bad', 'v': true});
+      final ok = LastAttempt.fromJson({
+        'f': ['a', 3, null],
+        'x': 'bad',
+        'v': true,
+      });
       expect(ok!.foundClueIds, ['a']);
       expect(ok.falseFlags, 0);
       expect(CaseProgress.fromJson({'b': 'x', 'l': 5}).last, isNull);
@@ -271,7 +286,10 @@ void main() {
     });
 
     test('it covers every topic the blueprint asks for', () {
-      expect(kitGuides.map((g) => g.id), containsAll(['links', 'otp', 'verify', 'apk', 'mule', 'after', 'evidence', 'report']));
+      expect(
+        kitGuides.map((g) => g.id),
+        containsAll(['links', 'otp', 'verify', 'apk', 'mule', 'after', 'evidence', 'report']),
+      );
     });
 
     test('the emergency steps name NSRC 997 in both languages', () {
@@ -312,11 +330,23 @@ void main() {
 
     test('the average is the mean of best scores, with unplayed cases as 0', () {
       CaseProgress p(ScamCase c) => switch (c.id) {
-            'legit_06' => const CaseProgress(bestScore: 90, completed: true, attempts: 2, judgedAttempts: 2, correctVerdicts: 1),
-            'interview_10' => const CaseProgress(bestScore: 50, completed: true, attempts: 1, judgedAttempts: 1, correctVerdicts: 1),
-            'parcel_01' => const CaseProgress(bestScore: 80, completed: true, attempts: 1),
-            _ => const CaseProgress(),
-          };
+        'legit_06' => const CaseProgress(
+          bestScore: 90,
+          completed: true,
+          attempts: 2,
+          judgedAttempts: 2,
+          correctVerdicts: 1,
+        ),
+        'interview_10' => const CaseProgress(
+          bestScore: 50,
+          completed: true,
+          attempts: 1,
+          judgedAttempts: 1,
+          correctVerdicts: 1,
+        ),
+        'parcel_01' => const CaseProgress(bestScore: 80, completed: true, attempts: 1),
+        _ => const CaseProgress(),
+      };
       final rows = {for (final r in masteryRows(p)) r.group: r};
       expect(rows[MasteryGroup.legit]!.average, 70);
       expect(rows[MasteryGroup.legit]!.solved, 2);
@@ -392,7 +422,8 @@ void main() {
 
     test('the picked rounds are deterministic for a seed and always include a genuine case', () {
       final solved = [...allCases];
-      List<String> ids(int seed) => pickQuickScanRounds(solved, math.Random(seed), count: 5).map((r) => r.scamCase.id).toList();
+      List<String> ids(int seed) =>
+          pickQuickScanRounds(solved, math.Random(seed), count: 5).map((r) => r.scamCase.id).toList();
       expect(ids(7), ids(7));
       for (var seed = 0; seed < 40; seed++) {
         final rounds = pickQuickScanRounds(solved, math.Random(seed), count: 5);
@@ -409,14 +440,21 @@ void main() {
       SharedPreferences.setMockInitialValues(_solved(['parcel_01', 'legit_06']));
       final app = await AppState.load();
       final xp = app.xp, coins = app.coins, solved = app.casesCompleted, stars = app.progressFor(allCases.first).stars;
-      final first = app.recordChallenge(scoreChallenge(List.filled(5, const RoundOutcome(verdictCorrect: true, actionBest: false))));
+      final first = app.recordChallenge(
+        scoreChallenge(List.filled(5, const RoundOutcome(verdictCorrect: true, actionBest: false))),
+      );
       expect(first, isTrue);
-      final lower = app.recordChallenge(scoreChallenge(List.filled(5, const RoundOutcome(verdictCorrect: false, actionBest: false))));
+      final lower = app.recordChallenge(
+        scoreChallenge(List.filled(5, const RoundOutcome(verdictCorrect: false, actionBest: false))),
+      );
       expect(lower, isFalse);
       expect(app.challenge.runs, 2);
       expect(app.challenge.bestPercent, 50);
       expect(app.challenge.lastPercent, 0);
-      expect([app.xp, app.coins, app.casesCompleted, app.progressFor(allCases.first).stars], [xp, coins, solved, stars]);
+      expect(
+        [app.xp, app.coins, app.casesCompleted, app.progressFor(allCases.first).stars],
+        [xp, coins, solved, stars],
+      );
       await Future<void>.delayed(const Duration(milliseconds: 20));
       expect((await AppState.load()).challenge.bestPercent, 50);
     });
@@ -483,7 +521,11 @@ void main() {
       expect(value(), isTrue);
       expect(semOf(tester, 'Scam').hasFlag(SemanticsFlag.isSelected), isTrue);
       expect(semOf(tester, 'Legit').hasFlag(SemanticsFlag.isSelected), isFalse);
-      expect(find.byIcon(Icons.check_rounded), findsOneWidget, reason: 'the selection shows a check, not only a colour');
+      expect(
+        find.byIcon(Icons.check_rounded),
+        findsOneWidget,
+        reason: 'the selection shows a check, not only a colour',
+      );
 
       await tester.tap(verdictSide('Legit'));
       await tester.pumpAndSettle();
@@ -524,7 +566,12 @@ void main() {
         await tester.sendKeyEvent(LogicalKeyboardKey.tab);
         await tester.pump();
         final ctx = FocusManager.instance.primaryFocus?.context;
-        inside = ctx != null && find.ancestor(of: find.byElementPredicate((e) => e == ctx), matching: find.byType(VerdictChoice)).evaluate().isNotEmpty;
+        inside =
+            ctx != null &&
+            find
+                .ancestor(of: find.byElementPredicate((e) => e == ctx), matching: find.byType(VerdictChoice))
+                .evaluate()
+                .isNotEmpty;
       }
       expect(inside, isTrue, reason: 'keyboard focus never reached the verdict choice');
       await tester.sendKeyEvent(LogicalKeyboardKey.enter);
@@ -554,7 +601,11 @@ void main() {
       await tester.pumpAndSettle();
 
       for (final label in ['Home', 'Cases', 'Learn', 'Profile']) {
-        expect(find.descendant(of: find.byType(NavigationBar), matching: find.text(label)), findsOneWidget, reason: label);
+        expect(
+          find.descendant(of: find.byType(NavigationBar), matching: find.text(label)),
+          findsOneWidget,
+          reason: label,
+        );
       }
       await tester.tap(find.descendant(of: find.byType(NavigationBar), matching: find.text('Learn')));
       await tester.pumpAndSettle();
@@ -601,8 +652,9 @@ void main() {
 
     testWidgets('the journal lists only finished cases and matches what was played', (tester) async {
       await _settle(tester);
-      final state = await AppState.load()
-        ..setLang(Lang.en);
+      final state =
+          await AppState.load()
+            ..setLang(Lang.en);
       final c = allCases.first;
       state.submitResult(c, _result(c, found: 2, flags: 2, hints: 1, verdict: false, action: ActionQuality.okay));
 
@@ -623,7 +675,9 @@ void main() {
       expect(find.text('Safety lessons'), findsOneWidget);
     });
 
-    testWidgets('a case played before V2 shows a note and all of its evidence instead of invented details', (tester) async {
+    testWidgets('a case played before V2 shows a note and all of its evidence instead of invented details', (
+      tester,
+    ) async {
       await _settle(tester);
       SharedPreferences.setMockInitialValues(_solved(['job_02']));
       final state = await AppState.load();
@@ -640,14 +694,17 @@ void main() {
   group('result screen tactics', () {
     Future<void> pumpResult(WidgetTester tester, ScamCase c) async {
       await _settle(tester);
-      final state = await AppState.load()
-        ..setLang(Lang.en);
+      final state =
+          await AppState.load()
+            ..setLang(Lang.en);
       final result = _result(c);
       final reward = state.submitResult(c, result);
-      await tester.pumpWidget(_harness(
-        state,
-        ResultScreen(scamCase: c, result: result, reward: reward, foundOrder: result.foundClueIds.toList()),
-      ));
+      await tester.pumpWidget(
+        _harness(
+          state,
+          ResultScreen(scamCase: c, result: result, reward: reward, foundOrder: result.foundClueIds.toList()),
+        ),
+      );
       await tester.pump(const Duration(seconds: 3));
     }
 
@@ -677,4 +734,3 @@ void main() {
     });
   });
 }
-

@@ -87,27 +87,31 @@ class _SegTextState extends State<SegText> with SingleTickerProviderStateMixin {
         final spans = <InlineSpan>[];
         for (var i = 0; i < widget.segs.length; i++) {
           final seg = widget.segs[i];
-          spans.add(TextSpan(
-            text: seg.text.of(scope.lang),
-            recognizer: _recognizer(seg, scope.onSegTap),
-            style: _styleFor(seg, c),
-          ));
+          spans.add(
+            TextSpan(
+              text: seg.text.of(scope.lang),
+              recognizer: _recognizer(seg, scope.onSegTap),
+              style: _styleFor(seg, c),
+            ),
+          );
           // The pin goes after the last segment of a found clue.
           final clueId = seg.clue;
           final lastOfClue = clueId != null && (i == widget.segs.length - 1 || widget.segs[i + 1].clue != clueId);
           if (clueId != null && lastOfClue && c.isFound(clueId)) {
-            spans.add(WidgetSpan(
-              alignment: PlaceholderAlignment.middle,
-              child: Padding(
-                padding: const EdgeInsets.only(left: 3, right: 4),
-                child: EvidencePin(
-                  number: c.numberOf(clueId),
-                  kind: c.scamCase.clue(clueId).kind,
-                  size: 18,
-                  animate: c.latestClueId == clueId,
+            spans.add(
+              WidgetSpan(
+                alignment: PlaceholderAlignment.middle,
+                child: Padding(
+                  padding: const EdgeInsets.only(left: 3, right: 4),
+                  child: EvidencePin(
+                    number: c.numberOf(clueId),
+                    kind: c.scamCase.clue(clueId).kind,
+                    size: 18,
+                    animate: c.latestClueId == clueId,
+                  ),
                 ),
               ),
-            ));
+            );
           }
         }
         return Text.rich(TextSpan(style: base, children: spans), textAlign: widget.textAlign);
@@ -117,9 +121,10 @@ class _SegTextState extends State<SegText> with SingleTickerProviderStateMixin {
 
   TextStyle? _styleFor(Seg seg, InvestigationController c) {
     final clueId = seg.clue;
-    final linkStyle = seg.isLink && !widget.onDark
-        ? const TextStyle(color: _link, decoration: TextDecoration.underline, decorationColor: _link)
-        : null;
+    final linkStyle =
+        seg.isLink && !widget.onDark
+            ? const TextStyle(color: _link, decoration: TextDecoration.underline, decorationColor: _link)
+            : null;
     if (clueId != null && c.isFound(clueId)) {
       final kind = c.scamCase.clue(clueId).kind;
       final t = c.latestClueId == clueId ? _flash.value : 1.0;
@@ -180,7 +185,12 @@ class _SegButton extends StatelessWidget {
               padding: const EdgeInsets.symmetric(horizontal: 26, vertical: 13),
               child: Text(
                 seg.text.of(scope.lang),
-                style: const TextStyle(fontFamily: 'Inter', color: Colors.white, fontWeight: FontWeight.w600, fontSize: 15),
+                style: const TextStyle(
+                  fontFamily: 'Inter',
+                  color: Colors.white,
+                  fontWeight: FontWeight.w600,
+                  fontSize: 15,
+                ),
               ),
             ),
           ),
@@ -226,7 +236,13 @@ class BlockView extends StatelessWidget {
             block.segs,
             onDark: true,
             textAlign: TextAlign.center,
-            style: const TextStyle(fontFamily: 'Inter', fontSize: 14.5, fontWeight: FontWeight.w700, color: Colors.white, letterSpacing: 0.4),
+            style: const TextStyle(
+              fontFamily: 'Inter',
+              fontSize: 14.5,
+              fontWeight: FontWeight.w700,
+              color: Colors.white,
+              letterSpacing: 0.4,
+            ),
           ),
         );
     }
@@ -235,16 +251,16 @@ class BlockView extends StatelessWidget {
 
 /// Page content settles in top to bottom the first time it is shown.
 List<Widget> _blocks(List<Block> blocks, {required bool animateIn}) => [
-      for (final (i, b) in blocks.indexed) ...[
-        Reveal(
-          enabled: animateIn,
-          delay: Duration(milliseconds: 120 + math.min(i * 45, 360)),
-          offset: const Offset(0, 8),
-          child: BlockView(b),
-        ),
-        const SizedBox(height: 14),
-      ],
-    ];
+  for (final (i, b) in blocks.indexed) ...[
+    Reveal(
+      enabled: animateIn,
+      delay: Duration(milliseconds: 120 + math.min(i * 45, 360)),
+      offset: const Offset(0, 8),
+      child: BlockView(b),
+    ),
+    const SizedBox(height: 14),
+  ],
+];
 
 class ArtifactView extends StatelessWidget {
   const ArtifactView(this.artifact, {super.key, this.animateIn = false});
@@ -286,10 +302,7 @@ class _ChatView extends StatelessWidget {
         // Conversation header
         Container(
           padding: const EdgeInsets.fromLTRB(Sp.gutter, Sp.m, Sp.gutter, Sp.m),
-          decoration: const BoxDecoration(
-            color: C.surface,
-            border: Border(bottom: Stroke.border),
-          ),
+          decoration: const BoxDecoration(color: C.surface, border: Border(bottom: Stroke.border)),
           child: Row(
             children: [
               Container(
@@ -301,9 +314,10 @@ class _ChatView extends StatelessWidget {
                   shape: BoxShape.circle,
                   border: Border.all(color: C.ink, width: Stroke.line),
                 ),
-                child: initial == null
-                    ? const Icon(Icons.person_rounded, color: C.ink, size: 22)
-                    : Text(initial, style: T.title2.copyWith(fontSize: 18)),
+                child:
+                    initial == null
+                        ? const Icon(Icons.person_rounded, color: C.ink, size: 22)
+                        : Text(initial, style: T.title2.copyWith(fontSize: 18)),
               ),
               const SizedBox(width: Sp.m),
               Expanded(
@@ -387,12 +401,13 @@ class _Bubble extends StatelessWidget {
         children: [
           Align(
             alignment: Alignment.centerLeft,
-            child: m.incoming
-                ? SegText(m.segs, style: T.body.copyWith(fontSize: 16.5, height: 1.42))
-                : Text(
-                    m.segs.map((s) => s.text.of(lang)).join(),
-                    style: T.body.copyWith(fontSize: 16.5, height: 1.42),
-                  ),
+            child:
+                m.incoming
+                    ? SegText(m.segs, style: T.body.copyWith(fontSize: 16.5, height: 1.42))
+                    : Text(
+                      m.segs.map((s) => s.text.of(lang)).join(),
+                      style: T.body.copyWith(fontSize: 16.5, height: 1.42),
+                    ),
           ),
           if (m.time.isNotEmpty) ...[
             const SizedBox(height: 2),
@@ -408,22 +423,23 @@ class _Bubble extends StatelessWidget {
         child: Padding(
           // The last bubble of a run carries a speech tail, so it needs room below.
           padding: EdgeInsets.only(bottom: tight ? 6 : Sp.l + 4),
-          child: tight
-              ? bubble
-              : Stack(
-                  clipBehavior: Clip.none,
-                  children: [
-                    bubble,
-                    Positioned(
-                      bottom: -9,
-                      left: m.incoming ? 18 : null,
-                      right: m.incoming ? null : 18,
-                      width: 16,
-                      height: 11,
-                      child: CustomPaint(painter: _TailPainter(fill: fill, pointsLeft: m.incoming)),
-                    ),
-                  ],
-                ),
+          child:
+              tight
+                  ? bubble
+                  : Stack(
+                    clipBehavior: Clip.none,
+                    children: [
+                      bubble,
+                      Positioned(
+                        bottom: -9,
+                        left: m.incoming ? 18 : null,
+                        right: m.incoming ? null : 18,
+                        width: 16,
+                        height: 11,
+                        child: CustomPaint(painter: _TailPainter(fill: fill, pointsLeft: m.incoming)),
+                      ),
+                    ],
+                  ),
         ),
       ),
     );
@@ -445,11 +461,12 @@ class _TailPainter extends CustomPainter {
     final b = Offset(w - 1, 0);
     final tip = pointsLeft ? Offset(2, h) : Offset(w - 2, h);
     canvas.drawPath(Path()..addPolygon([a, b, tip], true), Paint()..color = fill);
-    final edge = Paint()
-      ..color = C.ink
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = Stroke.line
-      ..strokeJoin = StrokeJoin.round;
+    final edge =
+        Paint()
+          ..color = C.ink
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = Stroke.line
+          ..strokeJoin = StrokeJoin.round;
     canvas.drawPath(Path()..addPolygon(pointsLeft ? [a, tip, b] : [b, tip, a], false), edge);
   }
 
@@ -504,7 +521,11 @@ class _EmailView extends StatelessWidget {
                         style: T.footnote,
                         children: [
                           TextSpan(text: lang == Lang.ms ? 'Kepada: ' : 'To: '),
-                          WidgetSpan(alignment: PlaceholderAlignment.baseline, baseline: TextBaseline.alphabetic, child: SegText([a.to], style: T.footnote)),
+                          WidgetSpan(
+                            alignment: PlaceholderAlignment.baseline,
+                            baseline: TextBaseline.alphabetic,
+                            child: SegText([a.to], style: T.footnote),
+                          ),
                         ],
                       ),
                     ),
@@ -578,14 +599,23 @@ class _WebView extends StatelessWidget {
             child: Text(
               a.siteName.of(lang),
               textAlign: TextAlign.center,
-              style: const TextStyle(fontFamily: 'Inter', color: Color(0xFFFFD84D), fontWeight: FontWeight.w800, letterSpacing: 2, fontSize: 13),
+              style: const TextStyle(
+                fontFamily: 'Inter',
+                color: Color(0xFFFFD84D),
+                fontWeight: FontWeight.w800,
+                letterSpacing: 2,
+                fontSize: 13,
+              ),
             ),
           ),
         ],
         Container(
           color: C.surface,
           padding: const EdgeInsets.fromLTRB(Sp.gutter, Sp.xl, Sp.gutter, Sp.l),
-          child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: _blocks(a.body, animateIn: animateIn)),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: _blocks(a.body, animateIn: animateIn),
+          ),
         ),
       ],
     );

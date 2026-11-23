@@ -12,12 +12,14 @@ final _case07 = ScamCase(
   number: 7,
   category: Category.impersonation,
   difficulty: Difficulty.medium,
-  tacticClues: const {Tactic.authority: ['transfer_call', 'fake_warrant'], Tactic.fear: ['shock_claim', 'threat'], Tactic.urgency: ['threat'], Tactic.secrecy: ['secrecy']},
+  tacticClues: const {
+    Tactic.authority: ['transfer_call', 'fake_warrant'],
+    Tactic.fear: ['shock_claim', 'threat'],
+    Tactic.urgency: ['threat'],
+    Tactic.secrecy: ['secrecy'],
+  },
   title: const L('Panggilan "Pegawai Polis"', 'The "Police Officer" Call'),
-  summary: const L(
-    'Pemanggil mendakwa anda disiasat polis.',
-    'A caller says you are under police investigation.',
-  ),
+  summary: const L('Pemanggil mendakwa anda disiasat polis.', 'A caller says you are under police investigation.'),
   background: const L(
     'Puan Salmah, pesara guru, menerima panggilan pagi tadi. Selepas 7 minit, dia diminta memindahkan semua simpanannya. '
         'Anaknya sempat merakam perbualan itu dan meminta anda menelitinya.',
@@ -32,63 +34,108 @@ final _case07 = ScamCase(
     ChatArtifact(
       tabLabel: const L('Panggilan', 'Call'),
       style: ChatStyle.call,
-      contact: _same('+60 3-2xxx 4471',
-          note: const L('Nombor tempatan tidak membuktikan apa-apa. Nombor pemanggil boleh dipalsukan.',
-              'A local number proves nothing. Caller numbers can be spoofed.')),
+      contact: _same(
+        '+60 3-2xxx 4471',
+        note: const L(
+          'Nombor tempatan tidak membuktikan apa-apa. Nombor pemanggil boleh dipalsukan.',
+          'A local number proves nothing. Caller numbers can be spoofed.',
+        ),
+      ),
       contactSub: _s('Panggilan suara · 07:12', 'Voice call · 07:12'),
       dayLabel: const L('Transkrip panggilan', 'Call transcript'),
       messages: [
-        ChatMessage(segs: [
-          _s('Selamat pagi puan. ', 'Good morning, madam. ',
-              note: const L('Bersopan ialah perkara biasa. Ia bukan tanda amaran.', 'Being polite is normal. It isn\'t a warning sign.')),
-          _s('KilatPos di sini. ', 'This is KilatPos. ', note: _noteBrand),
-          _s('Parcel atas nama puan yang mengandungi 5 kad bank dan dadah telah ditahan kastam.',
+        ChatMessage(
+          segs: [
+            _s(
+              'Selamat pagi puan. ',
+              'Good morning, madam. ',
+              note: const L(
+                'Bersopan ialah perkara biasa. Ia bukan tanda amaran.',
+                'Being polite is normal. It isn\'t a warning sign.',
+              ),
+            ),
+            _s('KilatPos di sini. ', 'This is KilatPos. ', note: _noteBrand),
+            _s(
+              'Parcel atas nama puan yang mengandungi 5 kad bank dan dadah telah ditahan kastam.',
               'A parcel in your name containing 5 bank cards and drugs has been seized by customs.',
-              clue: 'shock_claim'),
-        ]),
-        ChatMessage(incoming: false, segs: [
-          _s('Saya tak hantar apa-apa parcel pun!', 'I never sent any parcel!'),
-        ]),
-        ChatMessage(segs: [
-          _s('Kalau begitu, saya sambungkan puan kepada Inspektor Rizal dari Bukit Aman sekarang.',
+              clue: 'shock_claim',
+            ),
+          ],
+        ),
+        ChatMessage(incoming: false, segs: [_s('Saya tak hantar apa-apa parcel pun!', 'I never sent any parcel!')]),
+        ChatMessage(
+          segs: [
+            _s(
+              'Kalau begitu, saya sambungkan puan kepada Inspektor Rizal dari Bukit Aman sekarang.',
               'In that case, I\'ll connect you to Inspector Rizal from police headquarters now.',
-              clue: 'transfer_call'),
-        ]),
-        ChatMessage(segs: [
-          _s('Puan disyaki terlibat dalam pengubahan wang haram. Waran tangkap akan dikeluarkan hari ini. ',
+              clue: 'transfer_call',
+            ),
+          ],
+        ),
+        ChatMessage(
+          segs: [
+            _s(
+              'Puan disyaki terlibat dalam pengubahan wang haram. Waran tangkap akan dikeluarkan hari ini. ',
               'You are suspected of money laundering. An arrest warrant will be issued today. ',
-              clue: 'threat'),
-          _s('Ini siasatan sulit. Jangan beritahu sesiapa, termasuk anak-anak puan.',
+              clue: 'threat',
+            ),
+            _s(
+              'Ini siasatan sulit. Jangan beritahu sesiapa, termasuk anak-anak puan.',
               'This is a confidential investigation. Don\'t tell anyone, including your children.',
-              clue: 'secrecy'),
-        ]),
-        ChatMessage(incoming: false, segs: [
-          _s('Ya Allah... apa saya perlu buat?', 'Oh my God... what do I have to do?'),
-        ]),
-        ChatMessage(segs: [
-          _s('Untuk membersihkan nama, pindahkan semua simpanan ke akaun selamat Bank Negara untuk disemak: 8801-xxxx-2290. ',
+              clue: 'secrecy',
+            ),
+          ],
+        ),
+        ChatMessage(
+          incoming: false,
+          segs: [_s('Ya Allah... apa saya perlu buat?', 'Oh my God... what do I have to do?')],
+        ),
+        ChatMessage(
+          segs: [
+            _s(
+              'Untuk membersihkan nama, pindahkan semua simpanan ke akaun selamat Bank Negara untuk disemak: 8801-xxxx-2290. ',
               'To clear your name, move all your savings to a central bank safe account to be checked: 8801-xxxx-2290. ',
-              clue: 'safe_account'),
-          _s('Kemudian beritahu saya kod TAC yang puan terima.', 'Then read me the TAC code you receive.', clue: 'tac_request'),
-        ]),
+              clue: 'safe_account',
+            ),
+            _s(
+              'Kemudian beritahu saya kod TAC yang puan terima.',
+              'Then read me the TAC code you receive.',
+              clue: 'tac_request',
+            ),
+          ],
+        ),
       ],
     ),
     ChatArtifact(
       tabLabel: const L('Mesej susulan', 'Follow-up'),
       style: ChatStyle.messenger,
-      contact: _s('Insp. Rizal (PDRM)', 'Insp. Rizal (Police)',
-          note: const L('Sesiapa sahaja boleh menulis pangkat dan nama pasukan pada profil.', 'Anyone can put a rank and a force name on a profile.')),
+      contact: _s(
+        'Insp. Rizal (PDRM)',
+        'Insp. Rizal (Police)',
+        note: const L(
+          'Sesiapa sahaja boleh menulis pangkat dan nama pasukan pada profil.',
+          'Anyone can put a rank and a force name on a profile.',
+        ),
+      ),
       contactSub: _same('+60 1x-xxx 5530'),
       dayLabel: const L('Hari ini', 'Today'),
       messages: [
-        ChatMessage(time: '09:31', segs: [
-          _s('[Dokumen] WARAN_TANGKAP_SALMAH.pdf', '[Document] ARREST_WARRANT_SALMAH.pdf', clue: 'fake_warrant'),
-        ]),
-        ChatMessage(time: '09:31', segs: [
-          _s('Puan ada 30 minit untuk buat pindahan. Selepas itu kes diserahkan kepada mahkamah.',
+        ChatMessage(
+          time: '09:31',
+          segs: [
+            _s('[Dokumen] WARAN_TANGKAP_SALMAH.pdf', '[Document] ARREST_WARRANT_SALMAH.pdf', clue: 'fake_warrant'),
+          ],
+        ),
+        ChatMessage(
+          time: '09:31',
+          segs: [
+            _s(
+              'Puan ada 30 minit untuk buat pindahan. Selepas itu kes diserahkan kepada mahkamah.',
               'You have 30 minutes to make the transfer. After that the case goes to court.',
-              clue: 'threat'),
-        ]),
+              clue: 'threat',
+            ),
+          ],
+        ),
       ],
     ),
   ],
@@ -171,39 +218,64 @@ final _case07 = ScamCase(
   ),
   actions: const [
     ActionOption(
-      L('Pindahkan separuh simpanan dahulu untuk menunjukkan kerjasama.', 'Move half the savings first to show cooperation.'),
+      L(
+        'Pindahkan separuh simpanan dahulu untuk menunjukkan kerjasama.',
+        'Move half the savings first to show cooperation.',
+      ),
       ActionQuality.bad,
-      L('Mana-mana jumlah yang dipindahkan akan hilang, dan scammer akan terus meminta baki.',
-          'Any amount moved is lost, and the scammer will keep asking for the rest.'),
+      L(
+        'Mana-mana jumlah yang dipindahkan akan hilang, dan scammer akan terus meminta baki.',
+        'Any amount moved is lost, and the scammer will keep asking for the rest.',
+      ),
     ),
     ActionOption(
-      L('Minta nombor badan pegawai itu sebelum membuat apa-apa.', 'Ask for the officer\'s badge number before doing anything.'),
+      L(
+        'Minta nombor badan pegawai itu sebelum membuat apa-apa.',
+        'Ask for the officer\'s badge number before doing anything.',
+      ),
       ActionQuality.okay,
-      L('Langkah yang berhati-hati, tetapi scammer mudah mereka nombor badan. Lebih selamat letak telefon dan semak sendiri.',
-          'A careful step, but scammers easily invent badge numbers. It\'s safer to hang up and check yourself.'),
+      L(
+        'Langkah yang berhati-hati, tetapi scammer mudah mereka nombor badan. Lebih selamat letak telefon dan semak sendiri.',
+        'A careful step, but scammers easily invent badge numbers. It\'s safer to hang up and check yourself.',
+      ),
     ),
     ActionOption(
-      L('Letak telefon. Hubungi sendiri balai polis berhampiran melalui nombor rasmi, beritahu keluarga, dan jangan pindahkan apa-apa wang.',
-          'Hang up. Call the nearest police station yourself using its official number, tell the family, and don\'t move any money.'),
+      L(
+        'Letak telefon. Hubungi sendiri balai polis berhampiran melalui nombor rasmi, beritahu keluarga, dan jangan pindahkan apa-apa wang.',
+        'Hang up. Call the nearest police station yourself using its official number, tell the family, and don\'t move any money.',
+      ),
       ActionQuality.best,
-      L('Tepat! Anda memutuskan kawalan scammer dan menyemak melalui saluran yang anda cari sendiri.',
-          'Exactly! You broke the scammer\'s hold and checked through a channel you found yourself.'),
+      L(
+        'Tepat! Anda memutuskan kawalan scammer dan menyemak melalui saluran yang anda cari sendiri.',
+        'Exactly! You broke the scammer\'s hold and checked through a channel you found yourself.',
+      ),
     ),
     ActionOption(
       L('Berikan kod TAC sahaja kerana itu bukan wang.', 'Give only the TAC code, since that isn\'t money.'),
       ActionQuality.bad,
-      L('Kod TAC ialah kunci untuk mengeluarkan wang anda. Dengan kod itu, scammer boleh mengosongkan akaun.',
-          'A TAC code is the key to your money. With it, the scammer can empty the account.'),
+      L(
+        'Kod TAC ialah kunci untuk mengeluarkan wang anda. Dengan kod itu, scammer boleh mengosongkan akaun.',
+        'A TAC code is the key to your money. With it, the scammer can empty the account.',
+      ),
     ),
   ],
   tips: const [
-    L('Polis dan bank tidak pernah meminta anda memindahkan wang ke "akaun selamat".',
-        'The police and banks never ask you to move money to a "safe account".'),
-    L('Siasatan sebenar tidak melarang anda memberitahu keluarga.', 'A real investigation never forbids you from telling your family.'),
-    L('Jika panggilan membuat anda takut, letak telefon dan hubungi balai polis sendiri.',
-        'If a call frightens you, hang up and call the police station yourself.'),
-    L('Jika wang sudah dipindahkan, hubungi bank dan NSRC di 997 dengan segera.',
-        'If money has already been moved, call your bank and the NSRC at 997 immediately.'),
+    L(
+      'Polis dan bank tidak pernah meminta anda memindahkan wang ke "akaun selamat".',
+      'The police and banks never ask you to move money to a "safe account".',
+    ),
+    L(
+      'Siasatan sebenar tidak melarang anda memberitahu keluarga.',
+      'A real investigation never forbids you from telling your family.',
+    ),
+    L(
+      'Jika panggilan membuat anda takut, letak telefon dan hubungi balai polis sendiri.',
+      'If a call frightens you, hang up and call the police station yourself.',
+    ),
+    L(
+      'Jika wang sudah dipindahkan, hubungi bank dan NSRC di 997 dengan segera.',
+      'If money has already been moved, call your bank and the NSRC at 997 immediately.',
+    ),
   ],
 );
 
@@ -216,7 +288,11 @@ final _case08 = ScamCase(
   number: 8,
   category: Category.romance,
   difficulty: Difficulty.medium,
-  tacticClues: const {Tactic.trust: ['fast_love', 'no_video'], Tactic.greed: ['big_gift'], Tactic.secrecy: ['isolate']},
+  tacticClues: const {
+    Tactic.trust: ['fast_love', 'no_video'],
+    Tactic.greed: ['big_gift'],
+    Tactic.secrecy: ['isolate'],
+  },
   title: const L('Cinta di Pelantar Minyak', 'Love on the Oil Rig'),
   summary: const L(
     'Kekasih dalam talian menghantar hadiah yang "tertahan".',
@@ -236,67 +312,119 @@ final _case08 = ScamCase(
     ChatArtifact(
       tabLabel: const L('Chat', 'Chat'),
       style: ChatStyle.messenger,
-      contact: _same('Daniel Walker 💙',
-          note: const L('Nama dan gambar profil boleh dicuri daripada orang lain.', 'Names and profile photos can be stolen from someone else.')),
+      contact: _same(
+        'Daniel Walker 💙',
+        note: const L(
+          'Nama dan gambar profil boleh dicuri daripada orang lain.',
+          'Names and profile photos can be stolen from someone else.',
+        ),
+      ),
       contactSub: _s('Aktif 2 jam lalu', 'Active 2 hours ago'),
       dayLabel: const L('Hari ini', 'Today'),
       messages: [
-        ChatMessage(time: '07:40', segs: [
-          _s('Selamat pagi, my queen 😘 Saya rindu awak setiap hari walaupun kita belum pernah jumpa.',
+        ChatMessage(
+          time: '07:40',
+          segs: [
+            _s(
+              'Selamat pagi, my queen 😘 Saya rindu awak setiap hari walaupun kita belum pernah jumpa.',
               'Good morning, my queen 😘 I miss you every day even though we\'ve never met.',
-              clue: 'fast_love'),
-        ]),
-        ChatMessage(time: '07:41', segs: [
-          _s('Awak dah sarapan? Jaga kesihatan ya.', 'Have you had breakfast? Take care of yourself.',
-              note: const L('Ambil berat seperti ini biasa dalam perbualan. Ia sendiri bukan tanda amaran.',
-                  'Caring words like these are normal. On their own they aren\'t a warning sign.')),
-        ]),
-        ChatMessage(time: '07:45', incoming: false, segs: [
-          _s('Bila kita boleh video call?', 'When can we video call?'),
-        ]),
-        ChatMessage(time: '07:46', segs: [
-          _s('Saya jurutera di pelantar minyak di tengah laut. Internet sini lemah, tak boleh video call.',
+              clue: 'fast_love',
+            ),
+          ],
+        ),
+        ChatMessage(
+          time: '07:41',
+          segs: [
+            _s(
+              'Awak dah sarapan? Jaga kesihatan ya.',
+              'Have you had breakfast? Take care of yourself.',
+              note: const L(
+                'Ambil berat seperti ini biasa dalam perbualan. Ia sendiri bukan tanda amaran.',
+                'Caring words like these are normal. On their own they aren\'t a warning sign.',
+              ),
+            ),
+          ],
+        ),
+        ChatMessage(
+          time: '07:45',
+          incoming: false,
+          segs: [_s('Bila kita boleh video call?', 'When can we video call?')],
+        ),
+        ChatMessage(
+          time: '07:46',
+          segs: [
+            _s(
+              'Saya jurutera di pelantar minyak di tengah laut. Internet sini lemah, tak boleh video call.',
               'I\'m an engineer on an offshore oil rig. The internet here is weak, so no video calls.',
-              clue: 'no_video'),
-        ]),
-        ChatMessage(time: '07:48', segs: [
-          _s('Saya dah hantar hadiah untuk awak: rantai emas dan wang tunai USD 50,000 untuk masa depan kita. ',
+              clue: 'no_video',
+            ),
+          ],
+        ),
+        ChatMessage(
+          time: '07:48',
+          segs: [
+            _s(
+              'Saya dah hantar hadiah untuk awak: rantai emas dan wang tunai USD 50,000 untuk masa depan kita. ',
               'I sent you a gift: a gold necklace and USD 50,000 in cash for our future. ',
-              clue: 'big_gift'),
-          _s('Tapi kastam tahan kotak itu. Awak bayar cukai RM3,800 dulu, nanti saya ganti dua kali ganda.',
+              clue: 'big_gift',
+            ),
+            _s(
+              'Tapi kastam tahan kotak itu. Awak bayar cukai RM3,800 dulu, nanti saya ganti dua kali ganda.',
               'But customs is holding the box. Pay the RM3,800 tax first and I\'ll pay you back double.',
-              clue: 'customs_fee'),
-        ]),
-        ChatMessage(time: '07:49', segs: [
-          _s('Jangan beritahu keluarga awak. Mereka takkan faham cinta kita ❤️',
+              clue: 'customs_fee',
+            ),
+          ],
+        ),
+        ChatMessage(
+          time: '07:49',
+          segs: [
+            _s(
+              'Jangan beritahu keluarga awak. Mereka takkan faham cinta kita ❤️',
               'Don\'t tell your family. They won\'t understand our love ❤️',
-              clue: 'isolate'),
-        ]),
+              clue: 'isolate',
+            ),
+          ],
+        ),
       ],
     ),
     EmailArtifact(
       tabLabel: const L('Email', 'Email'),
       time: '08:02',
-      fromName: _s('Jabatan Pelepasan Kastam', 'Customs Clearance Department',
-          note: const L('Nama paparan email boleh ditukar kepada apa sahaja.', 'An email display name can be set to anything.')),
+      fromName: _s(
+        'Jabatan Pelepasan Kastam',
+        'Customs Clearance Department',
+        note: const L(
+          'Nama paparan email boleh ditukar kepada apa sahaja.',
+          'An email display name can be set to anything.',
+        ),
+      ),
       fromAddress: _same('clearance.dept@globalxpress-cargo.net', clue: 'fake_customs'),
       to: _same('zura.ahmad@mail.my'),
-      subject: [
-        _s('NOTIS: Bungkusan anda ditahan', 'NOTICE: Your package is on hold', clue: 'fake_customs'),
-      ],
+      subject: [_s('NOTIS: Bungkusan anda ditahan', 'NOTICE: Your package is on hold', clue: 'fake_customs')],
       body: [
         Block(BlockType.text, [
-          _s('Penerima: Zura binti Ahmad', 'Recipient: Zura binti Ahmad',
-              note: const L('Scammer sudah tahu nama penuh Kak Zura daripada perbualan, jadi ini tidak membuktikan apa-apa.',
-                  'The scammer already knows Kak Zura\'s full name from their chats, so this proves nothing.')),
+          _s(
+            'Penerima: Zura binti Ahmad',
+            'Recipient: Zura binti Ahmad',
+            note: const L(
+              'Scammer sudah tahu nama penuh Kak Zura daripada perbualan, jadi ini tidak membuktikan apa-apa.',
+              'The scammer already knows Kak Zura\'s full name from their chats, so this proves nothing.',
+            ),
+          ),
         ]),
         Block(BlockType.text, [
-          _s('Kandungan: barang kemas dan wang tunai USD 50,000.', 'Contents: jewellery and USD 50,000 in cash.', clue: 'big_gift'),
+          _s(
+            'Kandungan: barang kemas dan wang tunai USD 50,000.',
+            'Contents: jewellery and USD 50,000 in cash.',
+            clue: 'big_gift',
+          ),
         ]),
         Block(BlockType.text, [
-          _s('Bayar cukai RM3,800 ke akaun ejen kami, Syarikat Ekspres Global (7710-xxxx-118), dalam 24 jam atau bungkusan dimusnahkan.',
-              'Pay the RM3,800 tax to our agent\'s account, Syarikat Ekspres Global (7710-xxxx-118), within 24 hours or the package will be destroyed.',
-              clue: 'customs_fee'),
+          _s(
+            'Bayar cukai RM3,800 ke akaun ejen kami, Syarikat Ekspres Global (7710-xxxx-118), dalam 24 jam atau bungkusan dimusnahkan.',
+            'Pay the RM3,800 tax to our agent\'s account, Syarikat Ekspres Global (7710-xxxx-118), within 24 hours or the package will be destroyed.',
+            clue: 'customs_fee',
+          ),
         ]),
       ],
     ),
@@ -370,36 +498,61 @@ final _case08 = ScamCase(
   ),
   actions: const [
     ActionOption(
-      L('Bayar RM3,800 kerana Daniel janji ganti dua kali ganda.', 'Pay the RM3,800 since Daniel promised to pay back double.'),
+      L(
+        'Bayar RM3,800 kerana Daniel janji ganti dua kali ganda.',
+        'Pay the RM3,800 since Daniel promised to pay back double.',
+      ),
       ActionQuality.bad,
-      L('Wang itu tidak akan kembali, dan permintaan seterusnya akan lebih besar.', 'That money won\'t come back, and the next request will be bigger.'),
+      L(
+        'Wang itu tidak akan kembali, dan permintaan seterusnya akan lebih besar.',
+        'That money won\'t come back, and the next request will be bigger.',
+      ),
     ),
     ActionOption(
       L('Desak Daniel video call dahulu sebelum membayar.', 'Insist that Daniel video calls before paying.'),
       ActionQuality.okay,
-      L('Ujian yang bagus, tetapi scammer akan terus memberi alasan atau menggunakan video palsu. Jangan bayar langsung.',
-          'A good test, but scammers keep making excuses or use fake videos. Don\'t pay at all.'),
+      L(
+        'Ujian yang bagus, tetapi scammer akan terus memberi alasan atau menggunakan video palsu. Jangan bayar langsung.',
+        'A good test, but scammers keep making excuses or use fake videos. Don\'t pay at all.',
+      ),
     ),
     ActionOption(
-      L('Jangan bayar. Hentikan hubungan, simpan bukti perbualan, laporkan akaun itu, dan bincang dengan keluarga atau kawan yang dipercayai.',
-          'Don\'t pay. Stop contact, keep the chat as evidence, report the account, and talk to family or a trusted friend.'),
+      L(
+        'Jangan bayar. Hentikan hubungan, simpan bukti perbualan, laporkan akaun itu, dan bincang dengan keluarga atau kawan yang dipercayai.',
+        'Don\'t pay. Stop contact, keep the chat as evidence, report the account, and talk to family or a trusted friend.',
+      ),
       ActionQuality.best,
-      L('Tepat! Bercakap dengan orang yang dipercayai memutuskan rahsia yang menjadi senjata scammer.',
-          'Exactly! Talking to someone you trust breaks the secrecy the scammer depends on.'),
+      L(
+        'Tepat! Bercakap dengan orang yang dipercayai memutuskan rahsia yang menjadi senjata scammer.',
+        'Exactly! Talking to someone you trust breaks the secrecy the scammer depends on.',
+      ),
     ),
     ActionOption(
       L('Pinjam wang daripada kawan untuk bayar separuh dahulu.', 'Borrow money from a friend to pay half first.'),
       ActionQuality.bad,
-      L('Kak Zura akan kehilangan wang dan berhutang. Bayaran separuh tetap memberi scammer apa yang dia mahu.',
-          'Kak Zura would lose money and end up in debt. A half payment still gives the scammer what they want.'),
+      L(
+        'Kak Zura akan kehilangan wang dan berhutang. Bayaran separuh tetap memberi scammer apa yang dia mahu.',
+        'Kak Zura would lose money and end up in debt. A half payment still gives the scammer what they want.',
+      ),
     ),
   ],
   tips: const [
-    L('Berhati-hati dengan kenalan dalam talian yang cepat meluahkan cinta tetapi tidak pernah mahu bersemuka.',
-        'Be wary of online contacts who declare love fast but never want to meet.'),
-    L('Jangan hantar wang kepada orang yang belum pernah anda temui secara bersemuka.', 'Never send money to someone you have never met in person.'),
-    L('Hadiah yang memerlukan anda membayar "cukai" atau "caj" ialah tanda scam.', 'A gift that needs you to pay "tax" or "fees" is a scam sign.'),
-    L('Ceritakan kepada keluarga atau kawan. Scammer bergantung pada rahsia.', 'Tell family or friends. Scammers depend on secrecy.'),
+    L(
+      'Berhati-hati dengan kenalan dalam talian yang cepat meluahkan cinta tetapi tidak pernah mahu bersemuka.',
+      'Be wary of online contacts who declare love fast but never want to meet.',
+    ),
+    L(
+      'Jangan hantar wang kepada orang yang belum pernah anda temui secara bersemuka.',
+      'Never send money to someone you have never met in person.',
+    ),
+    L(
+      'Hadiah yang memerlukan anda membayar "cukai" atau "caj" ialah tanda scam.',
+      'A gift that needs you to pay "tax" or "fees" is a scam sign.',
+    ),
+    L(
+      'Ceritakan kepada keluarga atau kawan. Scammer bergantung pada rahsia.',
+      'Tell family or friends. Scammers depend on secrecy.',
+    ),
   ],
 );
 
@@ -412,7 +565,11 @@ final _case09 = ScamCase(
   number: 9,
   category: Category.investment,
   difficulty: Difficulty.hard,
-  tacticClues: const {Tactic.greed: ['guaranteed', 'fake_profit'], Tactic.socialProof: ['testimonials'], Tactic.technical: ['fake_platform']},
+  tacticClues: const {
+    Tactic.greed: ['guaranteed', 'fake_profit'],
+    Tactic.socialProof: ['testimonials'],
+    Tactic.technical: ['fake_platform'],
+  },
   title: const L('Untung 30% Seminggu', '30% a Week'),
   summary: const L(
     'Aplikasi pelaburan menunjukkan untung, tetapi wang tidak boleh dikeluarkan.',
@@ -432,39 +589,76 @@ final _case09 = ScamCase(
     ChatArtifact(
       tabLabel: const L('Kumpulan chat', 'Group chat'),
       style: ChatStyle.messenger,
-      contact: _s('Kelab Pelabur Bijak VIP', 'Smart Investors Club VIP',
-          note: const L('Nama kumpulan boleh dicipta oleh sesiapa sahaja.', 'Anyone can name a group anything.')),
-      contactSub: _s('Anda ditambah oleh "Mentor Jason" · 1,982 ahli', 'You were added by "Mentor Jason" · 1,982 members', clue: 'added_unasked'),
+      contact: _s(
+        'Kelab Pelabur Bijak VIP',
+        'Smart Investors Club VIP',
+        note: const L('Nama kumpulan boleh dicipta oleh sesiapa sahaja.', 'Anyone can name a group anything.'),
+      ),
+      contactSub: _s(
+        'Anda ditambah oleh "Mentor Jason" · 1,982 ahli',
+        'You were added by "Mentor Jason" · 1,982 members',
+        clue: 'added_unasked',
+      ),
       dayLabel: const L('Hari ini', 'Today'),
       messages: [
-        ChatMessage(time: '08:00', segs: [
-          _s('Mentor Jason: Selamat pagi semua! Pasaran dibuka jam 9.',
+        ChatMessage(
+          time: '08:00',
+          segs: [
+            _s(
+              'Mentor Jason: Selamat pagi semua! Pasaran dibuka jam 9.',
               'Mentor Jason: Good morning everyone! The market opens at 9.',
-              note: const L('Ucapan pagi dan berita pasaran tidak membuktikan apa-apa.', 'Morning greetings and market news prove nothing.')),
-        ]),
-        ChatMessage(time: '08:02', segs: [
-          _s('Pelan Emas AI kami menjamin pulangan 30% setiap minggu, tanpa risiko!',
+              note: const L(
+                'Ucapan pagi dan berita pasaran tidak membuktikan apa-apa.',
+                'Morning greetings and market news prove nothing.',
+              ),
+            ),
+          ],
+        ),
+        ChatMessage(
+          time: '08:02',
+          segs: [
+            _s(
+              'Pelan Emas AI kami menjamin pulangan 30% setiap minggu, tanpa risiko!',
               'Our AI Gold Plan guarantees 30% returns every week, with zero risk!',
-              clue: 'guaranteed'),
-        ]),
-        ChatMessage(time: '08:05', segs: [
-          _s('Ahli Siti: Alhamdulillah, saya dah keluarkan RM12,000 hari ni! Terima kasih Mentor 🙏',
+              clue: 'guaranteed',
+            ),
+          ],
+        ),
+        ChatMessage(
+          time: '08:05',
+          segs: [
+            _s(
+              'Ahli Siti: Alhamdulillah, saya dah keluarkan RM12,000 hari ni! Terima kasih Mentor 🙏',
               'Member Siti: Thank God, I withdrew RM12,000 today! Thank you Mentor 🙏',
-              clue: 'testimonials'),
-        ]),
-        ChatMessage(time: '08:07', segs: [
-          _s('Untuk tambah modal, pindahkan ke akaun individu "Tan K. L." atau beli USDT.',
+              clue: 'testimonials',
+            ),
+          ],
+        ),
+        ChatMessage(
+          time: '08:07',
+          segs: [
+            _s(
+              'Untuk tambah modal, pindahkan ke akaun individu "Tan K. L." atau beli USDT.',
               'To top up, transfer to the personal account "Tan K. L." or buy USDT.',
-              clue: 'personal_account'),
-        ]),
-        ChatMessage(time: '08:20', incoming: false, segs: [
-          _s('Syarikat ni ada lesen ke?', 'Is this company licensed?'),
-        ]),
-        ChatMessage(time: '08:21', segs: [
-          _s('Mentor Jason: Kami syarikat antarabangsa, tak perlu lesen Malaysia 😊',
+              clue: 'personal_account',
+            ),
+          ],
+        ),
+        ChatMessage(
+          time: '08:20',
+          incoming: false,
+          segs: [_s('Syarikat ni ada lesen ke?', 'Is this company licensed?')],
+        ),
+        ChatMessage(
+          time: '08:21',
+          segs: [
+            _s(
+              'Mentor Jason: Kami syarikat antarabangsa, tak perlu lesen Malaysia 😊',
               'Mentor Jason: We\'re an international company, no Malaysian licence needed 😊',
-              clue: 'no_license'),
-        ]),
+              clue: 'no_license',
+            ),
+          ],
+        ),
       ],
     ),
     WebArtifact(
@@ -473,16 +667,25 @@ final _case09 = ScamCase(
       siteName: const L('AI BIJAK TRADE', 'AI BIJAK TRADE'),
       body: [
         Block(BlockType.heading, [_s('Baki akaun: RM6,480.00', 'Account balance: RM6,480.00', clue: 'fake_profit')]),
-        Block(BlockType.text, [_s('Untung minggu ini: +RM1,480 (+29.6%)', 'Profit this week: +RM1,480 (+29.6%)', clue: 'fake_profit')]),
+        Block(BlockType.text, [
+          _s('Untung minggu ini: +RM1,480 (+29.6%)', 'Profit this week: +RM1,480 (+29.6%)', clue: 'fake_profit'),
+        ]),
         Block(BlockType.banner, [
-          _s('Pengeluaran dibekukan. Bayar cukai pengeluaran 20% (RM1,296) untuk membuka akaun.',
-              'Withdrawals frozen. Pay a 20% withdrawal tax (RM1,296) to unlock your account.',
-              clue: 'withdraw_fee'),
+          _s(
+            'Pengeluaran dibekukan. Bayar cukai pengeluaran 20% (RM1,296) untuk membuka akaun.',
+            'Withdrawals frozen. Pay a 20% withdrawal tax (RM1,296) to unlock your account.',
+            clue: 'withdraw_fee',
+          ),
         ]),
         Block(BlockType.small, [
-          _s('Khidmat pelanggan 24 jam', '24-hour customer service',
-              note: const L('Khidmat pelanggan ada pada laman sah dan palsu, jadi ia tidak membuktikan apa-apa.',
-                  'Both real and fake sites offer customer service, so it proves nothing.')),
+          _s(
+            'Khidmat pelanggan 24 jam',
+            '24-hour customer service',
+            note: const L(
+              'Khidmat pelanggan ada pada laman sah dan palsu, jadi ia tidak membuktikan apa-apa.',
+              'Both real and fake sites offer customer service, so it proves nothing.',
+            ),
+          ),
         ]),
         Block(BlockType.button, [_s('BAYAR & KELUARKAN', 'PAY & WITHDRAW')]),
       ],
@@ -567,7 +770,10 @@ final _case09 = ScamCase(
         'Platform sah tidak meminta bayaran tambahan untuk mengeluarkan wang anda. "Cukai pengeluaran" ialah cara memerah lebih banyak wang.',
         'Real platforms don\'t make you pay extra to take out your own money. A "withdrawal tax" is a way to squeeze out even more.',
       ),
-      hint: L('Apa yang berlaku bila Encik Kumar cuba mengeluarkan wang?', 'What happens when Mr Kumar tries to withdraw?'),
+      hint: L(
+        'Apa yang berlaku bila Encik Kumar cuba mengeluarkan wang?',
+        'What happens when Mr Kumar tries to withdraw?',
+      ),
     ),
   ],
   isScam: true,
@@ -577,36 +783,61 @@ final _case09 = ScamCase(
   ),
   actions: const [
     ActionOption(
-      L('Bayar cukai RM1,296 supaya RM6,480 boleh dikeluarkan.', 'Pay the RM1,296 tax so the RM6,480 can be withdrawn.'),
+      L(
+        'Bayar cukai RM1,296 supaya RM6,480 boleh dikeluarkan.',
+        'Pay the RM1,296 tax so the RM6,480 can be withdrawn.',
+      ),
       ActionQuality.bad,
-      L('Ini perangkap kos terpendam. Selepas cukai, akan ada "yuran" lain, dan wang tetap tidak boleh dikeluarkan.',
-          'This is the sunk-cost trap. After the tax comes another "fee", and the money still won\'t come out.'),
+      L(
+        'Ini perangkap kos terpendam. Selepas cukai, akan ada "yuran" lain, dan wang tetap tidak boleh dikeluarkan.',
+        'This is the sunk-cost trap. After the tax comes another "fee", and the money still won\'t come out.',
+      ),
     ),
     ActionOption(
-      L('Ajak kawan menyertai untuk mendapat komisen dan menutup kerugian.', 'Invite friends to join to earn commission and cover the loss.'),
+      L(
+        'Ajak kawan menyertai untuk mendapat komisen dan menutup kerugian.',
+        'Invite friends to join to earn commission and cover the loss.',
+      ),
       ActionQuality.bad,
       L('Ini akan menjadikan kawan-kawan anda mangsa juga.', 'This would make your friends victims too.'),
     ),
     ActionOption(
       L('Tanya mentor nombor lesen syarikat.', 'Ask the mentor for the company\'s licence number.'),
       ActionQuality.okay,
-      L('Soalan yang baik, tetapi mentor sudah mengaku tiada lesen. Jangan teruskan; laporkan segera.',
-          'A good question, but the mentor already admitted there\'s no licence. Don\'t continue; report it now.'),
+      L(
+        'Soalan yang baik, tetapi mentor sudah mengaku tiada lesen. Jangan teruskan; laporkan segera.',
+        'A good question, but the mentor already admitted there\'s no licence. Don\'t continue; report it now.',
+      ),
     ),
     ActionOption(
-      L('Jangan bayar "cukai". Berhenti memindahkan wang, simpan bukti, dan laporkan kepada bank serta NSRC di 997. Semak juga senarai amaran pelabur pengawal selia sekuriti.',
-          'Don\'t pay the "tax". Stop sending money, keep the evidence, and report it to the bank and the NSRC at 997. Also check the securities regulator\'s investor alert list.'),
+      L(
+        'Jangan bayar "cukai". Berhenti memindahkan wang, simpan bukti, dan laporkan kepada bank serta NSRC di 997. Semak juga senarai amaran pelabur pengawal selia sekuriti.',
+        'Don\'t pay the "tax". Stop sending money, keep the evidence, and report it to the bank and the NSRC at 997. Also check the securities regulator\'s investor alert list.',
+      ),
       ActionQuality.best,
-      L('Tepat! Anda menghentikan kerugian dan melapor dengan cepat, yang memberi peluang terbaik untuk menyekat akaun scammer.',
-          'Exactly! You stopped the losses and reported quickly, which gives the best chance of freezing the scammer\'s account.'),
+      L(
+        'Tepat! Anda menghentikan kerugian dan melapor dengan cepat, yang memberi peluang terbaik untuk menyekat akaun scammer.',
+        'Exactly! You stopped the losses and reported quickly, which gives the best chance of freezing the scammer\'s account.',
+      ),
     ),
   ],
   tips: const [
-    L('Tiada pelaburan sah yang menjamin untung tinggi tanpa risiko.', 'No legitimate investment guarantees high returns with no risk.'),
-    L('Semak lesen syarikat pelaburan dengan pengawal selia sekuriti sebelum melabur.', 'Check an investment firm\'s licence with the securities regulator before investing.'),
-    L('Untung pada skrin bukan wang sebenar. Jika anda perlu membayar untuk mengeluarkannya, ia scam.',
-        'Profit on a screen isn\'t real money. If you have to pay to withdraw it, it\'s a scam.'),
-    L('Keluar daripada kumpulan pelaburan yang menambah anda tanpa diminta.', 'Leave investment groups that added you without asking.'),
+    L(
+      'Tiada pelaburan sah yang menjamin untung tinggi tanpa risiko.',
+      'No legitimate investment guarantees high returns with no risk.',
+    ),
+    L(
+      'Semak lesen syarikat pelaburan dengan pengawal selia sekuriti sebelum melabur.',
+      'Check an investment firm\'s licence with the securities regulator before investing.',
+    ),
+    L(
+      'Untung pada skrin bukan wang sebenar. Jika anda perlu membayar untuk mengeluarkannya, ia scam.',
+      'Profit on a screen isn\'t real money. If you have to pay to withdraw it, it\'s a scam.',
+    ),
+    L(
+      'Keluar daripada kumpulan pelaburan yang menambah anda tanpa diminta.',
+      'Leave investment groups that added you without asking.',
+    ),
   ],
 );
 
@@ -642,35 +873,53 @@ final _case10 = ScamCase(
       fromAddress: _same('hr@cahayatek.com.my', clue: 'matching_domain'),
       to: _same('danial.h@student.mail.my'),
       subject: [
-        _s('Jemputan temu duga: Pelatih Pembangunan Aplikasi (Rujukan CT-INT-0412)',
-            'Interview invitation: App Development Intern (Ref. CT-INT-0412)',
-            clue: 'specific_ref'),
+        _s(
+          'Jemputan temu duga: Pelatih Pembangunan Aplikasi (Rujukan CT-INT-0412)',
+          'Interview invitation: App Development Intern (Ref. CT-INT-0412)',
+          clue: 'specific_ref',
+        ),
       ],
       body: [
         Block(BlockType.text, [
-          _s('Salam Danial, terima kasih atas permohonan anda melalui portal kerjaya universiti pada 3 November.',
-              'Hi Danial, thank you for your application through the university careers portal on 3 November.',
-              clue: 'specific_ref'),
+          _s(
+            'Salam Danial, terima kasih atas permohonan anda melalui portal kerjaya universiti pada 3 November.',
+            'Hi Danial, thank you for your application through the university careers portal on 3 November.',
+            clue: 'specific_ref',
+          ),
         ]),
         Block(BlockType.text, [
-          _s('Temu duga akan diadakan di pejabat kami, Aras 5, Menara Cahaya, Cyberjaya, pada 2 Disember jam 10 pagi.',
-              'The interview will be held at our office, Level 5, Menara Cahaya, Cyberjaya, on 2 December at 10am.',
-              clue: 'in_person'),
+          _s(
+            'Temu duga akan diadakan di pejabat kami, Aras 5, Menara Cahaya, Cyberjaya, pada 2 Disember jam 10 pagi.',
+            'The interview will be held at our office, Level 5, Menara Cahaya, Cyberjaya, on 2 December at 10am.',
+            clue: 'in_person',
+          ),
         ]),
         Block(BlockType.text, [
-          _s('Sila bawa resume dan transkrip anda. Tiada sebarang bayaran dikenakan dalam proses pengambilan kami.',
-              'Please bring your resume and transcript. We never charge any fee during our hiring process.',
-              clue: 'no_fee'),
+          _s(
+            'Sila bawa resume dan transkrip anda. Tiada sebarang bayaran dikenakan dalam proses pengambilan kami.',
+            'Please bring your resume and transcript. We never charge any fee during our hiring process.',
+            clue: 'no_fee',
+          ),
         ]),
         Block(BlockType.text, [
-          _s('Sila sahkan kehadiran dengan membalas email ini.', 'Please confirm your attendance by replying to this email.',
-              note: const L('Meminta pengesahan kehadiran ialah perkara biasa dalam jemputan temu duga.',
-                  'Asking you to confirm attendance is normal for an interview invitation.')),
+          _s(
+            'Sila sahkan kehadiran dengan membalas email ini.',
+            'Please confirm your attendance by replying to this email.',
+            note: const L(
+              'Meminta pengesahan kehadiran ialah perkara biasa dalam jemputan temu duga.',
+              'Asking you to confirm attendance is normal for an interview invitation.',
+            ),
+          ),
         ]),
         Block(BlockType.small, [
-          _s('Email ini dihantar kepada calon yang disenarai pendek sahaja.', 'This email was sent to shortlisted candidates only.',
-              note: const L('Ayat seperti ini ada dalam email sah dan palsu, jadi ia tidak membuktikan apa-apa.',
-                  'Lines like this appear in both real and fake emails, so they prove nothing.')),
+          _s(
+            'Email ini dihantar kepada calon yang disenarai pendek sahaja.',
+            'This email was sent to shortlisted candidates only.',
+            note: const L(
+              'Ayat seperti ini ada dalam email sah dan palsu, jadi ia tidak membuktikan apa-apa.',
+              'Lines like this appear in both real and fake emails, so they prove nothing.',
+            ),
+          ),
         ]),
       ],
     ),
@@ -680,16 +929,25 @@ final _case10 = ScamCase(
       url: _same('Portal Kerjaya'),
       siteName: const L('Portal Kerjaya Universiti', 'University Careers Portal'),
       body: [
-        Block(BlockType.small, [_s('Dibuka sendiri oleh Danial melalui aplikasi universiti', 'Opened by Danial himself in the university app')]),
+        Block(BlockType.small, [
+          _s(
+            'Dibuka sendiri oleh Danial melalui aplikasi universiti',
+            'Opened by Danial himself in the university app',
+          ),
+        ]),
         Block(BlockType.heading, [_s('Permohonan saya', 'My applications')]),
         Block(BlockType.text, [
-          _s('Cahaya Teknologi Sdn Bhd · Pelatih Pembangunan Aplikasi · Status: Dipanggil temu duga',
-              'Cahaya Teknologi Sdn Bhd · App Development Intern · Status: Invited to interview',
-              clue: 'in_portal'),
+          _s(
+            'Cahaya Teknologi Sdn Bhd · Pelatih Pembangunan Aplikasi · Status: Dipanggil temu duga',
+            'Cahaya Teknologi Sdn Bhd · App Development Intern · Status: Invited to interview',
+            clue: 'in_portal',
+          ),
         ]),
         Block(BlockType.text, [
-          _s('Kedai Kopi Sentosa · Pembantu Separuh Masa · Status: Tidak berjaya',
-              'Sentosa Coffee Shop · Part-time Assistant · Status: Unsuccessful'),
+          _s(
+            'Kedai Kopi Sentosa · Pembantu Separuh Masa · Status: Tidak berjaya',
+            'Sentosa Coffee Shop · Part-time Assistant · Status: Unsuccessful',
+          ),
         ]),
       ],
     ),
@@ -703,7 +961,10 @@ final _case10 = ScamCase(
         'Email datang daripada cahayatek.com.my, domain yang sama dengan laman rasmi syarikat tempat Danial memohon.',
         'The email comes from cahayatek.com.my, the same domain as the official site of the company Danial applied to.',
       ),
-      hint: L('Bandingkan alamat pengirim dengan laman rasmi syarikat.', 'Compare the sender address with the company\'s official site.'),
+      hint: L(
+        'Bandingkan alamat pengirim dengan laman rasmi syarikat.',
+        'Compare the sender address with the company\'s official site.',
+      ),
     ),
     Clue(
       id: 'specific_ref',
@@ -755,35 +1016,63 @@ final _case10 = ScamCase(
   ),
   actions: const [
     ActionOption(
-      L('Abaikan kerana semua tawaran kerja melalui email ialah scam.', 'Ignore it, since every job offer by email is a scam.'),
+      L(
+        'Abaikan kerana semua tawaran kerja melalui email ialah scam.',
+        'Ignore it, since every job offer by email is a scam.',
+      ),
       ActionQuality.bad,
-      L('Danial akan terlepas peluang sebenar. Tawaran yang sepadan dengan permohonan sendiri dan tidak meminta bayaran biasanya sah.',
-          'Danial would miss a real opportunity. An offer that matches your own application and asks for no payment is usually genuine.'),
+      L(
+        'Danial akan terlepas peluang sebenar. Tawaran yang sepadan dengan permohonan sendiri dan tidak meminta bayaran biasanya sah.',
+        'Danial would miss a real opportunity. An offer that matches your own application and asks for no payment is usually genuine.',
+      ),
     ),
     ActionOption(
       L('Laporkan email itu sebagai scam dan sekat syarikat itu.', 'Report the email as a scam and block the company.'),
       ActionQuality.bad,
-      L('Ini akan menyekat komunikasi dengan majikan sebenar yang dipohon oleh Danial sendiri.',
-          'This would cut off a real employer that Danial applied to himself.'),
+      L(
+        'Ini akan menyekat komunikasi dengan majikan sebenar yang dipohon oleh Danial sendiri.',
+        'This would cut off a real employer that Danial applied to himself.',
+      ),
     ),
     ActionOption(
-      L('Tunggu beberapa hari sebelum membalas, untuk berjaga-jaga.', 'Wait a few days before replying, just to be safe.'),
+      L(
+        'Tunggu beberapa hari sebelum membalas, untuk berjaga-jaga.',
+        'Wait a few days before replying, just to be safe.',
+      ),
       ActionQuality.okay,
-      L('Tidak berbahaya, tetapi semakan sudah lengkap. Menunggu terlalu lama boleh menyebabkan slot temu duga diberikan kepada orang lain.',
-          'Not harmful, but the checks are already done. Waiting too long could cost him the interview slot.'),
+      L(
+        'Tidak berbahaya, tetapi semakan sudah lengkap. Menunggu terlalu lama boleh menyebabkan slot temu duga diberikan kepada orang lain.',
+        'Not harmful, but the checks are already done. Waiting too long could cost him the interview slot.',
+      ),
     ),
     ActionOption(
-      L('Sahkan kehadiran dengan membalas email itu, dan semak alamat pejabat di laman rasmi syarikat sebelum hari temu duga.',
-          'Confirm attendance by replying, and check the office address on the company\'s official site before the interview day.'),
+      L(
+        'Sahkan kehadiran dengan membalas email itu, dan semak alamat pejabat di laman rasmi syarikat sebelum hari temu duga.',
+        'Confirm attendance by replying, and check the office address on the company\'s official site before the interview day.',
+      ),
       ActionQuality.best,
-      L('Tepat! Anda mengesahkan melalui saluran rasmi dan merebut peluang dengan yakin.',
-          'Exactly! You verified through official channels and took the opportunity with confidence.'),
+      L(
+        'Tepat! Anda mengesahkan melalui saluran rasmi dan merebut peluang dengan yakin.',
+        'Exactly! You verified through official channels and took the opportunity with confidence.',
+      ),
     ),
   ],
   tips: const [
-    L('Tawaran sah sepadan dengan permohonan yang anda buat sendiri.', 'A genuine offer matches an application you made yourself.'),
-    L('Majikan yang sah tidak mengenakan bayaran untuk temu duga atau pengambilan.', 'Genuine employers never charge for interviews or hiring.'),
-    L('Bandingkan domain email pengirim dengan laman rasmi syarikat.', 'Compare the sender\'s email domain with the company\'s official site.'),
-    L('Semak status permohonan dalam portal rasmi yang anda buka sendiri.', 'Check your application status in the official portal you open yourself.'),
+    L(
+      'Tawaran sah sepadan dengan permohonan yang anda buat sendiri.',
+      'A genuine offer matches an application you made yourself.',
+    ),
+    L(
+      'Majikan yang sah tidak mengenakan bayaran untuk temu duga atau pengambilan.',
+      'Genuine employers never charge for interviews or hiring.',
+    ),
+    L(
+      'Bandingkan domain email pengirim dengan laman rasmi syarikat.',
+      'Compare the sender\'s email domain with the company\'s official site.',
+    ),
+    L(
+      'Semak status permohonan dalam portal rasmi yang anda buka sendiri.',
+      'Check your application status in the official portal you open yourself.',
+    ),
   ],
 );

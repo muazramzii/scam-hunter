@@ -69,11 +69,12 @@ class AudioplayersBackend implements AudioBackend {
   Future<void> _listSpokenLines() async {
     try {
       final manifest = await AssetManifest.loadFromAssetBundle(rootBundle);
-      _spokenAssets = manifest
-          .listAssets()
-          .where((a) => a.startsWith('assets/voice/ms/') || a.startsWith('assets/voice/en/'))
-          .where((a) => a.endsWith('.wav') || a.endsWith('.mp3') || a.endsWith('.ogg'))
-          .toSet();
+      _spokenAssets =
+          manifest
+              .listAssets()
+              .where((a) => a.startsWith('assets/voice/ms/') || a.startsWith('assets/voice/en/'))
+              .where((a) => a.endsWith('.wav') || a.endsWith('.mp3') || a.endsWith('.ogg'))
+              .toSet();
     } catch (e) {
       debugPrint('Could not list voice assets: $e');
     }
@@ -157,10 +158,15 @@ class AudioplayersBackend implements AudioBackend {
         await p.pause();
         await p.setVolume(0);
       } else if (p.state == PlayerState.playing) {
-        _ramp(p, to: 0, ms: 500, then: () {
-          // Only pause if nobody started something new during the fade.
-          if (token == _token) p.pause();
-        });
+        _ramp(
+          p,
+          to: 0,
+          ms: 500,
+          then: () {
+            // Only pause if nobody started something new during the fade.
+            if (token == _token) p.pause();
+          },
+        );
       }
     } catch (e) {
       debugPrint('Could not stop music: $e');
@@ -171,7 +177,9 @@ class AudioplayersBackend implements AudioBackend {
   void sting(double volume) {
     final p = _sting;
     if (p == null) return;
-    p.stop().then((_) => p.setVolume(volume)).then((_) => p.play(AssetSource('sounds/music_result.wav'))).catchError((Object e) {
+    p.stop().then((_) => p.setVolume(volume)).then((_) => p.play(AssetSource('sounds/music_result.wav'))).catchError((
+      Object e,
+    ) {
       debugPrint('Could not play sting: $e');
     });
   }

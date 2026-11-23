@@ -132,24 +132,29 @@ class _InvestigationScreenState extends State<InvestigationScreen> {
     showModalBottomSheet<void>(
       context: context,
       isScrollControlled: true,
-      builder: (ctx) => InvestigationScope(
-        controller: _ctrl,
-        lang: context.appRead.lang,
-        onSegTap: (_) {},
-        child: DraggableScrollableSheet(
-          expand: false,
-          initialChildSize: 0.6,
-          maxChildSize: 0.92,
-          builder: (ctx, scroll) => ListView(
-            controller: scroll,
-            padding: const EdgeInsets.only(bottom: Sp.xxl),
-            children: [
-              SectionHeading(context.s.yourEvidence, padding: const EdgeInsets.fromLTRB(Sp.gutter, 0, Sp.gutter, Sp.m)),
-              _EvidenceList(controller: _ctrl, detailed: true),
-            ],
+      builder:
+          (ctx) => InvestigationScope(
+            controller: _ctrl,
+            lang: context.appRead.lang,
+            onSegTap: (_) {},
+            child: DraggableScrollableSheet(
+              expand: false,
+              initialChildSize: 0.6,
+              maxChildSize: 0.92,
+              builder:
+                  (ctx, scroll) => ListView(
+                    controller: scroll,
+                    padding: const EdgeInsets.only(bottom: Sp.xxl),
+                    children: [
+                      SectionHeading(
+                        context.s.yourEvidence,
+                        padding: const EdgeInsets.fromLTRB(Sp.gutter, 0, Sp.gutter, Sp.m),
+                      ),
+                      _EvidenceList(controller: _ctrl, detailed: true),
+                    ],
+                  ),
+            ),
           ),
-        ),
-      ),
     );
   }
 
@@ -184,10 +189,7 @@ class _InvestigationScreenState extends State<InvestigationScreen> {
     final reward = app.submitResult(_case, result);
     verdictCorrect ? Fx.celebrate(context) : Fx.gentle(context);
     Navigator.of(context).pushReplacement(
-      appRoute(
-        context,
-        ResultScreen(scamCase: _case, result: result, reward: reward, foundOrder: _ctrl.foundOrder),
-      ),
+      appRoute(context, ResultScreen(scamCase: _case, result: result, reward: reward, foundOrder: _ctrl.foundOrder)),
     );
   }
 
@@ -240,16 +242,18 @@ class _InvestigationScreenState extends State<InvestigationScreen> {
             duration: reduce ? Duration.zero : Motion.medium,
             switchInCurve: Motion.decelerate,
             switchOutCurve: Curves.easeIn,
-            transitionBuilder: (child, anim) => FadeTransition(
-              opacity: anim,
-              child: SlideTransition(
-                position: Tween(begin: const Offset(0.04, 0), end: Offset.zero).animate(anim),
-                child: child,
-              ),
-            ),
-            child: _deciding
-                ? KeyedSubtree(key: const ValueKey('decide'), child: _buildDecide(s))
-                : KeyedSubtree(key: const ValueKey('examine'), child: _buildExamine(s)),
+            transitionBuilder:
+                (child, anim) => FadeTransition(
+                  opacity: anim,
+                  child: SlideTransition(
+                    position: Tween(begin: const Offset(0.04, 0), end: Offset.zero).animate(anim),
+                    child: child,
+                  ),
+                ),
+            child:
+                _deciding
+                    ? KeyedSubtree(key: const ValueKey('decide'), child: _buildDecide(s))
+                    : KeyedSubtree(key: const ValueKey('examine'), child: _buildExamine(s)),
           ),
         ),
       ),
@@ -264,22 +268,23 @@ class _InvestigationScreenState extends State<InvestigationScreen> {
       children: [
         ListenableBuilder(
           listenable: _ctrl,
-          builder: (context, _) => Padding(
-            padding: const EdgeInsets.fromLTRB(Sp.gutter, 0, Sp.gutter, Sp.m),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                CountUp(
-                  value: _ctrl.foundCount,
-                  style: T.footnote,
-                  duration: Motion.medium,
-                  format: (v) => s.evidenceProgress(v, _ctrl.totalClues),
+          builder:
+              (context, _) => Padding(
+                padding: const EdgeInsets.fromLTRB(Sp.gutter, 0, Sp.gutter, Sp.m),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    CountUp(
+                      value: _ctrl.foundCount,
+                      style: T.footnote,
+                      duration: Motion.medium,
+                      format: (v) => s.evidenceProgress(v, _ctrl.totalClues),
+                    ),
+                    const SizedBox(height: Sp.s),
+                    SegmentedProgress(total: _ctrl.totalClues, filled: _ctrl.foundCount),
+                  ],
                 ),
-                const SizedBox(height: Sp.s),
-                SegmentedProgress(total: _ctrl.totalClues, filled: _ctrl.foundCount),
-              ],
-            ),
-          ),
+              ),
         ),
         if (artifacts.length > 1)
           Padding(
@@ -445,10 +450,7 @@ class _FindingPanel extends StatelessWidget {
       builder: (context, _) {
         final e = controller.event;
         return DecoratedBox(
-          decoration: const BoxDecoration(
-            color: C.surface,
-            border: Border(top: Stroke.border),
-          ),
+          decoration: const BoxDecoration(color: C.surface, border: Border(top: Stroke.border)),
           child: SafeArea(
             top: false,
             minimum: const EdgeInsets.only(bottom: Sp.l),
@@ -464,13 +466,14 @@ class _FindingPanel extends StatelessWidget {
                   child: AnimatedSwitcher(
                     duration: reduce ? Duration.zero : Motion.medium,
                     switchInCurve: Motion.decelerate,
-                    transitionBuilder: (child, anim) => FadeTransition(
-                      opacity: anim,
-                      child: SlideTransition(
-                        position: Tween(begin: const Offset(0, 0.15), end: Offset.zero).animate(anim),
-                        child: child,
-                      ),
-                    ),
+                    transitionBuilder:
+                        (child, anim) => FadeTransition(
+                          opacity: anim,
+                          child: SlideTransition(
+                            position: Tween(begin: const Offset(0, 0.15), end: Offset.zero).animate(anim),
+                            child: child,
+                          ),
+                        ),
                     child: KeyedSubtree(
                       key: ValueKey(e?.stamp ?? -1),
                       child: Padding(
@@ -577,8 +580,10 @@ class _FindingContent extends StatelessWidget {
                       children: [
                         Expanded(child: Text(s.notSuspiciousTitle, style: T.headline)),
                         const SizedBox(width: Sp.s),
-                        Text(s.penaltyPoints(Scoring.falseFlagPenalty),
-                            style: T.footnote.copyWith(color: C.danger, fontWeight: FontWeight.w600)),
+                        Text(
+                          s.penaltyPoints(Scoring.falseFlagPenalty),
+                          style: T.footnote.copyWith(color: C.danger, fontWeight: FontWeight.w600),
+                        ),
                       ],
                     ),
                     if (seg.note != null) ...[
@@ -655,13 +660,14 @@ class _LinkAnatomy extends StatelessWidget {
           Text.rich(
             TextSpan(
               style: mono,
-              children: i < 0
-                  ? [TextSpan(text: url)]
-                  : [
-                      TextSpan(text: url.substring(0, i)),
-                      TextSpan(text: domain, style: mono.copyWith(color: C.danger, fontWeight: FontWeight.w700)),
-                      TextSpan(text: url.substring(i + domain.length)),
-                    ],
+              children:
+                  i < 0
+                      ? [TextSpan(text: url)]
+                      : [
+                        TextSpan(text: url.substring(0, i)),
+                        TextSpan(text: domain, style: mono.copyWith(color: C.danger, fontWeight: FontWeight.w700)),
+                        TextSpan(text: url.substring(i + domain.length)),
+                      ],
             ),
           ),
           const SizedBox(height: 6),
@@ -809,13 +815,13 @@ class _RadioMark extends StatelessWidget {
       ),
       child: AnimatedSwitcher(
         duration: reduce ? Duration.zero : Motion.fast,
-        transitionBuilder: (child, anim) => ScaleTransition(
-          scale: CurvedAnimation(parent: anim, curve: Curves.easeOutBack),
-          child: child,
-        ),
-        child: selected
-            ? const Icon(Icons.check_rounded, key: ValueKey('on'), size: 16, color: C.accent)
-            : const SizedBox.shrink(key: ValueKey('off')),
+        transitionBuilder:
+            (child, anim) =>
+                ScaleTransition(scale: CurvedAnimation(parent: anim, curve: Curves.easeOutBack), child: child),
+        child:
+            selected
+                ? const Icon(Icons.check_rounded, key: ValueKey('on'), size: 16, color: C.accent)
+                : const SizedBox.shrink(key: ValueKey('off')),
       ),
     );
   }
