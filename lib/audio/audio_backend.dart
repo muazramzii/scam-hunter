@@ -33,22 +33,25 @@ class AudioplayersBackend implements AudioBackend {
         contentType: AndroidContentType.sonification,
         audioFocus: AndroidAudioFocus.none,
       ),
-      iOS: AudioContextIOS(
-        category: AVAudioSessionCategory.ambient,
-        options: const {AVAudioSessionOptions.mixWithOthers},
-      ),
+      // The ambient category already mixes with other audio, and audioplayers
+      // rejects mixWithOthers for it (that assertion switched all sound off).
+      iOS: AudioContextIOS(category: AVAudioSessionCategory.ambient, options: const {}),
     );
-    for (final s in Sfx.values) {
-      try {
-        _pools[s] = await AudioPool.create(
-          source: AssetSource(s.asset),
-          maxPlayers: s == Sfx.tap || s == Sfx.found ? 3 : 2,
-          audioContext: effects,
-        );
-      } catch (e) {
-        debugPrint('Skipping sound ${s.name}: $e');
-      }
-    }
+    // Loaded together: one after another took about six seconds on a slow device.
+    await Future.wait([
+      for (final s in Sfx.values)
+        () async {
+          try {
+            _pools[s] = await AudioPool.create(
+              source: AssetSource(s.asset),
+              maxPlayers: s == Sfx.tap || s == Sfx.found ? 3 : 2,
+              audioContext: effects,
+            );
+          } catch (e) {
+            debugPrint('Skipping sound ${s.name}: $e');
+          }
+        }(),
+    ]);
     final mix = AudioContextConfig(focus: AudioContextConfigFocus.mixWithOthers).build();
     _music = AudioPlayer(playerId: 'music');
     await _music!.setAudioContext(mix);
