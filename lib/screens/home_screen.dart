@@ -3,6 +3,8 @@ import 'package:flutter/material.dart';
 import '../data/cases.dart';
 import '../l10n/gen/app_localizations.dart';
 import '../logic/progression.dart';
+import '../mascot/celebration_events.dart';
+import '../mascot/celebration_widgets.dart';
 import '../mascot/tilik_expression.dart';
 import '../mascot/tilik_view.dart';
 import '../models/case_model.dart';
@@ -261,6 +263,7 @@ class _DailyChallenge extends StatelessWidget {
     final mission = app.todaysMission;
     final progress = app.missionProgress;
     final claimed = app.missionClaimed;
+    if (app.canClaimMission) precacheCelebrationBanner(context);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -283,14 +286,27 @@ class _DailyChallenge extends StatelessWidget {
                     ),
                     const SizedBox(width: Sp.s),
                     // TILIK reflects today's mission: ready to claim, done, or still going.
-                    TilikView(
-                      expression:
-                          claimed
-                              ? TilikExpression.proud
-                              : app.canClaimMission
-                              ? TilikExpression.celebrating
-                              : TilikExpression.idle,
-                      height: 56,
+                    // It steps out of sight (keeping its space) while the bigger TILIK
+                    // below is cheering, so there are never two of them.
+                    ListenableBuilder(
+                      listenable: app.celebrations,
+                      builder:
+                          (context, child) => Visibility(
+                            visible: !(app.celebrations.active?.onHome ?? false),
+                            maintainSize: true,
+                            maintainAnimation: true,
+                            maintainState: true,
+                            child: child!,
+                          ),
+                      child: TilikView(
+                        expression:
+                            claimed
+                                ? TilikExpression.proud
+                                : app.canClaimMission
+                                ? TilikExpression.celebrating
+                                : TilikExpression.idle,
+                        height: 56,
+                      ),
                     ),
                   ],
                 ),
@@ -322,21 +338,32 @@ class _DailyChallenge extends StatelessWidget {
                             label: s.claimReward,
                             icon: Icons.redeem_outlined,
                             onPressed: () {
-                              Fx.reward(context);
+                              final levelBefore = app.level;
                               app.claimMission();
+                              // One sound and one celebration: a level reached outranks the reward.
+                              if (app.level > levelBefore) {
+                                Fx.levelUp(context);
+                                app.celebrations.enqueue([levelUpEvent(app.level)]);
+                              } else {
+                                Fx.reward(context);
+                              }
                             },
                           )
                           : claimed
-                          ? Row(
+                          ? CelebrationBanner(
                             key: const ValueKey('claimed'),
-                            children: [
-                              const AnimatedCheck(size: 18),
-                              const SizedBox(width: 6),
-                              Text(
-                                s.rewardClaimed,
-                                style: T.footnote.copyWith(color: C.ink, fontWeight: FontWeight.w700),
-                              ),
-                            ],
+                            child: Row(
+                              children: [
+                                const AnimatedCheck(size: 18),
+                                const SizedBox(width: 6),
+                                Flexible(
+                                  child: Text(
+                                    s.rewardClaimed,
+                                    style: T.footnote.copyWith(color: C.ink, fontWeight: FontWeight.w700),
+                                  ),
+                                ),
+                              ],
+                            ),
                           )
                           : Text(
                             s.rewardPending,

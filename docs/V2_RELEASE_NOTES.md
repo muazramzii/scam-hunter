@@ -29,6 +29,16 @@ whether the case is a scam.
 
 **Result screen**: a "Tactics in this case" section built from each case's own clues.
 
+**TILIK celebrates** (Part 01)
+- Result screen: TILIK cheers once, beside the speech bubble, after a correct case, a high
+  score (90+, longer), a new achievement, a level up, a finished chapter or a completed
+  daily challenge. A right verdict with an unsafe action is not cheered.
+- Several rewards at once: the biggest plays (chapter, level, achievement, daily, score),
+  followed by a second only if both are progress milestones.
+- Home: a level reached by claiming the daily reward plays inside the daily challenge card.
+- Each event plays once per app session. Reduced motion shows one still picture. No new
+  sounds or vibration: the existing result and claim feedback is unchanged.
+
 **Audio**
 - Eight new sound effects, an investigation music loop and a result sting.
 - Separate switches for effects, TILIK's voice and music; master volume; preview buttons.
@@ -55,3 +65,4 @@ whether the case is a scam.
 - Release build is signed with the debug key. Replace it before Play Store upload.
 - Not verified on a physical device, only on an Android emulator (Pixel 8 image).
 - Mascot similarity/trademark review and a "TILIK" name check have not been done.
+- The celebration artwork has no licence file, and its style differs from the drawn TILIK.

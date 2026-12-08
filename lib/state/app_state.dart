@@ -9,6 +9,7 @@ import '../l10n/lang.dart';
 import '../learn/challenge.dart';
 import '../logic/progression.dart';
 import '../logic/scoring.dart';
+import '../mascot/celebration.dart';
 import '../models/case_model.dart';
 
 int _asInt(Object? v, [int fallback = 0]) => v is num ? v.toInt() : fallback;
@@ -198,6 +199,9 @@ class AppState extends ChangeNotifier {
 
   final SharedPreferences _prefs;
   final DateTime Function() _clock;
+
+  /// What TILIK is celebrating right now. Kept in memory only: it is about this session.
+  final CelebrationController celebrations = CelebrationController();
 
   static const _kLang = 'lang';
   static const _kName = 'name';
@@ -715,6 +719,7 @@ class AppState extends ChangeNotifier {
 
   /// Clears game progress. Language, nickname and settings are kept.
   void resetProgress() {
+    celebrations.reset();
     _xp = 0;
     _coins = Rewards.startingCoins;
     _avatarId = avatars.first.id;

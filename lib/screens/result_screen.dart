@@ -1,3 +1,6 @@
+import 'dart:async';
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 
 import '../audio/sound.dart';
@@ -5,6 +8,9 @@ import '../l10n/gen/app_localizations.dart';
 import '../learn/tactics_section.dart';
 import '../logic/progression.dart';
 import '../logic/scoring.dart';
+import '../mascot/celebration.dart';
+import '../mascot/celebration_events.dart';
+import '../mascot/celebration_widgets.dart';
 import '../mascot/mascot_reactions.dart';
 import '../mascot/tilik_expression.dart';
 import '../mascot/tilik_view.dart';
@@ -75,6 +81,19 @@ class ResultScreen extends StatelessWidget {
 
     Widget at(int ms, Widget child) => Reveal(delay: Duration(milliseconds: ms), child: child);
 
+    // What this result earns TILIK's cheer for. It plays once, after the stamp
+    // and score have settled, in TILIK's own place beside the speech bubble.
+    final celebrations = celebrationsFor(
+      reward: reward,
+      result: result,
+      attempts: app.progressFor(scamCase).attempts,
+      today: dateKey(DateTime.now()),
+      lead: const Duration(milliseconds: _At.milestones + 600),
+      riskyAction: action.quality == ActionQuality.bad,
+    );
+    final slotStrong = celebrations.isNotEmpty && celebrations.first.kind.strong;
+    final slotWidth = math.min(slotStrong ? 150.0 : 128.0, MediaQuery.sizeOf(context).width * 0.36);
+
     // TILIK reacts to the biggest thing that just happened.
     final MascotReaction tilik;
     if (chapter != null) {
@@ -97,6 +116,13 @@ class ResultScreen extends StatelessWidget {
               }]!
               .first;
     }
+
+    // A cheering TILIK does not console: if the daily challenge is the only
+    // thing to celebrate after a wrong verdict, the bubble speaks about that.
+    final line =
+        !result.verdictCorrect && celebrations.firstOrNull?.kind == CelebrationKind.dailyChallenge
+            ? CelebrationKind.dailyChallenge.caption
+            : tilik.line;
 
     final body = ListView(
       padding: const EdgeInsets.only(bottom: Sp.xl),
@@ -263,9 +289,12 @@ class ResultScreen extends StatelessWidget {
             Row(
               crossAxisAlignment: CrossAxisAlignment.end,
               children: [
-                TilikView(expression: tilik.expression, height: 88, animateIn: true),
+                if (celebrations.isEmpty)
+                  TilikView(expression: tilik.expression, height: 88, animateIn: true)
+                else
+                  CelebrationSlot(width: slotWidth),
                 const SizedBox(width: Sp.s),
-                Expanded(child: SpeechBubble(speaker: s.tilikName, text: tilik.line.of(lang))),
+                Expanded(child: SpeechBubble(speaker: s.tilikName, text: line.of(lang))),
               ],
             ),
           ),
@@ -372,6 +401,8 @@ class ResultScreen extends StatelessWidget {
           // readable. Never blocks touches.
           if (result.verdictCorrect) const Positioned(left: 0, right: 0, top: 64, height: 420, child: ConfettiBurst()),
           body,
+          // Outside the list, so scrolling cannot remove it.
+          _CelebrationTrigger(events: celebrations),
         ],
       ),
       bottomNavigationBar: BottomActions(
@@ -502,8 +533,40 @@ class _ActionItem extends StatelessWidget {
   }
 }
 
-/// Runs [run] once, [delay] after first appearing. Driven by the page's own
-/// ticker (no timer), so it pauses with the page and never fires after it closes.
+/// Hands this result's celebrations to the controller once, when the screen opens.
+/// The controller ignores any it has already accepted, so a rebuild or coming back
+/// to the same result cannot play it again. Closing the screen drops what is left.
+class _CelebrationTrigger extends StatefulWidget {
+  const _CelebrationTrigger({required this.events});
+  final List<CelebrationEvent> events;
+
+  @override
+  State<_CelebrationTrigger> createState() => _CelebrationTriggerState();
+}
+
+class _CelebrationTriggerState extends State<_CelebrationTrigger> {
+  CelebrationController? _controller;
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      _controller = context.appRead.celebrations..enqueue(widget.events);
+    });
+  }
+
+  @override
+  void dispose() {
+    final c = _controller;
+    if (c != null) scheduleMicrotask(c.cancel);
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => const SizedBox.shrink();
+}
+
 /// Switches the music to the result screen's scene and plays the sting once.
 /// It owns its scene, so it is released correctly whichever screen is built or
 /// disposed first when the route changes.
@@ -532,6 +595,8 @@ class _ResultAudioState extends State<_ResultAudio> {
   Widget build(BuildContext context) => const SizedBox.shrink();
 }
 
+/// Runs [run] once, [delay] after first appearing. Driven by the page's own
+/// ticker (no timer), so it pauses with the page and never fires after it closes.
 class _OnceAfter extends StatefulWidget {
   const _OnceAfter({required this.delay, required this.run});
   final Duration delay;
