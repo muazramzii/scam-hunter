@@ -38,6 +38,7 @@ flutter:
     - assets/voice/en/
     # TILIK celebrate frames, exported from design_source/01_TILIK_Celebrate (one-shot playback).
     - assets/tilik/celebrate/
+    - assets/tilik/idle/
 
   # Inter 4.1 (SIL OFL 1.1, assets/fonts/Inter-OFL.txt): reading text and controls.
   # Archivo variable, wdth + wght axes (SIL OFL 1.1, assets/fonts/Archivo-OFL.txt):
