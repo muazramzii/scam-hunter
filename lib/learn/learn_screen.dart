@@ -1,8 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../data/cases.dart';
-import '../mascot/tilik_expression.dart';
-import '../mascot/tilik_view.dart';
+import '../mascot/tilik_animated.dart';
 import '../state/app_scope.dart';
 import '../ui/components.dart';
 import '../ui/speech_bubble.dart';
@@ -48,7 +47,7 @@ class LearnScreen extends StatelessWidget {
             child: Row(
               crossAxisAlignment: CrossAxisAlignment.end,
               children: [
-                const TilikView(expression: TilikExpression.happy, height: 72),
+                const TilikAnimated(height: 84),
                 const SizedBox(width: Sp.s),
                 Expanded(child: SpeechBubble(speaker: s.tilikName, text: s.learnIntro)),
               ],

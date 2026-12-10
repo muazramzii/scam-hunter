@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../data/cases.dart';
+import '../mascot/tilik_animated.dart';
 import '../mascot/tilik_expression.dart';
 import '../mascot/tilik_view.dart';
 import '../models/case_model.dart';
@@ -43,7 +44,9 @@ class _CaseListScreenState extends State<CaseListScreen> {
       child: ListView(
         padding: const EdgeInsets.only(top: Sp.xl, bottom: Sp.xxl),
         children: [
-          LargeTitle(s.casesTitle),
+          // TILIK keeps the player company, small and beside the title, so the
+          // case list stays the focus.
+          LargeTitle(s.casesTitle, trailing: const TilikAnimated(height: 56)),
           Padding(
             padding: const EdgeInsets.fromLTRB(Sp.gutter, 0, Sp.gutter, Sp.l),
             child: SegmentedControl<_Filter>(

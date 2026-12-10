@@ -4,6 +4,7 @@ import 'package:scam_hunter/app.dart';
 import 'package:scam_hunter/screens/profile_screen.dart';
 import 'package:scam_hunter/state/app_state.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:scam_hunter/mascot/tilik_animated.dart';
 
 Future<void> _pumpApp(WidgetTester tester) async {
   tester.view.physicalSize = const Size(1080, 2340);
@@ -16,6 +17,9 @@ Future<void> _pumpApp(WidgetTester tester) async {
 }
 
 void main() {
+  // These tests wait for screens to settle; TILIK's idle loop would never let them.
+  setUp(() => TilikAnimated.debugLoop = false);
+  tearDown(() => TilikAnimated.debugLoop = true);
   setUp(() => SharedPreferences.setMockInitialValues({}));
 
   testWidgets('onboarding in English, then play case 1 through to the next case', (tester) async {

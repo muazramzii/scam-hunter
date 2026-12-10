@@ -10,6 +10,7 @@ import 'package:scam_hunter/mascot/tilik_view.dart';
 import 'package:scam_hunter/state/app_scope.dart';
 import 'package:scam_hunter/state/app_state.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:scam_hunter/mascot/tilik_animated.dart';
 
 Widget _harness(Widget child, {AppState? state, bool disableAnimations = false}) {
   final app = MaterialApp(
@@ -25,6 +26,9 @@ Widget _harness(Widget child, {AppState? state, bool disableAnimations = false})
 }
 
 void main() {
+  // These tests wait for screens to settle; TILIK's idle loop would never let them.
+  setUp(() => TilikAnimated.debugLoop = false);
+  tearDown(() => TilikAnimated.debugLoop = true);
   setUp(() => SharedPreferences.setMockInitialValues({}));
 
   group('expressions', () {
@@ -219,12 +223,13 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.text('TILIK says'), findsOneWidget);
       expect(find.text('Take a closer look at this part.'), findsOneWidget);
-      expect(find.byType(TilikView), findsOneWidget);
+      // Once everything has settled the hint pose has passed and TILIK is back at rest.
+      expect(find.byType(TilikAnimated), findsOneWidget);
 
       await tester.tap(find.byTooltip('Hide TILIK'));
       await tester.pumpAndSettle();
       expect(find.text('Take a closer look at this part.'), findsNothing);
-      expect(find.byType(TilikView), findsOneWidget);
+      expect(find.byType(TilikAnimated), findsOneWidget);
     });
 
     testWidgets('takes no space at all when switched off in Settings', (tester) async {
@@ -237,6 +242,7 @@ void main() {
         ),
       );
       expect(find.byType(TilikView), findsNothing);
+      expect(find.byType(TilikAnimated), findsNothing);
       expect(tester.getSize(find.byType(TilikCompanion)), Size.zero);
     });
   });

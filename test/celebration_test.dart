@@ -19,6 +19,7 @@ import 'package:scam_hunter/state/app_scope.dart';
 import 'package:scam_hunter/state/app_state.dart';
 import 'package:scam_hunter/app.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:scam_hunter/mascot/tilik_animated.dart';
 
 /// The safe action of the first case, and the unsafe one.
 final _bestAction = allCases.first.actions.indexWhere((a) => a.quality == ActionQuality.best);
@@ -116,6 +117,9 @@ class _FailingBundle extends CachingAssetBundle {
 }
 
 void main() {
+  // These tests wait for screens to settle; TILIK's idle loop would never let them.
+  setUp(() => TilikAnimated.debugLoop = false);
+  tearDown(() => TilikAnimated.debugLoop = true);
   setUp(() => SharedPreferences.setMockInitialValues({'lang': 'en', 'onboarded': true}));
 
   // -------------------------------------------------------------------------

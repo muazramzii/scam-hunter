@@ -25,6 +25,7 @@ import 'package:scam_hunter/state/app_state.dart';
 import 'package:scam_hunter/ui/components.dart';
 import 'package:scam_hunter/ui/verdict_choice.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:scam_hunter/mascot/tilik_animated.dart';
 
 CaseResult _result(
   ScamCase c, {
@@ -85,6 +86,9 @@ Map<String, Object> _solved(List<String> ids) => {
 };
 
 void main() {
+  // These tests wait for screens to settle; TILIK's idle loop would never let them.
+  setUp(() => TilikAnimated.debugLoop = false);
+  tearDown(() => TilikAnimated.debugLoop = true);
   setUp(() => SharedPreferences.setMockInitialValues({}));
 
   Finder verdictSide(String title) => find.descendant(of: find.byType(VerdictChoice), matching: find.text(title));

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:scam_hunter/ui/motion.dart';
+import 'package:scam_hunter/mascot/tilik_animated.dart';
 
 Widget _host(Widget child, {bool reduce = false}) => MediaQuery(
   data: MediaQueryData(disableAnimations: reduce),
@@ -11,6 +12,9 @@ double _opacityOf(WidgetTester tester, Finder f) =>
     tester.widget<Opacity>(find.ancestor(of: f, matching: find.byType(Opacity)).first).opacity;
 
 void main() {
+  // These tests wait for screens to settle; TILIK's idle loop would never let them.
+  setUp(() => TilikAnimated.debugLoop = false);
+  tearDown(() => TilikAnimated.debugLoop = true);
   testWidgets('Reveal starts hidden, waits for its delay, then settles fully visible', (tester) async {
     await tester.pumpWidget(_host(const Reveal(delay: Duration(milliseconds: 200), child: Text('x'))));
     expect(_opacityOf(tester, find.text('x')), 0);

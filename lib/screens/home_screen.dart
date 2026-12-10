@@ -5,6 +5,7 @@ import '../l10n/gen/app_localizations.dart';
 import '../logic/progression.dart';
 import '../mascot/celebration_events.dart';
 import '../mascot/celebration_widgets.dart';
+import '../mascot/tilik_animated.dart';
 import '../mascot/tilik_expression.dart';
 import '../mascot/tilik_view.dart';
 import '../models/case_model.dart';
@@ -285,7 +286,8 @@ class _DailyChallenge extends StatelessWidget {
                       ),
                     ),
                     const SizedBox(width: Sp.s),
-                    // TILIK reflects today's mission: ready to claim, done, or still going.
+                    // TILIK reflects today's mission: ready to claim, done, or breathing
+                    // quietly while it is still under way.
                     // It steps out of sight (keeping its space) while the bigger TILIK
                     // below is cheering, so there are never two of them.
                     ListenableBuilder(
@@ -296,16 +298,21 @@ class _DailyChallenge extends StatelessWidget {
                             maintainSize: true,
                             maintainAnimation: true,
                             maintainState: true,
-                            child: child!,
+                            // Paused while hidden: the cheer below has priority.
+                            child: TickerMode(enabled: !(app.celebrations.active?.onHome ?? false), child: child!),
                           ),
-                      child: TilikView(
-                        expression:
-                            claimed
-                                ? TilikExpression.proud
-                                : app.canClaimMission
-                                ? TilikExpression.celebrating
-                                : TilikExpression.idle,
-                        height: 56,
+                      child: SizedBox(
+                        width: tilikFigureWidth(84),
+                        height: 84,
+                        child: Center(
+                          child:
+                              claimed || app.canClaimMission
+                                  ? TilikView(
+                                    expression: claimed ? TilikExpression.proud : TilikExpression.celebrating,
+                                    height: 56,
+                                  )
+                                  : const TilikAnimated(height: 84),
+                        ),
                       ),
                     ),
                   ],

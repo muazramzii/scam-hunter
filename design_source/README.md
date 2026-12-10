@@ -5,7 +5,7 @@ This folder contains individually organized animation assets for Scam Hunter V2.
 ## Current contents
 
 - `01_TILIK_Celebrate/` — TILIK celebration/reward animation (4 frames, transparent GIF).
-- `02_TILIK_Idle/` — TILIK idle breathing loop (8 frames of 180 ms, transparent GIF and PNG frames). See the note below.
+- `02_TILIK_Idle/`: TILIK idle breathing loop (8 frames of 180 ms, transparent GIF and PNG frames). See the note below.
 
 ## Planned next assets
 

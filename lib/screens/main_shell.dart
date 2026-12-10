@@ -47,13 +47,19 @@ class _MainShellState extends State<MainShell> with SingleTickerProviderStateMix
           opacity: curve,
           child: SlideTransition(
             position: Tween(begin: const Offset(0, 0.012), end: Offset.zero).animate(curve),
+            // Hidden tabs keep their state but not their clocks, so nothing
+            // (TILIK's idle loop, counters) keeps ticking out of sight.
             child: IndexedStack(
               index: _tab,
               children: [
-                HomeScreen(onOpenCases: () => _goTo(1)),
-                const CaseListScreen(),
-                const LearnScreen(),
-                const ProfileScreen(),
+                for (final (i, tab)
+                    in [
+                      HomeScreen(onOpenCases: () => _goTo(1)),
+                      const CaseListScreen(),
+                      const LearnScreen(),
+                      const ProfileScreen(),
+                    ].indexed)
+                  TickerMode(enabled: i == _tab, child: tab),
               ],
             ),
           ),
