@@ -49,6 +49,13 @@ class MascotReaction {
   final TilikVoice? voice;
 }
 
+/// What TILIK says on Home. A new player is welcomed to the game; a returning
+/// one gets the [GameEvent.welcome] line instead. Both end on [homeRestLine],
+/// which stays in the bubble.
+const homeHelloLine = L('Hai, Penyiasat!', 'Hey, Investigator!');
+const homeWelcomeLine = L('Selamat datang ke Scam Hunter!', 'Welcome to Scam Hunter!');
+const homeRestLine = L('Jom siasat kes hari ini!', 'Let\'s investigate today\'s case!');
+
 /// Reactions per event, in the order they are used so the same line is not
 /// repeated on every tap. All lines are supportive: a mistake is a learning
 /// moment, never something to be ashamed of.

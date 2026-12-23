@@ -25,6 +25,7 @@ import 'package:scam_hunter/state/app_state.dart';
 import 'package:scam_hunter/ui/components.dart';
 import 'package:scam_hunter/ui/verdict_choice.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:scam_hunter/mascot/home_greeting.dart';
 import 'package:scam_hunter/mascot/tilik_animated.dart';
 
 CaseResult _result(
@@ -634,7 +635,8 @@ void main() {
       // Home is still reachable, and the back button from Learn returns to Home.
       await tester.tap(find.descendant(of: find.byType(NavigationBar), matching: find.text('Home')));
       await tester.pumpAndSettle();
-      expect(find.text('Daily challenge'), findsOneWidget);
+      expect(find.byType(HomeGreeting), findsOneWidget);
+      await tester.scrollUntilVisible(find.text('Daily challenge'), 200, scrollable: find.byType(Scrollable).first);
     });
 
     testWidgets('the Survival Kit leads with NSRC 997 and shows its review date', (tester) async {

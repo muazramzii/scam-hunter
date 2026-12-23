@@ -724,7 +724,7 @@ void main() {
       final state = await pumpHome(tester, xp: 80);
       expect(state.level, 1);
       final claim = find.byIcon(Icons.redeem_outlined);
-      await tester.ensureVisible(claim);
+      await tester.scrollUntilVisible(claim, 120, scrollable: find.byType(Scrollable).first);
       await tester.pumpAndSettle();
       await tester.tap(claim);
       await tester.pump();
@@ -767,7 +767,7 @@ void main() {
     testWidgets('a reward that does not raise the level does not celebrate', (tester) async {
       final state = await pumpHome(tester, xp: 0);
       final claim = find.byIcon(Icons.redeem_outlined);
-      await tester.ensureVisible(claim);
+      await tester.scrollUntilVisible(claim, 120, scrollable: find.byType(Scrollable).first);
       await tester.pumpAndSettle();
       await tester.tap(claim);
       await tester.pump();

@@ -96,7 +96,7 @@ void main() {
     test('plays the pack in its own order and timing, from five distinct pictures', () {
       expect([for (final i in tilikIdleSprite.sequence) tilikIdleSprite.frames[i]], _packOrder);
       expect(tilikIdleSprite.frameDuration, const Duration(milliseconds: _frameMs));
-      expect(tilikIdleSprite.loop, const Duration(milliseconds: _frameMs * 8));
+      expect(tilikIdleSprite.duration, const Duration(milliseconds: _frameMs * 8));
       expect(tilikIdleSprite.frames.toSet(), hasLength(5));
       expect(tilikIdleSprite.frames[tilikIdleSprite.still], _static, reason: 'the supplied static picture');
     });
@@ -164,8 +164,11 @@ void main() {
       for (var i = 0; i < 4; i++) {
         await tester.pump(const Duration(seconds: 1));
       }
-      expect(find.byType(TilikAnimated), findsWidgets);
-      expect(_loaded(tester).where((a) => a.contains('/idle/')).toSet(), {_static});
+      // On Cases, where TILIK is always at rest (Home shows his greeting).
+      await tester.tap(find.descendant(of: find.byType(NavigationBar), matching: find.text('Cases')));
+      await tester.pump(const Duration(seconds: 1));
+      expect(find.byType(TilikAnimated), findsOneWidget);
+      expect(_loaded(tester), [_static]);
     });
 
     testWidgets('turning reduced motion on and off stops and restarts the same loop', (tester) async {
@@ -233,7 +236,7 @@ void main() {
     });
 
     testWidgets('the states without pictures yet show the drawn pose and run no clock', (tester) async {
-      for (final state in TilikAnimationState.values.where((s) => s != TilikAnimationState.idle)) {
+      for (final state in TilikAnimationState.values.where((s) => !tilikSprites.containsKey(s))) {
         await tester.pumpWidget(_harness(TilikAnimated(state: state, height: 120)));
         final view = tester.widget<TilikView>(find.byType(TilikView));
         expect(view.expression, state.expression, reason: '$state');
@@ -391,41 +394,40 @@ void main() {
       }
     });
 
-    testWidgets('Home: TILIK is idle while the daily mission is under way, not once it can be claimed', (tester) async {
-      await open(tester);
-      expect(onScreen('HomeScreen'), findsOneWidget);
-      final under = tester.getRect(find.byType(TilikAnimated).first);
+    testWidgets('Home: the mission card has a TILIK only once there is something to react to', (tester) async {
+      Finder inCard(TilikExpression e) =>
+          find.byWidgetPredicate((w) => w is TilikView && w.expression == e, skipOffstage: false);
+      Future<void> showCard() =>
+          tester.scrollUntilVisible(find.text('Daily challenge'), 200, scrollable: find.byType(Scrollable).first);
 
-      await open(
-        tester,
-        extra: {'missionDate': dateKey(DateTime.now()), 'missionProgress': 3, 'missionClaimed': false},
-      );
-      expect(onScreen('HomeScreen'), findsNothing, reason: 'a finished mission is cheered, not idle');
-      final cheer = find.byWidgetPredicate((w) => w is TilikView && w.expression == TilikExpression.celebrating);
-      expect(cheer, findsOneWidget);
-      // Same box, so the card does not jump.
-      final box = find.ancestor(of: cheer, matching: find.byWidgetPredicate((w) => w is SizedBox && w.height == 84));
-      expect(tester.getSize(box).width, moreOrLessEquals(under.width));
-      expect(tester.getSize(box).height, moreOrLessEquals(under.height));
+      await open(tester);
+      await showCard();
+      expect(find.byType(TilikView), findsNothing, reason: 'under way: TILIK is beside the greeting only');
+
+      final today = {'missionDate': dateKey(DateTime.now()), 'missionProgress': 3};
+      await tester.pumpWidget(const SizedBox());
+      await open(tester, extra: {...today, 'missionClaimed': false});
+      await showCard();
+      expect(inCard(TilikExpression.celebrating), findsOneWidget);
+
+      await tester.pumpWidget(const SizedBox());
+      await open(tester, extra: {...today, 'missionClaimed': true});
+      await showCard();
+      expect(inCard(TilikExpression.proud), findsOneWidget);
     });
 
-    testWidgets('Home: the idle TILIK steps aside, paused, while a level-up is being celebrated', (tester) async {
+    testWidgets('Home: the idle TILIK stands still while a level-up is being celebrated', (tester) async {
       final state = await open(tester);
-      Element idle() => find.byType(TilikAnimated, skipOffstage: false).evaluate().first;
+      Element idle() => find.byType(TilikAnimated).evaluate().single;
       expect(TickerMode.of(idle()), isTrue);
       state.celebrations.enqueue([
         const CelebrationEvent(kind: CelebrationKind.levelUp, id: 'level:test', onHome: true),
       ]);
       await tester.pump();
-      await tester.pump();
-      final hidden = tester.widget<Visibility>(
-        find.ancestor(of: find.byType(TilikAnimated).first, matching: find.byType(Visibility)).first,
-      );
-      expect(hidden.visible, isFalse, reason: 'the celebration has priority');
-      expect(TickerMode.of(idle()), isFalse, reason: 'and the idle loop does not run underneath');
+      expect(TickerMode.of(idle()), isFalse, reason: 'the celebration has priority');
       state.celebrations.cancel();
       await tester.pump();
-      expect(TickerMode.of(idle()), isTrue, reason: 'idle comes back afterwards');
+      expect(TickerMode.of(idle()), isTrue, reason: 'idle goes on afterwards');
     });
   });
 }

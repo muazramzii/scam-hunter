@@ -203,6 +203,16 @@ class AppState extends ChangeNotifier {
   /// What TILIK is celebrating right now. Kept in memory only: it is about this session.
   final CelebrationController celebrations = CelebrationController();
 
+  bool _homeGreeted = false;
+
+  /// True the first time it is asked after the app starts, then false. TILIK's
+  /// hello on Home uses it to play once per session, however often Home is
+  /// rebuilt. In memory only, so the next session gets its own hello.
+  bool takeHomeGreeting() {
+    if (_homeGreeted) return false;
+    return _homeGreeted = true;
+  }
+
   static const _kLang = 'lang';
   static const _kName = 'name';
   static const _kOnboarded = 'onboarded';

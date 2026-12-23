@@ -8,24 +8,30 @@ import '../ui/motion.dart';
 import 'tilik_expression.dart';
 import 'tilik_view.dart';
 
-/// The states TILIK can be animated in. Only [idle] has its own pictures so
-/// far; the others are drawn by the vector [TilikView] until theirs are added
-/// to [tilikSprites].
+/// The states TILIK can be animated in. Only [idle] and [greeting] have their
+/// own pictures so far; the others are drawn by the vector [TilikView] until
+/// theirs are added to [tilikSprites].
 enum TilikAnimationState {
   idle(TilikExpression.idle),
+  greeting(TilikExpression.happy, L('TILIK melambai tanda hai', 'TILIK waves hello')),
   celebrating(TilikExpression.celebrating),
   thinking(TilikExpression.thinking),
   surprised(TilikExpression.surprised),
   warning(TilikExpression.warning);
 
-  const TilikAnimationState(this.expression);
+  const TilikAnimationState(this.expression, [this._description]);
 
-  /// The drawn pose used while this state has no pictures. Its description is
-  /// what screen readers hear.
+  /// The drawn pose used while this state has no pictures, or when they cannot
+  /// be loaded.
   final TilikExpression expression;
+  final L? _description;
+
+  /// What screen readers hear.
+  L get description => _description ?? expression.description;
 }
 
-/// A looping picture sequence for one state.
+/// The picture sequence for one state: a loop, or a one-shot that stops on its
+/// last picture.
 class TilikSprite {
   const TilikSprite({
     required this.frames,
@@ -33,6 +39,8 @@ class TilikSprite {
     required this.frameDuration,
     required this.still,
     required this.size,
+    this.loops = true,
+    this.lead = Duration.zero,
   });
 
   /// Each distinct picture once.
@@ -49,7 +57,20 @@ class TilikSprite {
   /// Pixel size of every frame.
   final Size size;
 
-  Duration get loop => frameDuration * sequence.length;
+  /// False for a sequence that plays once and stops.
+  final bool loops;
+
+  /// How long the first picture is held before the sequence starts.
+  final Duration lead;
+
+  /// One pass, from start to end.
+  Duration get duration => lead + frameDuration * sequence.length;
+
+  /// Position in [sequence] at [progress] (0 to 1) of [duration].
+  int stepAt(double progress) {
+    final t = progress * duration.inMicroseconds - lead.inMicroseconds;
+    return (t / frameDuration.inMicroseconds).floor().clamp(0, sequence.length - 1);
+  }
 }
 
 /// TILIK breathing at rest (see design_source/02_TILIK_Idle).
@@ -71,11 +92,37 @@ const tilikIdleSprite = TilikSprite(
   size: Size(461, 576),
 );
 
-/// The states that have pictures of their own.
-const tilikSprites = {TilikAnimationState.idle: tilikIdleSprite};
+/// TILIK waving hello, once (see design_source/03_TILIK_Greeting).
+///
+/// The pack has four pictures: friendly, hand coming up, hand high, hand down.
+/// One straight pass raises the hand only once, so the two raised pictures are
+/// repeated to make three waves: 01 02 03 02 03 02 03 04, at the pack's own
+/// 180 ms each. The short [TilikSprite.lead] lets the page finish arriving.
+///
+/// The pictures are cropped so that TILIK's feet are in the same place in all
+/// four, and in the same place as in [tilikIdleSprite] when both are centred.
+const tilikGreetingSprite = TilikSprite(
+  frames: [
+    'assets/tilik/greeting/tilik_greeting_static.png',
+    'assets/tilik/greeting/tilik_greeting_02.png',
+    'assets/tilik/greeting/tilik_greeting_03.png',
+    'assets/tilik/greeting/tilik_greeting_04.png',
+  ],
+  sequence: [0, 1, 2, 1, 2, 1, 2, 3],
+  frameDuration: Duration(milliseconds: 180),
+  still: 0,
+  size: Size(436, 436),
+  loops: false,
+  lead: Duration(milliseconds: 420),
+);
 
-/// Width of the whole figure at [height]; the same for the pictures and the drawn TILIK.
-double tilikFigureWidth(double height) => height * tilikIdleSprite.size.width / tilikIdleSprite.size.height;
+/// The states that have pictures of their own.
+const tilikSprites = {TilikAnimationState.idle: tilikIdleSprite, TilikAnimationState.greeting: tilikGreetingSprite};
+
+/// Width TILIK takes at [height] in [state]. A state without pictures takes
+/// the same width as idle, which also fits the drawn TILIK.
+double tilikFigureWidth(double height, [TilikAnimationState state = TilikAnimationState.idle]) =>
+    height * (tilikSprites[state] ?? tilikIdleSprite).size.aspectRatio;
 
 /// The size a frame is decoded at. Rounded up to a step of 64 pixels so that
 /// TILIKs of nearly the same size share one decoded copy, and never larger
@@ -83,19 +130,39 @@ double tilikFigureWidth(double height) => height * tilikIdleSprite.size.width / 
 int tilikDecodeWidth(double width, double devicePixelRatio, Size frame) =>
     math.min(((width * devicePixelRatio) / 64).ceil() * 64, frame.width.toInt());
 
+/// Decodes the pictures of [state] at the size [height] needs, so that TILIK
+/// can change to that state without a blank moment. With reduced motion that is
+/// only the still one.
+void precacheTilik(BuildContext context, TilikAnimationState state, double height) {
+  final sprite = tilikSprites[state];
+  if (sprite == null) return;
+  final width = tilikDecodeWidth(tilikFigureWidth(height, state), MediaQuery.devicePixelRatioOf(context), sprite.size);
+  for (final asset in reducedMotion(context) ? [sprite.frames[sprite.still]] : sprite.frames) {
+    // A missing picture is handled where it is shown.
+    precacheImage(ResizeImage(AssetImage(asset), width: width), context, onError: (_, __) {});
+  }
+}
+
 /// TILIK as a whole figure in one of his [TilikAnimationState]s.
 ///
-/// A state with pictures loops them for as long as TILIK is on screen. It
-/// pauses by itself when the screen is covered or its tab is hidden, and with
-/// reduced motion it shows one still picture and loads no others. A state
-/// without pictures, or a picture that cannot be loaded, falls back to the
-/// drawn TILIK in the matching pose.
+/// A state with pictures plays them: a loop for as long as TILIK is on screen,
+/// or once, stopping on the last picture. It pauses by itself when the screen
+/// is covered or its tab is hidden, and with reduced motion it shows one still
+/// picture and loads no others. A state without pictures, or a picture that
+/// cannot be loaded, falls back to the drawn TILIK in the matching pose.
 class TilikAnimated extends StatefulWidget {
-  const TilikAnimated({super.key, this.state = TilikAnimationState.idle, required this.height, this.semanticLabel});
+  const TilikAnimated({
+    super.key,
+    this.state = TilikAnimationState.idle,
+    required this.height,
+    this.semanticLabel,
+    this.onFinished,
+  });
 
   /// Lets widget tests that wait for the screen to settle switch the loops
   /// off: a looping TILIK never lets it settle. TILIK then shows its still
-  /// picture, as with reduced motion. Leave it on in the app.
+  /// picture, as with reduced motion. One-shot states still play. Leave it on
+  /// in the app.
   @visibleForTesting
   static bool debugLoop = true;
 
@@ -104,6 +171,10 @@ class TilikAnimated extends StatefulWidget {
 
   /// Read to screen readers instead of the state's description.
   final String? semanticLabel;
+
+  /// Called when a state that plays once has reached its end. Not called for
+  /// loops, or while motion is reduced (nothing plays then).
+  final VoidCallback? onFinished;
 
   @override
   State<TilikAnimated> createState() => _TilikAnimatedState();
@@ -118,7 +189,7 @@ class _TilikAnimatedState extends State<TilikAnimated> with SingleTickerProvider
 
   TilikSprite? get _sprite => tilikSprites[widget.state];
 
-  bool get _animates => TilikAnimated.debugLoop && !reducedMotion(context);
+  bool _animates(TilikSprite sprite) => !reducedMotion(context) && (!sprite.loops || TilikAnimated.debugLoop);
 
   @override
   void didChangeDependencies() {
@@ -139,18 +210,28 @@ class _TilikAnimatedState extends State<TilikAnimated> with SingleTickerProvider
   /// Runs the clock only when there is something to animate.
   void _sync() {
     final sprite = _sprite;
-    if (sprite == null || !_animates) {
+    if (sprite == null || !_animates(sprite)) {
       _clock?.stop();
       return;
     }
-    final clock = _clock ??= AnimationController(vsync: this)..addListener(_tick);
-    if (clock.duration != sprite.loop) clock.duration = sprite.loop;
-    if (!clock.isAnimating) clock.repeat();
+    final clock =
+        _clock ??=
+            AnimationController(vsync: this)
+              ..addListener(_tick)
+              ..addStatusListener(_onStatus);
+    if (clock.isAnimating) return;
+    clock.duration = sprite.duration;
+    if (sprite.loops) {
+      clock.repeat();
+    } else if (!clock.isCompleted) {
+      clock.forward();
+    }
   }
 
-  void _tick() {
-    final n = _sprite?.sequence.length ?? 1;
-    _step.value = math.min((_clock!.value * n).floor(), n - 1);
+  void _tick() => _step.value = _sprite?.stepAt(_clock!.value) ?? 0;
+
+  void _onStatus(AnimationStatus status) {
+    if (status == AnimationStatus.completed) widget.onFinished?.call();
   }
 
   @override
@@ -164,7 +245,7 @@ class _TilikAnimatedState extends State<TilikAnimated> with SingleTickerProvider
   Widget build(BuildContext context) {
     final lang = context.getInheritedWidgetOfExactType<AppScope>()?.notifier?.lang ?? Lang.ms;
     final height = widget.height;
-    final width = tilikFigureWidth(height);
+    final width = tilikFigureWidth(height, widget.state);
     final sprite = _sprite;
     final drawn = TilikView(expression: widget.state.expression, height: height, bust: false);
 
@@ -184,12 +265,12 @@ class _TilikAnimatedState extends State<TilikAnimated> with SingleTickerProvider
         errorBuilder: (_, __, ___) => drawn,
       );
       art =
-          !_animates
+          !_animates(sprite)
               ? frame(sprite.still)
               : ValueListenableBuilder<int>(
                 valueListenable: _step,
                 builder: (context, step, _) {
-                  final current = sprite.sequence[step];
+                  final current = sprite.sequence[math.min(step, sprite.sequence.length - 1)];
                   // Every picture stays in the tree, so each is decoded once and
                   // the switch from one to the next never flickers.
                   return Stack(
@@ -204,7 +285,7 @@ class _TilikAnimatedState extends State<TilikAnimated> with SingleTickerProvider
 
     return Semantics(
       image: true,
-      label: widget.semanticLabel ?? widget.state.expression.description.of(lang),
+      label: widget.semanticLabel ?? widget.state.description.of(lang),
       child: ExcludeSemantics(child: RepaintBoundary(child: SizedBox(width: width, height: height, child: art))),
     );
   }

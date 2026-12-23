@@ -2,6 +2,8 @@ import 'dart:ui' show lerpDouble;
 
 import 'package:flutter/material.dart';
 
+import '../mascot/home_greeting.dart';
+import '../mascot/tilik_animated.dart';
 import '../state/app_scope.dart';
 import '../ui/components.dart';
 import '../ui/tokens.dart';
@@ -36,6 +38,9 @@ class _SplashScreenState extends State<SplashScreen> with SingleTickerProviderSt
     _started = true;
     final reduce = MediaQuery.of(context).disableAnimations;
     reduce ? _anim.value = 1 : _anim.forward();
+    // TILIK waves as soon as Home opens. Without this, a slow phone could still
+    // be decoding his pictures when the wave is already over.
+    precacheTilik(context, TilikAnimationState.greeting, HomeGreeting.heightFor(MediaQuery.sizeOf(context)));
     Future.delayed(Duration(milliseconds: reduce ? 500 : 1800), _goNext);
   }
 

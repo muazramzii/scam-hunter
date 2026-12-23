@@ -5,7 +5,7 @@ import '../l10n/gen/app_localizations.dart';
 import '../logic/progression.dart';
 import '../mascot/celebration_events.dart';
 import '../mascot/celebration_widgets.dart';
-import '../mascot/tilik_animated.dart';
+import '../mascot/home_greeting.dart';
 import '../mascot/tilik_expression.dart';
 import '../mascot/tilik_view.dart';
 import '../models/case_model.dart';
@@ -44,8 +44,10 @@ class HomeScreen extends StatelessWidget {
         children: [
           LargeTitle(
             greeting(s, name, DateTime.now()),
-            padding: const EdgeInsets.fromLTRB(Sp.gutter, Sp.s, Sp.gutter, Sp.l),
+            padding: const EdgeInsets.fromLTRB(Sp.gutter, Sp.s, Sp.gutter, Sp.s),
           ),
+          const HomeGreeting(),
+          const SizedBox(height: Sp.l),
           const _LevelBlock(),
           const SizedBox(height: Sp.xl),
           Reveal(
@@ -285,36 +287,28 @@ class _DailyChallenge extends StatelessWidget {
                         style: T.body.copyWith(fontWeight: FontWeight.w600),
                       ),
                     ),
-                    const SizedBox(width: Sp.s),
-                    // TILIK reflects today's mission: ready to claim, done, or breathing
-                    // quietly while it is still under way.
-                    // It steps out of sight (keeping its space) while the bigger TILIK
-                    // below is cheering, so there are never two of them.
-                    ListenableBuilder(
-                      listenable: app.celebrations,
-                      builder:
-                          (context, child) => Visibility(
-                            visible: !(app.celebrations.active?.onHome ?? false),
-                            maintainSize: true,
-                            maintainAnimation: true,
-                            maintainState: true,
-                            // Paused while hidden: the cheer below has priority.
-                            child: TickerMode(enabled: !(app.celebrations.active?.onHome ?? false), child: child!),
-                          ),
-                      child: SizedBox(
-                        width: tilikFigureWidth(84),
-                        height: 84,
-                        child: Center(
-                          child:
-                              claimed || app.canClaimMission
-                                  ? TilikView(
-                                    expression: claimed ? TilikExpression.proud : TilikExpression.celebrating,
-                                    height: 56,
-                                  )
-                                  : const TilikAnimated(height: 84),
+                    // TILIK reacts to a finished mission: ready to claim, then done. While
+                    // it is under way he is only at the top of the page, beside the greeting.
+                    // He steps out of sight (keeping his space) while the bigger TILIK
+                    // below is cheering, so this card never has two of them.
+                    if (claimed || app.canClaimMission) ...[
+                      const SizedBox(width: Sp.s),
+                      ListenableBuilder(
+                        listenable: app.celebrations,
+                        builder:
+                            (context, child) => Visibility(
+                              visible: !(app.celebrations.active?.onHome ?? false),
+                              maintainSize: true,
+                              maintainAnimation: true,
+                              maintainState: true,
+                              child: child!,
+                            ),
+                        child: TilikView(
+                          expression: claimed ? TilikExpression.proud : TilikExpression.celebrating,
+                          height: 56,
                         ),
                       ),
-                    ),
+                    ],
                   ],
                 ),
                 const SizedBox(height: Sp.m),
