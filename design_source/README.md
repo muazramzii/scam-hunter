@@ -6,6 +6,7 @@ This folder contains individually organized animation assets for Scam Hunter V2.
 
 - `01_TILIK_Celebrate/` — TILIK celebration/reward animation (4 frames, transparent GIF).
 - `02_TILIK_Idle/`: TILIK idle breathing loop (8 frames of 180 ms, transparent GIF and PNG frames). See the note below.
+- `03_TILIK_Greeting/`: TILIK waving hello (4 frames of 180 ms, transparent GIF and PNG frames). See the note below.
 
 ## Planned next assets
 
@@ -31,3 +32,22 @@ The pack's `frame_04.png`, `frame_05.png` and `frame_08.png` are byte-identical 
 
 The app ships these five pictures from `assets/tilik/idle/`, all cropped with the same box
 (x 89 to 550, y 27 to 603 of the 640 x 640 canvas) to drop empty margin. Pixels are unchanged.
+
+## Note on 03_TILIK_Greeting (added when the pack was integrated)
+
+The pack's `frame_01.png` is byte-identical to `tilik_greeting_static.png`, so only the static
+file is kept here.
+
+TILIK stands up to 28 px further left or right from one supplied frame to the next, which would
+make him slide while waving. The app's copies in `assets/tilik/greeting/` are 436 x 436 crops of
+the 887 x 443 canvas with one box per frame, chosen so that his feet stay in the same place:
+
+| Frame | Crop starts at (x, y) |
+|---|---|
+| static (01) | 257, 7 |
+| 02 | 229, 7 |
+| 03 | 248, 5 |
+| 04 | 231, 5 |
+
+Pixels are unchanged. The box also puts his feet where the idle pictures have them, so he does
+not step sideways when the wave ends.
