@@ -76,9 +76,14 @@ class Seg {
 // Evidence artifacts: what the player examines.
 // ---------------------------------------------------------------------------
 
+/// What the player is looking at. Says nothing about whether it is genuine.
+enum EvidenceKind { sms, chat, call, email, website }
+
 sealed class Artifact {
   const Artifact(this.tabLabel);
   final L tabLabel;
+
+  EvidenceKind get kind;
 
   /// Every tappable segment in this artifact.
   Iterable<Seg> get segs;
@@ -109,6 +114,13 @@ class ChatArtifact extends Artifact {
   final Seg? contactSub;
   final List<ChatMessage> messages;
   final L? dayLabel;
+
+  @override
+  EvidenceKind get kind => switch (style) {
+    ChatStyle.sms => EvidenceKind.sms,
+    ChatStyle.messenger => EvidenceKind.chat,
+    ChatStyle.call => EvidenceKind.call,
+  };
 
   /// The player's own (outgoing) messages aren't tappable.
   @override
@@ -147,6 +159,9 @@ class EmailArtifact extends Artifact {
   final String time;
 
   @override
+  EvidenceKind get kind => EvidenceKind.email;
+
+  @override
   Iterable<Seg> get segs => [fromName, fromAddress, to, ...subject, for (final b in body) ...b.segs];
 }
 
@@ -165,6 +180,9 @@ class WebArtifact extends Artifact {
 
   /// Rendered as an app screen (no address bar) rather than a browser.
   final bool isApp;
+
+  @override
+  EvidenceKind get kind => EvidenceKind.website;
 
   @override
   Iterable<Seg> get segs => [if (!isApp) url, for (final b in body) ...b.segs];

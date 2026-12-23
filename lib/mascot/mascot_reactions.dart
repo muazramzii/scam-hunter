@@ -47,6 +47,10 @@ class MascotReaction {
 
   /// Optional spoken version of the reaction.
   final TilikVoice? voice;
+
+  /// TILIK looking at the evidence with the player. The quietest reaction: every
+  /// other one may interrupt it, and it interrupts none of them.
+  bool get isThinking => expression == TilikExpression.thinking;
 }
 
 /// What TILIK says on Home. A new player is welcomed to the game; a returning
@@ -73,11 +77,15 @@ const Map<GameEvent, List<MascotReaction>> mascotReactions = {
       voice: TilikVoice.letsInvestigate,
     ),
   ],
+  // One line per kind of evidence, in the order of EvidenceKind: SMS, chat,
+  // call, email, website. The kind is all that decides the line, so TILIK never
+  // hints at the verdict.
   GameEvent.evidenceOpened: [
-    MascotReaction(
-      TilikExpression.thinking,
-      L('Hmm... mari kita periksa dengan teliti.', 'Hmm... let\'s inspect this carefully.'),
-    ),
+    MascotReaction(TilikExpression.thinking, L('Cuba baca dengan teliti.', 'Read it carefully.')),
+    MascotReaction(TilikExpression.thinking, L('Apa yang kamu perasan?', 'What do you notice?')),
+    MascotReaction(TilikExpression.thinking, L('Hmm... mari kita periksa.', 'Hmm... let\'s take a closer look.')),
+    MascotReaction(TilikExpression.thinking, L('Setiap bukti perlu diperiksa.', 'Every piece of evidence matters.')),
+    MascotReaction(TilikExpression.thinking, L('Jangan terburu-buru membuat keputusan.', 'Don\'t rush your decision.')),
   ],
   GameEvent.firstClueFound: [
     MascotReaction(

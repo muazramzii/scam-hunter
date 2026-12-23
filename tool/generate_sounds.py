@@ -117,6 +117,17 @@ def hint():
     return fade_tail(normalize(b, 0.30), SFX_RATE)
 
 
+def think():
+    """TILIK looks closer: three soft, low bells that climb and stop on an open
+    second, like a question. Slower and lower than found() and hint(), so it
+    never sounds like an answer."""
+    b = buffer(0.9, SFX_RATE)
+    add_bell(b, SFX_RATE, 0.00, note("B4"), 0.7, 0.10, attack=0.008)
+    add_bell(b, SFX_RATE, 0.11, note("E5"), 0.8, 0.12, attack=0.008)
+    add_bell(b, SFX_RATE, 0.24, note("F#5"), 0.7, 0.20, attack=0.008)
+    return fade_tail(normalize(b, 0.28), SFX_RATE)
+
+
 def confirm():
     """Submitting an answer: a short, rounded thunk."""
     b = buffer(0.25, SFX_RATE)
@@ -444,7 +455,7 @@ if __name__ == "__main__":
     os.makedirs(voice_out, exist_ok=True)
     for fn in (tap, found, miss, hint, confirm, success, gentle, coin,
                message_arrive, good_sign, stamp_scam, stamp_legit, level_up,
-               achievement, chapter_unlock, confetti):
+               achievement, chapter_unlock, confetti, think):
         write(fn.__name__ + ".wav", fn(), SFX_RATE)
     write("ambient_loop.wav", ambient(), MUSIC_RATE)
     write("music_investigation.wav", investigation(), MUSIC_RATE)

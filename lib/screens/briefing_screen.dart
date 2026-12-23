@@ -2,11 +2,14 @@ import 'package:flutter/material.dart';
 
 import '../l10n/gen/app_localizations.dart';
 import '../l10n/lang.dart';
+import '../mascot/tilik_animated.dart';
+import '../mascot/tilik_companion.dart';
 import '../models/case_model.dart';
 import '../state/app_scope.dart';
 import '../ui/components.dart';
 import '../ui/labels.dart';
 import '../ui/motion.dart';
+import '../ui/speech_bubble.dart';
 import '../ui/tokens.dart';
 import '../story/case_stories.dart';
 import '../story/story_screen.dart';
@@ -77,20 +80,10 @@ class BriefingScreen extends StatelessWidget {
       _Prose(scamCase.background.of(lang)),
       SectionHeading(s.objective),
       // The instruction the player carries into the case: the page's one panel.
-      Padding(
-        padding: const EdgeInsets.symmetric(horizontal: Sp.gutter - 4),
-        child: InkPanel(
-          color: C.sky,
-          child: Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              const Icon(Icons.search_rounded, color: C.ink, size: 24),
-              const SizedBox(width: Sp.m),
-              Expanded(child: Text(scamCase.objective.of(lang), style: T.body.copyWith(fontWeight: FontWeight.w600))),
-            ],
-          ),
-        ),
-      ),
+      if (context.app.companion)
+        _ObjectiveFromTilik(scamCase.objective.of(lang))
+      else
+        _ObjectivePanel(scamCase.objective.of(lang)),
       if (storyFor(scamCase.id).isNotEmpty)
         Padding(
           padding: const EdgeInsets.fromLTRB(Sp.gutter - 8, Sp.s, Sp.gutter, 0),
@@ -140,5 +133,92 @@ class _Prose extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(padding: const EdgeInsets.symmetric(horizontal: Sp.gutter), child: Text(text, style: T.body));
+  }
+}
+
+/// The objective as TILIK puts it to the player: he thinks it over once when the
+/// page has arrived, then rests.
+class _ObjectiveFromTilik extends StatefulWidget {
+  const _ObjectiveFromTilik(this.text);
+  final String text;
+
+  @override
+  State<_ObjectiveFromTilik> createState() => _ObjectiveFromTilikState();
+}
+
+class _ObjectiveFromTilikState extends State<_ObjectiveFromTilik> with PageArrival, AutomaticKeepAliveClientMixin {
+  bool _thinking = false;
+
+  /// Scrolling away and back must not make him think again.
+  @override
+  bool get wantKeepAlive => true;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    precacheTilik(context, TilikAnimationState.thinking, TilikCompanion.heightFor(MediaQuery.sizeOf(context)));
+  }
+
+  @override
+  void onPageArrived() => setState(() => _thinking = true);
+
+  @override
+  Widget build(BuildContext context) {
+    super.build(context);
+    final height = TilikCompanion.heightFor(MediaQuery.sizeOf(context));
+    // With reduced motion there is nothing to return from, so the picture stays.
+    final thinking = _thinking || reducedMotion(context);
+    return Padding(
+      // The pictures have some empty space on the left, so this lines TILIK up with the text.
+      padding: const EdgeInsets.fromLTRB(Sp.gutter - Sp.m, 0, Sp.gutter, 0),
+      child: Row(
+        children: [
+          SizedBox(
+            width: tilikFigureWidth(height, TilikAnimationState.thinking),
+            height: height,
+            child: Center(
+              child: TilikAnimated(
+                state: thinking ? TilikAnimationState.thinking : TilikAnimationState.idle,
+                height: height,
+                onFinished: () => setState(() => _thinking = false),
+              ),
+            ),
+          ),
+          const SizedBox(width: Sp.s),
+          Expanded(
+            child: SpeechBubble(
+              speaker: context.s.tilikName,
+              text: widget.text,
+              fill: C.sky,
+              style: T.body.copyWith(fontWeight: FontWeight.w600),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// The objective when the player has switched TILIK off.
+class _ObjectivePanel extends StatelessWidget {
+  const _ObjectivePanel(this.text);
+  final String text;
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: Sp.gutter - 4),
+      child: InkPanel(
+        color: C.sky,
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            const Icon(Icons.search_rounded, color: C.ink, size: 24),
+            const SizedBox(width: Sp.m),
+            Expanded(child: Text(text, style: T.body.copyWith(fontWeight: FontWeight.w600))),
+          ],
+        ),
+      ),
+    );
   }
 }

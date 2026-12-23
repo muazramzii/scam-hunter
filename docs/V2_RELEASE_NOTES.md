@@ -9,8 +9,8 @@ unchanged. Version in `pubspec.yaml` is still `1.0.0+1`; bump it before publishi
 **TILIK, a Malayan tapir detective**
 - 12 vector poses; reacts to what you do (first clue, red flag, good sign, wrong tap,
   hint, all evidence found, verdict, action, level up, chapter complete).
-- "TILIK says" row below the evidence (collapsible, off-switch in Settings, collapsed by
-  default on short phones). Appears on the result screen, Home, Cases (finished chapters),
+- "TILIK says" row below the evidence (collapsible, off-switch in Settings; on short phones
+  he shrinks to a portrait once there is an explanation to read). Appears on the result screen, Home, Cases (finished chapters),
   Learn, and in the Detective Challenge.
 
 **Comic story introductions**: three short panels before each case, skippable, shown once
@@ -64,8 +64,25 @@ whether the case is a scam.
 - The daily challenge card no longer has a second resting TILIK. It still shows him when the
   reward is ready or claimed.
 
+**TILIK thinks** (Part 04)
+- Investigation: when a case opens, and each time a new piece of evidence is opened (SMS, chat,
+  phone call, email, website or app), TILIK raises his magnifier and thinks it over once
+  (1.3 seconds), then rests. Going back to evidence already seen, tapping parts of it, or
+  returning from the decision page does not repeat it.
+- He says one short line that depends only on the kind of evidence, never on whether it is
+  genuine. After the first one he invites the player to start tapping, with his existing whistle.
+- Priority: finding a clue, a wrong tap or a hint takes over at once. Thinking never cuts one of
+  those short; it waits for it to finish.
+- TILIK is now a whole figure, 72 to 104 px high depending on the screen (he was a 56 px
+  portrait, 32 px on short phones).
+- Briefing: TILIK himself puts the objective to the player and thinks it over once. With the
+  companion switched off, the objective is shown in its panel as before.
+- One new soft chime as the magnifier comes up. It follows the sound effects switch and the
+  master volume.
+- Reduced motion shows the still thinking picture; the line and its screen-reader text stay.
+
 **Audio**
-- Eight new sound effects, an investigation music loop and a result sting.
+- Nine new sound effects, an investigation music loop and a result sting.
 - Separate switches for effects, TILIK's voice and music; master volume; preview buttons.
 - Music stops the moment the app leaves the screen and resumes with it.
 
@@ -77,6 +94,9 @@ whether the case is a scam.
 - The save format is versioned (`schema` = 2) and reads defensively: damaged values fall
   back to defaults instead of stopping the app.
 
+- In an investigation the evidence always keeps at least 40% of the space it shares with TILIK,
+  the explanation and the buttons. A longer explanation scrolls.
+
 ## Fixed
 - A perfect score of 100 overflowed the result screen's score row on narrow phones.
 - Audio engine failed to start in debug builds (an iOS-only option was rejected by the
@@ -87,12 +107,13 @@ whether the case is a scam.
 - No spoken voice lines (whistles plus captions only); see `V2_ASSET_INVENTORY.md`.
 - Quick Scan and Detective Challenge reuse cases you have already solved, so they are
   revision, not new content. The challenge needs two solved cases including a genuine one.
-- On a very short phone with large text, the investigation tray leaves only a few lines of
-  evidence visible (the evidence scrolls, and TILIK's row can be collapsed).
+- On a very short phone with large text, only a few lines of evidence are visible while an
+  explanation is open (both scroll, and TILIK's row can be collapsed).
 - Release build is signed with the debug key. Replace it before Play Store upload.
 - Not verified on a physical device, only on an Android emulator (Pixel 8 image).
 - Mascot similarity/trademark review and a "TILIK" name check have not been done.
-- The celebration, idle and greeting artwork have no licence file, and their painted style
-  differs from the drawn TILIK. The greeting pictures also differ a little from the idle ones
-  (larger head, no boots), which shows for a moment when the wave ends. In an investigation the two styles alternate (painted at rest, drawn for a
-  reaction) until reaction animations are supplied.
+- The celebration, idle, greeting and thinking artwork have no licence file, and their painted
+  style differs from the drawn TILIK. The greeting and thinking pictures also differ a little from
+  the idle ones (larger head, no boots), which shows for a moment when they end. In an
+  investigation the two styles alternate (painted at rest and thinking, drawn for the other
+  reactions) until those animations are supplied.

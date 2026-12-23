@@ -56,6 +56,9 @@ class Fx {
   /// New evidence appears on screen.
   static void message(BuildContext context) => _do(context, Sfx.messageArrive, null);
 
+  /// TILIK raises his magnifier. No vibration: nothing was found or tapped.
+  static void think(BuildContext context) => _do(context, Sfx.think, null);
+
   /// Submitting a decision with the wrong verdict: a calm "not quite".
   static void gentle(BuildContext context) => _do(context, Sfx.gentle, HapticFeedback.mediumImpact);
 

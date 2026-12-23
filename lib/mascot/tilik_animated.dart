@@ -8,8 +8,8 @@ import '../ui/motion.dart';
 import 'tilik_expression.dart';
 import 'tilik_view.dart';
 
-/// The states TILIK can be animated in. Only [idle] and [greeting] have their
-/// own pictures so far; the others are drawn by the vector [TilikView] until
+/// The states TILIK can be animated in. [idle], [greeting] and [thinking] have
+/// their own pictures so far; the others are drawn by the vector [TilikView] until
 /// theirs are added to [tilikSprites].
 enum TilikAnimationState {
   idle(TilikExpression.idle),
@@ -116,8 +116,34 @@ const tilikGreetingSprite = TilikSprite(
   lead: Duration(milliseconds: 420),
 );
 
+/// TILIK looking at something closely, once (see design_source/04_TILIK_Thinking):
+/// neutral, curious, magnifier up, thinking, understanding, neutral. In the
+/// pack's order and at its own 220 ms each.
+///
+/// Cropped like [tilikGreetingSprite], so his feet stay in place from idle
+/// through all six pictures and back.
+const tilikThinkingSprite = TilikSprite(
+  frames: [
+    'assets/tilik/thinking/tilik_thinking_01.png',
+    'assets/tilik/thinking/tilik_thinking_02.png',
+    'assets/tilik/thinking/tilik_thinking_static.png',
+    'assets/tilik/thinking/tilik_thinking_04.png',
+    'assets/tilik/thinking/tilik_thinking_05.png',
+    'assets/tilik/thinking/tilik_thinking_06.png',
+  ],
+  sequence: [0, 1, 2, 3, 4, 5],
+  frameDuration: Duration(milliseconds: 220),
+  still: 2,
+  size: Size(446, 500),
+  loops: false,
+);
+
 /// The states that have pictures of their own.
-const tilikSprites = {TilikAnimationState.idle: tilikIdleSprite, TilikAnimationState.greeting: tilikGreetingSprite};
+const tilikSprites = {
+  TilikAnimationState.idle: tilikIdleSprite,
+  TilikAnimationState.greeting: tilikGreetingSprite,
+  TilikAnimationState.thinking: tilikThinkingSprite,
+};
 
 /// Width TILIK takes at [height] in [state]. A state without pictures takes
 /// the same width as idle, which also fits the drawn TILIK.

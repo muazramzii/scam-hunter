@@ -36,10 +36,13 @@ class _InvestigationScreenState extends State<InvestigationScreen> {
   int? _actionIndex;
 
   /// TILIK's reactions are driven by what the player does, and nothing else.
-  final MascotController _mascot = MascotController(start: GameEvent.caseStarted);
+  /// The first piece of evidence is open from the start, so that is what he looks at.
+  late final MascotController _mascot = MascotController()..onEvidence(_case.artifacts.first.kind);
 
-  /// null = decide from the screen height: small phones start collapsed so the
-  /// evidence keeps its room.
+  /// Whether TILIK has asked the player to start tapping.
+  bool _invited = false;
+
+  /// The player's own choice; null = decided by [_collapsed].
   bool? _companionCollapsed;
 
   ScamCase get _case => widget.scamCase;
@@ -62,12 +65,25 @@ class _InvestigationScreenState extends State<InvestigationScreen> {
     super.dispose();
   }
 
-  bool get _collapsed => _companionCollapsed ?? MediaQuery.sizeOf(context).height < 700;
+  /// On short phones TILIK makes room once there is an explanation to read.
+  bool get _collapsed => _companionCollapsed ?? (_ctrl.event != null && MediaQuery.sizeOf(context).height < 700);
 
   void _react(GameEvent e) {
     final reaction = _mascot.onEvent(e);
     final voice = reaction.voice;
     if (voice != null) Fx.voice(context, voice);
+  }
+
+  /// Once TILIK has looked at the evidence he asks the player to start, unless
+  /// they already have. His whistle only plays when the line can be read.
+  void _invite() {
+    if (_invited || _ctrl.event != null) return;
+    _invited = true;
+    if (_collapsed || !context.appRead.companion) {
+      _mascot.onEvent(GameEvent.caseStarted);
+    } else {
+      _react(GameEvent.caseStarted);
+    }
   }
 
   // ---- Examine -------------------------------------------------------------
@@ -163,6 +179,7 @@ class _InvestigationScreenState extends State<InvestigationScreen> {
   void _setDeciding(bool v) {
     Fx.tap(context);
     setState(() => _deciding = v);
+    if (!v) _invite();
   }
 
   void _submit() {
@@ -296,7 +313,7 @@ class _InvestigationScreenState extends State<InvestigationScreen> {
                 Fx.tap(context);
                 if (!_seenArtifacts.contains(i)) {
                   Fx.message(context);
-                  _react(GameEvent.evidenceOpened);
+                  _mascot.onEvidence(artifacts[i].kind);
                 }
                 setState(() => _artifactIndex = i);
               },
@@ -304,25 +321,46 @@ class _InvestigationScreenState extends State<InvestigationScreen> {
           ),
         const Divider(height: Stroke.line, thickness: Stroke.line, color: C.ink),
         Expanded(
-          child: ListView(
-            key: PageStorageKey('artifact-$_artifactIndex'),
-            padding: EdgeInsets.zero,
-            children: [ArtifactView(artifacts[_artifactIndex], animateIn: _seenArtifacts.add(_artifactIndex))],
-          ),
-        ),
-        _FindingPanel(
-          controller: _ctrl,
-          onShowEvidence: _showEvidenceList,
-          onDecide: () => _setDeciding(true),
-          // TILIK's opening line says the same thing, so the hint is not repeated.
-          showIdleHint: !(context.app.companion && !_collapsed),
-          companion: TilikCompanion(
-            controller: _mascot,
-            collapsed: _collapsed,
-            onToggle: () {
-              Fx.tap(context);
-              setState(() => _companionCollapsed = !_collapsed);
-            },
+          child: LayoutBuilder(
+            builder:
+                (context, space) => Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    Expanded(
+                      child: ListView(
+                        key: PageStorageKey('artifact-$_artifactIndex'),
+                        padding: EdgeInsets.zero,
+                        children: [
+                          ArtifactView(artifacts[_artifactIndex], animateIn: _seenArtifacts.add(_artifactIndex)),
+                        ],
+                      ),
+                    ),
+                    ConstrainedBox(
+                      // However much TILIK and the explanation have to say, the evidence keeps its share.
+                      constraints: BoxConstraints(maxHeight: space.maxHeight * 0.6),
+                      child: _FindingPanel(
+                        controller: _ctrl,
+                        onShowEvidence: _showEvidenceList,
+                        onDecide: () => _setDeciding(true),
+                        // TILIK says the same thing himself (see [_invite]), so the hint is not repeated.
+                        showIdleHint: !(context.app.companion && !_collapsed),
+                        companion: ListenableBuilder(
+                          listenable: _ctrl,
+                          builder:
+                              (context, _) => TilikCompanion(
+                                controller: _mascot,
+                                collapsed: _collapsed,
+                                onToggle: () {
+                                  Fx.tap(context);
+                                  setState(() => _companionCollapsed = !_collapsed);
+                                },
+                                onSettled: _invite,
+                              ),
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
           ),
         ),
       ],
@@ -458,27 +496,36 @@ class _FindingPanel extends StatelessWidget {
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                companion,
                 AnimatedSize(
                   duration: reduce ? Duration.zero : Motion.medium,
                   curve: Motion.decelerate,
                   alignment: Alignment.topCenter,
-                  child: AnimatedSwitcher(
+                  child: companion,
+                ),
+                Flexible(
+                  child: AnimatedSize(
                     duration: reduce ? Duration.zero : Motion.medium,
-                    switchInCurve: Motion.decelerate,
-                    transitionBuilder:
-                        (child, anim) => FadeTransition(
-                          opacity: anim,
-                          child: SlideTransition(
-                            position: Tween(begin: const Offset(0, 0.15), end: Offset.zero).animate(anim),
-                            child: child,
+                    curve: Motion.decelerate,
+                    alignment: Alignment.topCenter,
+                    child: AnimatedSwitcher(
+                      duration: reduce ? Duration.zero : Motion.medium,
+                      switchInCurve: Motion.decelerate,
+                      transitionBuilder:
+                          (child, anim) => FadeTransition(
+                            opacity: anim,
+                            child: SlideTransition(
+                              position: Tween(begin: const Offset(0, 0.15), end: Offset.zero).animate(anim),
+                              child: child,
+                            ),
+                          ),
+                      child: KeyedSubtree(
+                        key: ValueKey(e?.stamp ?? -1),
+                        child: _ScrollIfTall(
+                          child: Padding(
+                            padding: const EdgeInsets.fromLTRB(Sp.gutter, Sp.l, Sp.gutter, Sp.m),
+                            child: _FindingContent(event: e, controller: controller, showIdleHint: showIdleHint),
                           ),
                         ),
-                    child: KeyedSubtree(
-                      key: ValueKey(e?.stamp ?? -1),
-                      child: Padding(
-                        padding: const EdgeInsets.fromLTRB(Sp.gutter, Sp.l, Sp.gutter, Sp.m),
-                        child: _FindingContent(event: e, controller: controller, showIdleHint: showIdleHint),
                       ),
                     ),
                   ),
@@ -506,6 +553,38 @@ class _FindingPanel extends StatelessWidget {
           ),
         );
       },
+    );
+  }
+}
+
+/// As tall as its child while there is room; beyond that it scrolls, and shows
+/// a scrollbar so the player can tell there is more.
+class _ScrollIfTall extends StatefulWidget {
+  const _ScrollIfTall({required this.child});
+  final Widget child;
+
+  @override
+  State<_ScrollIfTall> createState() => _ScrollIfTallState();
+}
+
+class _ScrollIfTallState extends State<_ScrollIfTall> {
+  final ScrollController _scroll = ScrollController();
+
+  @override
+  void dispose() {
+    _scroll.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return RawScrollbar(
+      controller: _scroll,
+      thumbVisibility: true,
+      thumbColor: C.inkSecondary,
+      thickness: 4,
+      radius: const Radius.circular(2),
+      child: SingleChildScrollView(controller: _scroll, child: widget.child),
     );
   }
 }

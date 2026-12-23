@@ -11,7 +11,8 @@ import '../mascot/mascot_reactions.dart';
 /// sfx_confirm=confirm, sfx_stamp_scam=stampScam, sfx_stamp_legit=stampLegit,
 /// sfx_reward=coin, sfx_level_up=levelUp, sfx_achievement=achievement,
 /// sfx_chapter_unlock=chapterUnlock, sfx_confetti=confetti. V1's `success`
-/// (celebrate) and `gentle` keep their names.
+/// (celebrate) and `gentle` keep their names. [think] goes with TILIK raising
+/// his magnifier over new evidence.
 enum Sfx {
   tap(0.45),
   found(0.9),
@@ -28,7 +29,8 @@ enum Sfx {
   levelUp(0.9, 'level_up'),
   achievement(0.9),
   chapterUnlock(0.8, 'chapter_unlock'),
-  confetti(0.5);
+  confetti(0.5),
+  think(0.5); // under the reading, never over it
 
   const Sfx(this.volume, [this.file]);
   final double volume;

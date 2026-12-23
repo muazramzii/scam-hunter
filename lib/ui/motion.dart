@@ -23,6 +23,46 @@ Animation<double> _delayed(AnimationController controller, Duration delay, Durat
   return CurvedAnimation(parent: controller, curve: Interval(start, 1, curve: curve));
 }
 
+/// Calls [onPageArrived] once, when the page this widget is on has finished
+/// coming in (straight away if it already has), so that something worth
+/// noticing is not lost in the page transition.
+mixin PageArrival<T extends StatefulWidget> on State<T> {
+  Animation<double>? _incoming;
+  bool _checked = false;
+
+  /// May be called while the widget is first being built.
+  void onPageArrived();
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (_checked) return;
+    _checked = true;
+    final route = ModalRoute.of(context);
+    final page = route?.animation;
+    // For its first frame a new page is laid out unseen to measure shared
+    // elements, and says it is completed although it has not started.
+    if (page == null || (page.isCompleted && !route!.offstage)) {
+      onPageArrived();
+    } else {
+      _incoming = page..addStatusListener(_onPageStatus);
+    }
+  }
+
+  void _onPageStatus(AnimationStatus status) {
+    if (status != AnimationStatus.completed) return;
+    _incoming?.removeStatusListener(_onPageStatus);
+    _incoming = null;
+    onPageArrived();
+  }
+
+  @override
+  void dispose() {
+    _incoming?.removeStatusListener(_onPageStatus);
+    super.dispose();
+  }
+}
+
 /// Fades a child in while it rises a short distance, once, when first built.
 /// Content is laid out from the start, so it never blocks taps or scrolling.
 class Reveal extends StatefulWidget {
